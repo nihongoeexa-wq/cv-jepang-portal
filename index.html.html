@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Formulir CV Kerja Jepang — LPK HANIL JAPANESE &amp; KOREAN CENTER</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      background-color: #f9f3f1;
+      color: #1c1917;
+    }
+    .font-large { font-size: 1.08rem; }
+    .font-large input, .font-large select, .font-large textarea { font-size: 1.06rem; }
+
+    .step-scroll {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #e7d8d4 transparent;
+    }
+    .step-scroll::-webkit-scrollbar { height: 4px; }
+    .step-scroll::-webkit-scrollbar-thumb { background: #e7d8d4; border-radius: 9999px; }
+
+    /* Input Bagian Depan (Soft Pill) */
+    .gate-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      font-size: 16px;
+      border-radius: 0.95rem;
+      border: 1.5px solid #f0e4e0;
+      background-color: #ffffff;
+      color: #1c1917;
+      box-shadow: 0 2px 8px rgba(200, 30, 30, 0.04);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gate-input:focus {
+      outline: none;
+      border-color: #c81e1e;
+      box-shadow: 0 0 0 3.5px rgba(200, 30, 30, 0.13);
+    }
+
+    /* Input Bagian Pengisian (Flat Minimalist Underline) */
+    .hanil-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0.55rem 0.2rem;
+      font-size: 16px;
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1.5px solid #d6d3d1;
+      background-color: transparent;
+      color: #1c1917;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    textarea.hanil-input {
+      padding: 0.55rem 0.65rem;
+      border-radius: 0.65rem 0.65rem 0 0;
+      background-color: #faf7f6;
+    }
+    .hanil-input:hover { border-bottom-color: #a8a29e; }
+    .hanil-input:focus {
+      outline: none;
+      border-bottom-color: #c81e1e;
+      box-shadow: 0 1.5px 0 0 #c81e1e;
+    }
+    .hanil-input:disabled {
+      background-color: #f5f5f4;
+      color: #a8a29e;
+      border-bottom-style: dashed;
+      cursor: not-allowed;
+    }
+    .flat-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: #78716c;
+      margin-bottom: 0.15rem;
+    }
+    @media (min-width: 640px) {
+      .hanil-input, .gate-input {
+        min-height: 42px;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Tombol 3D Taktil */
+    .btn-3d-red {
+      background: linear-gradient(180deg, #e02424 0%, #c81e1e 100%);
+      color: #ffffff;
+      border: 1px solid #b91c1c;
+      box-shadow: 0 4px 0 #8b1111, 0 8px 18px rgba(200, 30, 30, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-red:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-3d-red:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8b1111, 0 2px 6px rgba(200, 30, 30, 0.2);
+    }
+    .btn-3d-red:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-3d-dark {
+      background: linear-gradient(180deg, #3f3f46 0%, #18181b 100%);
+      color: #ffffff;
+      border: 1px solid #27272a;
+      box-shadow: 0 4px 0 #09090b, 0 8px 18px rgba(24, 24, 27, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-dark:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-3d-dark:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #09090b, 0 2px 6px rgba(24, 24, 27, 0.2);
+    }
+    .btn-3d-dark:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-3d-emerald {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: 1px solid #047857;
+      box-shadow: 0 4px 0 #065f46, 0 8px 16px rgba(5, 150, 105, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-emerald:hover:not(:disabled) { filter: brightness(1.04); }
+    .btn-3d-emerald:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #065f46, 0 2px 6px rgba(5, 150, 105, 0.18);
+    }
+
+    .btn-3d-light {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f5f4 100%);
+      color: #292524;
+      border: 1px solid #d6d3d1;
+      box-shadow: 0 3px 0 #d6d3d1, 0 5px 12px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-light:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #d6d3d1;
+    }
+    .btn-3d-light:disabled { box-shadow: none; opacity: 0.45; cursor: not-allowed; }
+
+    .card-3d-red {
+      background: linear-gradient(155deg, #e02424 0%, #b91c1c 100%);
+      color: #ffffff;
+      border: 1px solid #b91c1c;
+      box-shadow: 0 5px 0 #7f1d1d, 0 10px 20px rgba(185, 28, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .card-3d-red:active { transform: translateY(3px); box-shadow: 0 2px 0 #7f1d1d; }
+
+    .card-3d-dark {
+      background: linear-gradient(155deg, #3f3f46 0%, #18181b 100%);
+      color: #ffffff;
+      border: 1px solid #27272a;
+      box-shadow: 0 5px 0 #09090b, 0 10px 20px rgba(24, 24, 27, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .card-3d-dark:active { transform: translateY(3px); box-shadow: 0 2px 0 #09090b; }
+
+    .card-3d-light {
+      background: linear-gradient(180deg, #ffffff 0%, #faf6f4 100%);
+      color: #1c1917;
+      border: 1px solid #e7d8d4;
+      box-shadow: 0 4px 0 #e2d1cc, 0 6px 14px rgba(28, 25, 23, 0.05), inset 0 1px 0 #ffffff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .card-3d-light:active { transform: translateY(2px); box-shadow: 0 2px 0 #e2d1cc; }
+
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- HEADER PROPORSIONAL LPK HANIL (BERSIH DI HP & DESKTOP) -->
+  <header class="w-full shadow-md">
+    <div class="h-1 bg-gradient-to-r from-[#b91c1c] via-[#ef4444] to-[#991b1b]"></div>
+    <div class="bg-gradient-to-r from-[#141417] via-[#1f1b1c] to-[#3a1214] text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex items-center gap-3 sm:gap-4">
+        <!-- Medali Putih Proporsional untuk Logo PNG Transparan -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 shadow-md ring-2 ring-red-500/40 shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            id="brandLogoImg"
+            src="https://raw.githubusercontent.com/nihongoeexa-wq/kaiwa/52d60a640e993ec055684650704cfdbfa94b5c6c/HANIL%20LOGO.png"
+            alt="Logo LPK Hanil Japanese &amp; Korean Center"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="brandTitle" class="font-extrabold tracking-tight text-sm sm:text-base md:text-[17px] text-white leading-tight break-words">
+              LPK HANIL JAPANESE &amp; KOREAN CENTER
+            </h1>
+            <span id="statusBadge" class="hidden inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/30 shrink-0">
+              DRAFT
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-300 mt-1 flex items-start gap-1 leading-snug">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5"></i>
+            <span class="break-words">Jl. Gajahmada No. 68, Tegalwinangun, 02/13, Tegalgede, Karanganyar, Jawa Tengah 57752</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BILAH TOMBOL & INFO SISWA DI BAWAH HEADER (RAPI DI HP MAUPUN DESKTOP) -->
+  <div id="actionUtilityBar" class="w-full bg-white border-b border-[#efe2de] shadow-xs">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-2 flex items-center justify-between gap-2 flex-wrap">
+      <!-- Info ID & Nama Siswa (Muncul saat sudah masuk form) -->
+      <div id="formSubBar" class="hidden flex items-center gap-2 min-w-0 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ec] border border-red-100 font-mono text-[11px] font-bold text-stone-800">
+          <i data-lucide="id-card" class="w-3.5 h-3.5 text-[#c81e1e]"></i>
+          <span id="activeIdPill">-</span>
+        </span>
+        <span id="activeNamePill" class="text-xs font-bold text-stone-700 truncate max-w-[150px] sm:max-w-[220px]"></span>
+        <span class="inline-flex items-center gap-1 text-[11px] text-stone-500">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="autoSaveLabel">Siap</span>
+        </span>
+      </div>
+
+      <!-- Tombol Utilitas: Perbesar/Perkecil, Ganti ID, Lolos Job -->
+      <div class="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
+        <button id="btnFontToggle" type="button" class="min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-full btn-3d-light" title="Perbesar / perkecil teks">
+          A+
+        </button>
+        <button id="btnBackToGate" type="button" class="hidden min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full btn-3d-light">
+          <i data-lucide="log-out" class="w-3.5 h-3.5 text-stone-600"></i>
+          <span>Ganti ID</span>
+        </button>
+        <button id="btnLolosJob" type="button" class="hidden min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full btn-3d-emerald">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          <span id="btnLolosJobLabel">Lolos Job</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA -->
+  <main class="w-full max-w-4xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6 pb-32 flex-1">
+
+    <!-- BANNER JIKA SISTEM NONAKTIF -->
+    <div id="systemInactiveBanner" class="hidden max-w-xl mx-auto mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-900 flex items-start gap-2.5">
+      <i data-lucide="alert-triangle" class="w-5 h-5 text-[#c81e1e] shrink-0 mt-0.5"></i>
+      <div>
+        <strong class="block">Formulir Sedang Tidak Aktif</strong>
+        <span>Silakan hubungi admin atau sensei LPK untuk mengaktifkan kembali formulir ini.</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: HALAMAN GERBANG AWAL (GAYA DASHBOARD APLIKASI MODERN)     -->
+    <!-- =================================================================== -->
+    <section id="gateView" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-[28px] border border-[#f0e4e0] shadow-[0_14px_40px_rgba(24,24,27,0.08)] overflow-hidden">
+        <!-- HERO KURVA LEMBUT -->
+        <div class="px-4 sm:px-6 pt-5 pb-6 bg-gradient-to-br from-[#fff1ec] via-[#fff7f5] to-[#fde8e3] rounded-b-[28px] border-b border-[#f5ddd6]">
+          <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#b91c1c] text-[10px] font-extrabold tracking-wide shadow-xs border border-red-100">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              PORTAL CV KERJA JEPANG
+            </span>
+            <span id="apiConnBadge" class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-stone-500">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Menghubungkan...
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug">
+            Siapkan Biodata CV Jepang Kamu
+          </h2>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+            Buat ID &amp; PIN terlebih dahulu agar data tersimpan aman dan bisa dilanjutkan atau direvisi kapan saja.
+          </p>
+
+          <!-- 2 KARTU AKSI 3D BERDAMPINGAN -->
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <button id="gateTabNew" type="button" class="text-left p-3.5 rounded-2xl card-3d-red">
+              <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center mb-2">
+                <i data-lucide="user-plus" class="w-4 h-4 text-white"></i>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold leading-tight">Mulai Isi Baru</div>
+              <div class="text-[10.5px] text-red-100 mt-0.5 leading-snug">Buat ID &amp; PIN instan</div>
+            </button>
+
+            <button id="gateTabResume" type="button" class="text-left p-3.5 rounded-2xl card-3d-light">
+              <div class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center mb-2">
+                <i data-lucide="key-round" class="w-4 h-4 text-stone-700"></i>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold leading-tight">Lanjut / Revisi</div>
+              <div class="text-[10.5px] text-stone-500 mt-0.5 leading-snug">Masuk pakai ID &amp; PIN</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL: MULAI ISI BARU -->
+        <div id="gatePanelNew" class="p-4 sm:p-6 space-y-4">
+          <div class="p-4 rounded-[22px] bg-[#fdf7f5] border border-[#f2e4df] space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="flat-label mb-1">Kelas JFT <span class="text-[#c81e1e]">*</span></label>
+                <input id="gateKelas" type="text" placeholder="Contoh: AD, S, U, X" class="gate-input uppercase" autocomplete="off" />
+              </div>
+              <div>
+                <label class="flat-label mb-1">Tanggal Lahir <span class="text-[#c81e1e]">*</span></label>
+                <input id="gateDob" type="date" class="gate-input" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="flat-label mb-1">Nama Lengkap (Sesuai KTP) <span class="text-[#c81e1e]">*</span></label>
+                <input id="gateNama" type="text" placeholder="Contoh: BUDI SANTOSO" class="gate-input uppercase" autocomplete="name" />
+              </div>
+            </div>
+          </div>
+
+          <p id="gateNewError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+
+          <button id="btnCreateStudent" type="button" class="w-full py-2.5 pl-5 pr-2.5 rounded-full btn-3d-red font-bold text-sm flex items-center justify-between gap-2">
+            <span id="btnCreateLabel">Buat ID Siswa &amp; Dapatkan PIN</span>
+            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </button>
+
+          <!-- ALUR PENGISIAN RINGKAS -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">Tahapan Pengisian</span>
+              <span class="text-[10.5px] font-semibold text-[#c81e1e]">9 Bagian Ringkas</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5 px-3 py-2 rounded-full bg-[#fff5f2] border border-[#f5dfd9] text-xs text-stone-700">
+                <span class="w-5 h-5 rounded-full bg-[#c81e1e] text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                <span class="font-semibold truncate">Identitas, Alamat KTP &amp; Kesehatan (1–3)</span>
+              </div>
+              <div class="flex items-center gap-2.5 px-3 py-2 rounded-full bg-stone-50 border border-stone-200/80 text-xs text-stone-700">
+                <span class="w-5 h-5 rounded-full bg-stone-800 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                <span class="font-semibold truncate">Pendidikan, Kerja &amp; Sertifikat JFT/SSW (4–6)</span>
+              </div>
+              <div class="flex items-center gap-2.5 px-3 py-2 rounded-full bg-stone-50 border border-stone-200/80 text-xs text-stone-700">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                <span class="font-semibold truncate">Paspor, Keluarga, Motivasi &amp; Berkas (7–9)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: KARTU ID & PIN BARU -->
+        <div id="gatePanelCreated" class="hidden p-4 sm:p-6 space-y-4">
+          <div class="p-4 sm:p-5 rounded-[22px] bg-gradient-to-br from-emerald-50 via-white to-[#fdf7f5] border-2 border-emerald-300 text-center">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 mb-2">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-extrabold text-stone-900 text-base">ID &amp; PIN Akses Berhasil Dibuat!</h3>
+            <p class="text-xs text-stone-600 mt-1">Simpan kode ini baik-baik untuk masuk kembali saat melanjutkan draf atau revisi CV.</p>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+              <div class="p-3 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-500">ID Siswa</span>
+                <span id="createdIdText" class="block text-lg font-extrabold font-mono text-stone-900 mt-0.5 break-all">-</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-stone-200 shadow-xs">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-500">PIN Akses (6 Digit)</span>
+                <span id="createdPinText" class="block text-lg font-extrabold font-mono text-[#c81e1e] mt-0.5">-</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+              <button id="btnCopyCreds" type="button" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-full btn-3d-light text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                Salin ID &amp; PIN
+              </button>
+              <a id="btnWaCreds" href="#" target="_blank" rel="noopener" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-full btn-3d-emerald text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Simpan ke WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <button id="btnProceedToForm" type="button" class="w-full py-2.5 pl-5 pr-2.5 rounded-full btn-3d-red font-bold text-sm flex items-center justify-between gap-2">
+            <span>Sudah Saya Simpan — Lanjut Langkah 1</span>
+            <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </span>
+          </button>
+        </div>
+
+        <!-- PANEL: LANJUT / REVISI -->
+        <div id="gatePanelResume" class="hidden p-4 sm:p-6 space-y-4">
+          <div class="p-4 rounded-[22px] bg-[#fdf7f5] border border-[#f2e4df] space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="flat-label mb-1">ID Siswa <span class="text-[#c81e1e]">*</span></label>
+                <input id="resumeStudentId" type="text" placeholder="Contoh: SIS-202612-0001" class="gate-input font-mono uppercase" autocomplete="off" />
+              </div>
+              <div>
+                <label class="flat-label mb-1">PIN Akses (6 Digit) <span class="text-[#c81e1e]">*</span></label>
+                <input id="resumePin" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit angka" class="gate-input font-mono" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <p id="gateResumeError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+          <button id="btnResumeSubmit" type="button" class="w-full py-2.5 pl-5 pr-2.5 rounded-full btn-3d-dark font-bold text-sm flex items-center justify-between gap-2">
+            <span id="btnResumeLabel">Masuk &amp; Lanjutkan Pengisian</span>
+            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="unlock" class="w-4 h-4"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: FORMULIR 9 LANGKAH (FLAT MINIMALIS + 9 ILUSTRASI UNIK)    -->
+    <!-- =================================================================== -->
+    <section id="formView" class="hidden">
+      <!-- CATATAN REVISI DARI EDITOR (MUNCUL JIKA ADA) -->
+      <div id="revisionBanner" class="hidden mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-start gap-3">
+        <i data-lucide="alert-circle" class="w-5 h-5 text-[#c81e1e] shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm text-red-950 leading-relaxed min-w-0">
+          <span class="font-bold block">Catatan Revisi dari Editor:</span>
+          <span id="revisionBannerText" class="break-words">Mohon periksa kembali data Anda lalu klik Kirim Data pada langkah terakhir.</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS & PIL LANGKAH (FREEZE / STICKY DI ATAS SAAT SCROLL) -->
+      <div id="stepProgressSticky" class="sticky top-0 z-30 -mx-3 sm:mx-0 px-3.5 sm:px-4 py-3 mb-4 bg-white/95 backdrop-blur sm:rounded-2xl border-b sm:border border-[#f0e4e0] shadow-sm">
+        <div class="flex items-center justify-between gap-2 text-xs font-bold text-stone-700 mb-2">
+          <span id="stepCounterLabel" class="truncate">Langkah 1 dari 9 — Identitas &amp; Biodata</span>
+          <span id="stepPercentLabel" class="text-[#c81e1e] shrink-0">11%</span>
+        </div>
+        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-3">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-[#b91c1c] to-[#ef4444] rounded-full transition-all duration-300" style="width: 11%"></div>
+        </div>
+        <div id="stepPills" class="flex gap-1.5 overflow-x-auto step-scroll pb-1"></div>
+      </div>
+
+      <!-- KARTU FORMULIR DATAR MINIMALIS -->
+      <div id="stepContainer" class="bg-white rounded-[28px] border border-[#f0e4e0] p-4 sm:p-7 shadow-[0_12px_36px_rgba(24,24,27,0.06)]"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: KONFIRMASI SELESAI KIRIM                                  -->
+    <!-- =================================================================== -->
+    <section id="submittedView" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-[28px] border border-[#f0e4e0] p-6 sm:p-8 shadow-lg text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-xl font-extrabold text-stone-900">Data CV Berhasil Dikirim!</h2>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Data kamu sudah masuk ke sistem <strong>LPK HANIL JAPANESE &amp; KOREAN CENTER</strong> dan siap diperiksa oleh Editor/Sensei. Simpan ID &amp; PIN berikut jika suatu saat perlu melakukan revisi:
+        </p>
+        <div class="grid grid-cols-2 gap-3 text-left max-w-sm mx-auto">
+          <div class="p-3 rounded-2xl bg-[#fdf7f5] border border-[#f0e4e0]">
+            <span class="block text-[10px] font-bold uppercase text-stone-500">ID Siswa</span>
+            <span id="doneIdText" class="block text-sm sm:text-base font-extrabold font-mono text-stone-900 mt-0.5 break-all">-</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[#fdf7f5] border border-[#f0e4e0]">
+            <span class="block text-[10px] font-bold uppercase text-stone-500">PIN Akses</span>
+            <span id="donePinText" class="block text-sm sm:text-base font-extrabold font-mono text-[#c81e1e] mt-0.5">-</span>
+          </div>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+          <button id="btnEditAgain" type="button" class="min-h-[44px] px-5 py-2.5 rounded-full btn-3d-light text-xs sm:text-sm font-bold">
+            Kembali ke Formulir
+          </button>
+          <button id="btnDoneLolos" type="button" class="min-h-[44px] px-5 py-2.5 rounded-full btn-3d-emerald text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            Laporkan Lolos Job
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-8 pt-4 border-t border-[#ebd9d3]/70 text-center">
+      <p class="text-[11px] font-semibold text-stone-500 tracking-wide">
+        Built by <span class="text-stone-700 font-bold">Hafidz Nur As-Syifa</span> <span class="mx-1 text-stone-300">|</span> <span class="text-[#c81e1e] font-bold">NEEXA System</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- STICKY BOTTOM NAV (KHUSUS SAAT MENGISI FORM) -->
+  <div id="bottomNav" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-stone-200 shadow-[0_-4px_18px_rgba(0,0,0,0.06)]">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-2">
+      <button id="btnPrev" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1 px-3.5 sm:px-4 py-2 rounded-full btn-3d-light text-xs sm:text-sm font-bold">
+        <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
+        <span class="hidden sm:inline">Sebelumnya</span>
+        <span class="sm:hidden">Kembali</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="btnSaveDraft" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-full btn-3d-light text-xs sm:text-sm font-bold">
+          <i data-lucide="save" class="w-4 h-4 text-[#c81e1e] shrink-0"></i>
+          <span class="hidden sm:inline">Simpan Draf</span>
+          <span class="sm:hidden">Draf</span>
+        </button>
+        <button id="btnNext" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-full btn-3d-red text-xs sm:text-sm font-bold">
+          <span id="btnNextLabel">Berikutnya</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LAPOR LOLOS JOB -->
+  <div id="lolosModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[26px] max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-stone-900 text-base">Konfirmasi Lolos Job</h3>
+        </div>
+        <button id="closeLolosModal" type="button" class="p-1.5 rounded-full hover:bg-stone-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-stone-600 mb-4 leading-relaxed">
+        Selamat! Jika belum tahu nama perusahaan atau belum tanda tangan kontrak, <strong>boleh dikosongkan dulu</strong>—kamu bisa masuk lagi kapan saja pakai ID &amp; PIN untuk melengkapi atau mengubahnya.
+      </p>
+      <div class="space-y-4">
+        <div>
+          <label class="flat-label">Nama Perusahaan Jepang <span class="text-stone-400 font-normal">(Opsional — bisa diisi nanti)</span></label>
+          <input id="lolosCompany" type="text" placeholder="Contoh: K.K. SAKURA FOODS" class="hanil-input uppercase" />
+        </div>
+        <div>
+          <label class="flat-label">Bidang Job Diterima <span class="text-stone-400 font-normal">(Opsional — bisa diisi nanti)</span></label>
+          <input id="lolosField" type="text" placeholder="Contoh: PENGOLAHAN MAKANAN" class="hanil-input uppercase" />
+        </div>
+        <p id="lolosError" class="hidden text-xs font-semibold text-[#c81e1e]"></p>
+        <button id="btnConfirmLolos" type="button" class="w-full py-3 rounded-full btn-3d-emerald text-sm font-bold">
+          Simpan Status Lolos Job
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-4 py-2.5 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-xl border border-white/10 text-center"></div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI API PRODUKSI & DETEKSI SLUG KLIEN
+    // =========================================================================
+    const API_BASE = 'https://api-cv.neexasystem.com';
+    const WILAYAH_BASES = [
+      'https://www.emsifa.com/api-wilayah-indonesia/api',
+      'https://cdn.jsdelivr.net/gh/emsifa/api-wilayah-indonesia@master/static/api'
+    ];
+
+    function detectClientSlug() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('client') || params.get('slug');
+      if (q) return q.trim().toLowerCase();
+      const m = window.location.pathname.match(/\/form\/([^\/]+)/i);
+      if (m && m[1]) return decodeURIComponent(m[1]).trim().toLowerCase();
+      return 'lpk-demo';
+    }
+    const CLIENT_SLUG = detectClientSlug();
+    const LOCAL_CACHE_KEY = `hanil_cv_draft_${CLIENT_SLUG}`;
+
+    // =========================================================================
+    // 2. KAMUS KOSAKATA BILINGUAL (ID <-> JP)
+    // =========================================================================
+    const DICT = {
+      gender: [
+        { id: 'LAKI-LAKI', jp: '男性' },
+        { id: 'PEREMPUAN', jp: '女性' }
+      ],
+      agama: [
+        { id: 'ISLAM', jp: 'イスラム教' },
+        { id: 'KRISTEN PROTESTAN', jp: 'キリスト教（プロテスタント）' },
+        { id: 'KATOLIK', jp: 'キリスト教（カトリック）' },
+        { id: 'HINDU', jp: 'ヒンドゥー教' },
+        { id: 'BUDDHA', jp: '仏教' },
+        { id: 'KONGHUCU', jp: '儒教' }
+      ],
+      nikah: [
+        { id: 'BELUM MENIKAH', jp: '独身' },
+        { id: 'MENIKAH', jp: '既婚' },
+        { id: 'BERCERAI', jp: '離婚' }
+      ],
+      tangan: [
+        { id: 'KANAN', jp: '右' },
+        { id: 'KIRI', jp: '左' },
+        { id: 'KEDUANYA', jp: '両利き' }
+      ],
+      yaTidak: [
+        { id: 'TIDAK', jp: '無' },
+        { id: 'YA', jp: '有' }
+      ],
+      punyaTidak: [
+        { id: 'TIDAK', jp: '無' },
+        { id: 'YA', jp: '有' }
+      ],
+      kesehatanUmum: [
+        { id: 'SEHAT / BAIK', jp: '良好' },
+        { id: 'CUKUP BAIK', jp: '普通' }
+      ],
+      jenisSmak: [
+        { id: 'SMA', jp: '普通高校' },
+        { id: 'SMK', jp: '専門高校' },
+        { id: 'MA', jp: 'イスラム高校' },
+        { id: 'PAKET C', jp: '高校卒業程度認定' }
+      ],
+      jurusanSma: [
+        { id: 'IPA', jp: '理系' },
+        { id: 'IPS', jp: '文系' },
+        { id: 'BAHASA', jp: '語学' },
+        { id: 'AGAMA', jp: '宗教' }
+      ],
+      jurusanSmk: [
+        { id: 'TEKNIK MESIN', jp: '機械科' },
+        { id: 'TEKNIK OTOMOTIF / TKR / TBSM', jp: '自動車整備科' },
+        { id: 'TEKNIK LISTRIK / ELEKTRONIKA', jp: '電気・電子科' },
+        { id: 'TEKNIK KOMPUTER & JARINGAN (TKJ)', jp: '情報処理・ネットワーク科' },
+        { id: 'REKAYASA PERANGKAT LUNAK (RPL)', jp: 'ソフトウェア開発科' },
+        { id: 'TEKNIK PENGELASAN', jp: '溶接科' },
+        { id: 'TEKNIK KONSTRUKSI / BANGUNAN', jp: '建築科' },
+        { id: 'AKUNTANSI', jp: '会計科' },
+        { id: 'ADMINISTRASI PERKANTORAN', jp: '事務科' },
+        { id: 'PERHOTELAN', jp: 'ホテル科' },
+        { id: 'TATA BOGA / KULINER', jp: '調理科' },
+        { id: 'TATA BUSANA', jp: '服飾科' },
+        { id: 'KEPERAWATAN / KESEHATAN', jp: '看護科' },
+        { id: 'FARMASI', jp: '薬学科' },
+        { id: 'PERTANIAN / AGRIBISNIS', jp: '農業科' },
+        { id: 'PETERNAKAN', jp: '畜産科' },
+        { id: 'PERIKANAN / KELAUTAN', jp: '水産科' },
+        { id: 'MULTIMEDIA / DKV', jp: 'マルチメディア科' }
+      ],
+      jenisKuliah: [
+        { id: 'D1', jp: '短期専門課程（1年）' },
+        { id: 'D2', jp: '短期専門課程（2年）' },
+        { id: 'D3', jp: '短期大学' },
+        { id: 'D4 / S1', jp: '大学' },
+        { id: 'S2', jp: '大学院' }
+      ],
+      jurusanKuliah: [
+        { id: 'TEKNIK MESIN', jp: '機械工学' },
+        { id: 'TEKNIK ELEKTRO', jp: '電気工学' },
+        { id: 'TEKNIK INFORMATIKA / SISTEM INFORMASI', jp: '情報工学' },
+        { id: 'TEKNIK SIPIL', jp: '土木工学' },
+        { id: 'TEKNIK INDUSTRI', jp: '経営工学' },
+        { id: 'KEPERAWATAN / KEBIDANAN', jp: '看護学' },
+        { id: 'MANAJEMEN / EKONOMI', jp: '経営学・経済学' },
+        { id: 'AKUNTANSI', jp: '会計学' },
+        { id: 'SASTRA / BAHASA JEPANG', jp: '日本語学' },
+        { id: 'PERTANIAN / PETERNAKAN', jp: '農学・畜産学' },
+        { id: 'PERHOTELAN / PARIWISATA', jp: '観光・ホテル学' },
+        { id: 'PENDIDIKAN', jp: '教育学' }
+      ],
+      bidangIndustri: [
+        { id: 'INDUSTRI MANUFAKTUR / PABRIK', jp: '製造業' },
+        { id: 'PENGOLAHAN MAKANAN & MINUMAN', jp: '飲食料品製造業' },
+        { id: 'RESTORAN / KULINER / F&B', jp: '外食業' },
+        { id: 'PERHOTELAN / AKOMODASI', jp: '宿泊業' },
+        { id: 'KONSTRUKSI / BANGUNAN', jp: '建設業' },
+        { id: 'PERTANIAN', jp: '農業' },
+        { id: 'PETERNAKAN', jp: '畜産業' },
+        { id: 'PERIKANAN', jp: '漁業' },
+        { id: 'PERAWATAN LANSIA / KESEHATAN', jp: '介護・医療' },
+        { id: 'OTOMOTIF / BENGKEL', jp: '自動車整備業' },
+        { id: 'LOGISTIK / GUDANG / EKSPEDISI', jp: '物流・倉庫業' },
+        { id: 'RETAIL / TOKO / MINIMARKET', jp: '小売業' },
+        { id: 'CLEANING SERVICE / PEMBERSIHAN GEDUNG', jp: 'ビルクリーニング業' },
+        { id: 'PERKANTORAN / ADMINISTRASI', jp: '事務・サービス業' },
+        { id: 'TEKSTIL / GARMEN', jp: '繊維・アパレル業' }
+      ],
+      posisiKerja: [
+        { id: 'OPERATOR PRODUKSI', jp: '製造オペレーター' },
+        { id: 'STAF PENGOLAHAN MAKANAN', jp: '食品加工スタッフ' },
+        { id: 'STAF DAPUR / KOKI', jp: 'キッチンスタッフ・調理補助' },
+        { id: 'PELAYAN / HALL STAFF', jp: 'ホールスタッフ' },
+        { id: 'KASIR', jp: 'レジ担当' },
+        { id: 'PERAWAT LANSIA (KAIGO)', jp: '介護スタッフ' },
+        { id: 'PEKERJA KONSTRUKSI / TUKANG', jp: '建設作業員' },
+        { id: 'OPERATOR PENGELASAN (WELDER)', jp: '溶接作業員' },
+        { id: 'MEKANIK / TEKNISI', jp: '整備士・技術者' },
+        { id: 'STAF GUDANG / PACKING', jp: '倉庫・梱包スタッフ' },
+        { id: 'STAF PERTANIAN / PETERNAKAN', jp: '農業・畜産スタッフ' },
+        { id: 'HOUSEKEEPING / STAF HOTEL', jp: 'ホテル・客室清掃スタッフ' },
+        { id: 'CLEANING SERVICE', jp: '清掃スタッフ' },
+        { id: 'STAF ADMINISTRASI', jp: '事務スタッフ' },
+        { id: 'SOPIR / DRIVER', jp: '運転手' },
+        { id: 'PENJAHIT / OPERATOR GARMEN', jp: '縫製オペレーター' },
+        { id: 'PRAMUNIAGA / SALES', jp: '販売スタッフ' }
+      ],
+      alasanBerhenti: [
+        { id: 'MASIH BEKERJA', jp: '現在勤務中' },
+        { id: 'KONTRAK SELESAI', jp: '契約期間満了' },
+        { id: 'FOKUS BELAJAR BAHASA JEPANG', jp: '日本語学習に専念するため' },
+        { id: 'PERSIAPAN BEKERJA KE JEPANG', jp: '日本就労準備のため' },
+        { id: 'ALASAN KELUARGA', jp: '家庭の事情' },
+        { id: 'PERUSAHAAN TUTUP / PENGURANGAN KARYAWAN', jp: '会社都合' },
+        { id: 'MENCARI PENGALAMAN BARU', jp: 'キャリアアップのため' }
+      ],
+      sertifikatBahasa: [
+        { id: 'LULUS JFT-BASIC A2', jp: 'JFT-Basic A2合格' },
+        { id: 'LULUS JLPT N5', jp: 'JLPT N5合格' },
+        { id: 'LULUS JLPT N4', jp: 'JLPT N4合格' },
+        { id: 'LULUS JLPT N3', jp: 'JLPT N3合格' },
+        { id: 'LULUS JLPT N2', jp: 'JLPT N2合格' },
+        { id: 'LULUS NAT-TEST Q5', jp: 'NAT-TEST 5級合格' },
+        { id: 'LULUS NAT-TEST Q4', jp: 'NAT-TEST 4級合格' },
+        { id: 'LULUS NAT-TEST Q3', jp: 'NAT-TEST 3級合格' },
+        { id: 'BELUM ADA SERTIFIKAT', jp: 'なし' }
+      ],
+      bidangSsw: [
+        { id: 'PENGOLAHAN MAKANAN & MINUMAN', jp: '飲食料品製造業' },
+        { id: 'RESTORAN / GAISHOKU', jp: '外食業' },
+        { id: 'PERAWATAN LANSIA (KAIGO)', jp: '介護' },
+        { id: 'PERTANIAN', jp: '農業' },
+        { id: 'PETERNAKAN', jp: '畜産業' },
+        { id: 'PERHOTELAN (SHUKUHAKU)', jp: '宿泊' },
+        { id: 'KONSTRUKSI', jp: '建設' },
+        { id: 'CLEANING GEDUNG (BUILDING CLEANING)', jp: 'ビルクリーニング' },
+        { id: 'MANUFAKTUR INDUSTRI', jp: '素形材・産業機械・電気電子情報関連製造業' },
+        { id: 'PERAWATAN MOBIL / OTOMOTIF', jp: '自動車整備' },
+        { id: 'PERIKANAN', jp: '漁業' },
+        { id: 'GALANGAN KAPAL', jp: '造船・舶用工業' },
+        { id: 'BANDARA / PENERBANGAN', jp: '航空' },
+        { id: 'TRANSPORTASI / DRIVER', jp: '自動車運送業' },
+        { id: 'PERKERETAAPIAN', jp: '鉄道' },
+        { id: 'KEHUTANAN', jp: '林業' },
+        { id: 'INDUSTRI KAYU', jp: '木材産業' }
+      ],
+      visaJepang: [
+        { id: 'MAGANG (GINOU JISSHU)', jp: '技能実習' },
+        { id: 'TOKUTEI GINOU 1 (SSW)', jp: '特定技能1号' },
+        { id: 'PELAJAR (RYUGAKU)', jp: '留学' },
+        { id: 'WISATA / KUNJUNGAN SINGKAT', jp: '短期滞在' },
+        { id: 'ENGINERING / GIJINKOKU', jp: '技術・人文知識・国際業務' }
+      ],
+      hubunganKeluarga: [
+        { id: 'KAKAK LAKI-LAKI', jp: '兄' },
+        { id: 'KAKAK PEREMPUAN', jp: '姉' },
+        { id: 'ADIK LAKI-LAKI', jp: '弟' },
+        { id: 'ADIK PEREMPUAN', jp: '妹' },
+        { id: 'SUAMI', jp: '夫' },
+        { id: 'ISTRI', jp: '妻' },
+        { id: 'ANAK LAKI-LAKI', jp: '長男・息子' },
+        { id: 'ANAK PEREMPUAN', jp: '長女・娘' },
+        { id: 'KAKEK', jp: '祖父' },
+        { id: 'NENEK', jp: '祖母' }
+      ],
+      pekerjaanKeluarga: [
+        { id: 'PETANI', jp: '農業' },
+        { id: 'WIRASWASTA / PEDAGANG', jp: '自営業' },
+        { id: 'KARYAWAN SWASTA', jp: '会社員' },
+        { id: 'IBU RUMAH TANGGA', jp: '主婦' },
+        { id: 'BURUH / PEKERJA HARIAN', jp: '作業員' },
+        { id: 'PNS / ASN', jp: '公務員' },
+        { id: 'GURU / DOSEN', jp: '教員' },
+        { id: 'SOPIR', jp: '運転手' },
+        { id: 'PELAJAR / MAHASISWA', jp: '学生' },
+        { id: 'PENSIUNAN / TIDAK BEKERJA', jp: '無職' },
+        { id: 'ALMARHUM / ALMARHUMAH', jp: '故人' }
+      ],
+      statusTinggal: [
+        { id: 'TINGGAL BERSAMA', jp: '同居' },
+        { id: 'TINGGAL TERPISAH', jp: '別居' },
+        { id: 'MENINGGAL DUNIA', jp: '故人' }
+      ],
+      kesiapan: [
+        { id: 'BERSEDIA', jp: '可' },
+        { id: 'BISA DIDISKUSIKAN', jp: '相談可' },
+        { id: 'TIDAK BERSEDIA', jp: '不可' }
+      ],
+      lamaKerja: [
+        { id: '3 TAHUN', jp: '3年' },
+        { id: '5 TAHUN', jp: '5年' },
+        { id: '5 TAHUN ATAU LEBIH', jp: '5年以上' }
+      ]
+    };
+
+    const STEPS = [
+      { id: 1, short: 'Biodata', title: 'Identitas & Biodata', icon: 'user' },
+      { id: 2, short: 'Alamat', title: 'Alamat KTP & Kontak', icon: 'map-pin' },
+      { id: 3, short: 'Kesehatan', title: 'Fisik & Kesehatan', icon: 'heart-pulse' },
+      { id: 4, short: 'Pendidikan', title: 'Riwayat Pendidikan', icon: 'graduation-cap' },
+      { id: 5, short: 'Kerja', title: 'Pengalaman Kerja', icon: 'briefcase' },
+      { id: 6, short: 'Sertifikat', title: 'Bahasa & Sertifikat', icon: 'languages' },
+      { id: 7, short: 'Paspor/JP', title: 'Paspor, SIM & Jepang', icon: 'plane' },
+      { id: 8, short: 'Keluarga', title: 'Data Keluarga', icon: 'users' },
+      { id: 9, short: 'Berkas', title: 'Motivasi & Upload Berkas', icon: 'file-check-2' }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI & WILAYAH INDONESIA
+    // =========================================================================
+    const state = {
+      screen: 'gate',
+      currentStep: 1,
+      fontLarge: false,
+      apiConnected: false,
+      clientInfo: null,
+      student_id: '',
+      access_pin: '',
+      status_form: 'DRAFT',
+      status_sertifikat: 'LOLOS_JFT_SSW',
+      revision_notes: '',
+      lolos_company: '',
+      lolos_field: '',
+      wilayahManual: false,
+      wilayahCache: { provinces: [], regencies: {}, districts: {}, villages: {} },
+      wilayahIds: { prov: '', kab: '', kec: '' },
+      data: {
+        kelas_jft: '', nik_ktp: '', nama_lengkap: '', nama_katakana: '',
+        nama_panggilan_id: '', nama_panggilan_katakana: '', tempat_lahir: '',
+        tgl_lahir_iso: '', gender_id: '', agama_id: 'ISLAM',
+        kewarganegaraan_id: 'INDONESIA', status_nikah_id: 'BELUM MENIKAH',
+        jumlah_anak: '', catatan_biodata: '',
+        ktp_provinsi: '', ktp_kabupaten: '', ktp_kecamatan: '', ktp_kelurahan: '', ktp_detail: '',
+        domisili_sama: true, alamat_domisili_lengkap: '',
+        no_wa: '', email: '', catatan_kontak: '',
+        tinggi_cm: '', berat_kg: '', gol_darah: '', ukuran_sepatu_jp: '', ukuran_pakaian: '',
+        lingkar_pinggang: '', lingkar_dada: '', inseam: '', tangan_dominan_id: 'KANAN',
+        mata_kiri_angka: '', mata_kanan_angka: '',
+        kacamata_id: 'TIDAK', buta_warna_id: 'TIDAK', kesehatan_umum_id: 'SEHAT / BAIK',
+        penyakit_kronis_id: 'TIDAK', riwayat_operasi_id: 'TIDAK', tgl_operasi_ym: '',
+        merokok_id: 'TIDAK', rokok_per_hari: '', alkohol_id: 'TIDAK',
+        tato_id: 'TIDAK', tindik_id: 'TIDAK', catatan_kesehatan: '',
+        sd_nama: '', sd_masuk: '', sd_lulus: '',
+        smp_nama: '', smp_masuk: '', smp_lulus: '',
+        smak_nama: '', smak_jenis_id: 'SMA', smak_jurusan_id: '', smak_masuk: '', smak_lulus: '',
+        kuliah_nama: '', kuliah_jenis_id: '', kuliah_jurusan_id: '', kuliah_masuk: '', kuliah_lulus: '',
+        catatan_pendidikan: '',
+        bahasa_dikuasai_id: 'INDONESIA, JEPANG',
+        lpk_nama: 'LPK HANIL JAPANESE & KOREAN CENTER', lpk_masuk: '', lpk_lulus: '',
+        paspor_punya_id: 'TIDAK', paspor_nomor: '', paspor_terbit: '', paspor_berakhir: '',
+        sim_c_punya_id: 'TIDAK', sim_c_terbit: '', sim_c_berakhir: '',
+        sim_a_punya_id: 'TIDAK', sim_a_terbit: '', sim_a_berakhir: '',
+        pernah_ke_jepang_id: 'TIDAK', visa_sebelumnya_id: '', lama_di_jepang: '', nomor_zairyu: '',
+        pernah_ajukan_visa_id: 'TIDAK', jumlah_visa_ditolak: '',
+        gj_pengalaman_id: 'TIDAK', gj_bidang_id: '', gj_perusahaan: '', gj_mulai: '', gj_selesai: '', gj_lokasi: '', gj_senmonkyu_id: 'TIDAK', gj_alasan_pulang_id: '',
+        curr_visa_id: '', curr_bidang_id: '', curr_perusahaan: '', curr_mulai: '', curr_selesai: '', curr_lokasi: '',
+        catatan_kriminal_id: 'TIDAK', keluarga_di_jepang_id: 'TIDAK', keluarga_di_jepang_detail_id: '',
+        ayah_nama: '', ayah_usia: '', ayah_pekerjaan_id: '', ayah_gaji: '', ayah_no_wa: '', ayah_status_tinggal_id: 'TINGGAL BERSAMA',
+        ibu_nama: '', ibu_usia: '', ibu_pekerjaan_id: '', ibu_gaji: '', ibu_no_wa_darurat: '', ibu_status_tinggal_id: 'TINGGAL BERSAMA',
+        persetujuan_keluarga_id: 'YA',
+        hobi_id: '', kelebihan_id: '', kekurangan_id: '', mokuteki_id: '',
+        alasan_selain_kerja_id: '', jiko_pr_id: '', keahlian_khusus_id: '',
+        hari_libur_id: '', keinginan_diterima_id: '', lama_ingin_kerja_id: '5 TAHUN',
+        harapan_gaji_bulanan: '', harapan_tabungan_1thn: '', rencana_pulang_id: '',
+        mapel_favorit_id: '', makanan_disukai_id: '', makanan_alergi_id: '',
+        siap_shift_malam_id: 'BERSEDIA', siap_lembur_id: 'BERSEDIA',
+        siap_babi_alkohol_id: 'BISA DIDISKUSIKAN', bisa_sepeda_id: 'YA',
+        siap_seluruh_jepang_id: 'BERSEDIA', target_bidang_id: '',
+        memakai_hijab_id: 'TIDAK', bersedia_lepas_hijab_id: 'BERSEDIA',
+        file_pasfoto_url: '', file_ktp_url: '', file_kk_url: '', file_ijazah_url: '',
+        file_jft_url: '', file_ssw1_url: '', file_ssw2_url: '', file_ssw3_url: '',
+        file_paspor_url: '', file_sim_url: '', file_senmonkyu_url: ''
+      },
+      custom: {},
+      jobs: [{ masuk: '', keluar: '', masih_kerja: false, perusahaan: '', bidang_id: '', bidang_other: '', posisi_id: '', posisi_other: '', deskripsi_id: '', gaji: '', alasan_id: '', alasan_other: '', alamat: '' }],
+      bahasaList: [{ sertifikat_id: 'LULUS JFT-BASIC A2', sertifikat_other: '', tgl: '' }],
+      sswList: [{ bidang_id: '', bidang_other: '', tgl: '' }],
+      familyList: [{ nama: '', hubungan_id: '', hubungan_other: '', usia: '', pekerjaan_id: '', pekerjaan_other: '', tinggal_id: 'TINGGAL BERSAMA' }]
+    };
+
+    // =========================================================================
+    // 4. HELPER NORMALISASI & UTILITAS
+    // =========================================================================
+    function hiraToKata(str) {
+      return String(str || '').replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+    }
+    function up(v) { return String(v || '').trim().toUpperCase(); }
+    function safeVal(v) { return String(v ?? '').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+    function normalizeWa(val) {
+      let s = String(val || '').replace(/[^0-9+]/g, '');
+      if (s.startsWith('+62')) s = '0' + s.slice(3);
+      else if (s.startsWith('62')) s = '0' + s.slice(2);
+      else if (s.startsWith('8')) s = '0' + s;
+      return s;
+    }
+
+    function dateToObj(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+      const [y, m, d] = iso.split('-').map(Number);
+      const bln = ['', 'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
+      const now = new Date();
+      let age = now.getFullYear() - y;
+      if ((now.getMonth() + 1) < m || ((now.getMonth() + 1) === m && now.getDate() < d)) age--;
+      return {
+        id: `${d} ${bln[m]} ${y}`,
+        jp: `${y}年${m}月${d}日`,
+        thn: String(y), bln: String(m), tgl: String(d),
+        usia: age >= 0 ? String(age) : '',
+        usia_jp: age >= 0 ? `${age}歳` : ''
+      };
+    }
+
+    function monthToObj(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return { id: '', jp: '' };
+      const [y, m] = ym.split('-').map(Number);
+      const bln = ['', 'JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
+      return { id: `${bln[m]} ${y}`, jp: `${y}年${m}月` };
+    }
+
+    function calcMonthsJp(startYm, endYm) {
+      if (!startYm || !endYm) return { id: '', jp: '' };
+      const [y1, m1] = startYm.split('-').map(Number);
+      const [y2, m2] = endYm.split('-').map(Number);
+      const diff = (y2 - y1) * 12 + (m2 - m1);
+      if (diff <= 0) return { id: '', jp: '' };
+      return { id: `${diff} BULAN`, jp: `${diff}か月` };
+    }
+
+    function lookupJp(dictKey, idVal, otherVal) {
+      if (!idVal) return { id: '', jp: '' };
+      if (idVal === 'LAINNYA') {
+        const txt = up(otherVal);
+        return { id: txt, jp: '' };
+      }
+      const list = DICT[dictKey] || [];
+      const found = list.find(x => x.id === idVal);
+      return found ? { id: found.id, jp: found.jp } : { id: up(idVal), jp: '' };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function setSyncStatus(text, color = 'bg-emerald-500') {
+      const dot = document.getElementById('syncDot');
+      const lbl = document.getElementById('autoSaveLabel');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${color} shrink-0`;
+      if (lbl) lbl.textContent = text;
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({
+          student_id: state.student_id,
+          access_pin: state.access_pin,
+          status_sertifikat: state.status_sertifikat,
+          data: state.data,
+          custom: state.custom,
+          jobs: state.jobs,
+          bahasaList: state.bahasaList,
+          sswList: state.sswList,
+          familyList: state.familyList
+        }));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 5. API CLIENT (TERHUBUNG LANGSUNG KE api-cv.neexasystem.com)
+    // =========================================================================
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(`${API_BASE}${path}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      const json = await res.json().catch(() => ({ ok: false, error: 'Respons server tidak valid.' }));
+      if (!res.ok && json.ok !== false) json.ok = false;
+      return json;
+    }
+
+    async function checkClientConnection() {
+      const badge = document.getElementById('apiConnBadge');
+      try {
+        const res = await apiFetch(`/api/client/${encodeURIComponent(CLIENT_SLUG)}`, { method: 'GET' });
+        if (res.ok && res.data) {
+          state.apiConnected = true;
+          state.clientInfo = res.data;
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Terhubung';
+          if (res.data.system_active === false) {
+            document.getElementById('systemInactiveBanner').classList.remove('hidden');
+          }
+        } else {
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Offline';
+        }
+      } catch (_) {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Siaga';
+      }
+    }
+
+    // =========================================================================
+    // 6. FETCH DATA WILAYAH INDONESIA (CASCADING JSON + FALLBACK MANUAL)
+    // =========================================================================
+    async function fetchWilayahJson(endpoint) {
+      for (const base of WILAYAH_BASES) {
+        try {
+          const r = await fetch(`${base}/${endpoint}`);
+          if (r.ok) return await r.json();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function loadProvincesIntoSelect() {
+      const sel = document.getElementById('selProv');
+      if (!sel) return;
+      if (!state.wilayahCache.provinces.length) {
+        const list = await fetchWilayahJson('provinces.json');
+        if (Array.isArray(list) && list.length) {
+          state.wilayahCache.provinces = list;
+        } else {
+          state.wilayahManual = true;
+          renderWilayahSection();
+          return;
+        }
+      }
+      sel.innerHTML = `<option value="">— Pilih Provinsi —</option>` +
+        state.wilayahCache.provinces.map(p =>
+          `<option value="${safeVal(p.name)}" data-wid="${p.id}" ${up(state.data.ktp_provinsi) === up(p.name) ? 'selected' : ''}>${p.name}</option>`
+        ).join('');
+
+      const matched = state.wilayahCache.provinces.find(p => up(p.name) === up(state.data.ktp_provinsi));
+      if (matched) {
+        state.wilayahIds.prov = matched.id;
+        await loadRegenciesIntoSelect(matched.id);
+      }
+    }
+
+    async function loadRegenciesIntoSelect(provId) {
+      const sel = document.getElementById('selKab');
+      if (!sel || !provId) return;
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Memuat Kabupaten/Kota...</option>';
+      if (!state.wilayahCache.regencies[provId]) {
+        const list = await fetchWilayahJson(`regencies/${provId}.json`);
+        state.wilayahCache.regencies[provId] = Array.isArray(list) ? list : [];
+      }
+      const list = state.wilayahCache.regencies[provId];
+      sel.disabled = false;
+      sel.innerHTML = `<option value="">— Pilih Kabupaten / Kota —</option>` +
+        list.map(k => `<option value="${safeVal(k.name)}" data-wid="${k.id}" ${up(state.data.ktp_kabupaten) === up(k.name) ? 'selected' : ''}>${k.name}</option>`).join('');
+
+      const matched = list.find(k => up(k.name) === up(state.data.ktp_kabupaten));
+      if (matched) {
+        state.wilayahIds.kab = matched.id;
+        await loadDistrictsIntoSelect(matched.id);
+      }
+    }
+
+    async function loadDistrictsIntoSelect(kabId) {
+      const sel = document.getElementById('selKec');
+      if (!sel || !kabId) return;
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Memuat Kecamatan...</option>';
+      if (!state.wilayahCache.districts[kabId]) {
+        const list = await fetchWilayahJson(`districts/${kabId}.json`);
+        state.wilayahCache.districts[kabId] = Array.isArray(list) ? list : [];
+      }
+      const list = state.wilayahCache.districts[kabId];
+      sel.disabled = false;
+      sel.innerHTML = `<option value="">— Pilih Kecamatan —</option>` +
+        list.map(k => `<option value="${safeVal(k.name)}" data-wid="${k.id}" ${up(state.data.ktp_kecamatan) === up(k.name) ? 'selected' : ''}>${k.name}</option>`).join('');
+
+      const matched = list.find(k => up(k.name) === up(state.data.ktp_kecamatan));
+      if (matched) {
+        state.wilayahIds.kec = matched.id;
+        await loadVillagesIntoSelect(matched.id);
+      }
+    }
+
+    async function loadVillagesIntoSelect(kecId) {
+      const sel = document.getElementById('selKel');
+      if (!sel || !kecId) return;
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Memuat Kelurahan/Desa...</option>';
+      if (!state.wilayahCache.villages[kecId]) {
+        const list = await fetchWilayahJson(`villages/${kecId}.json`);
+        state.wilayahCache.villages[kecId] = Array.isArray(list) ? list : [];
+      }
+      const list = state.wilayahCache.villages[kecId];
+      sel.disabled = false;
+      sel.innerHTML = `<option value="">— Pilih Kelurahan / Desa —</option>` +
+        list.map(v => `<option value="${safeVal(v.name)}" ${up(state.data.ktp_kelurahan) === up(v.name) ? 'selected' : ''}>${v.name}</option>`).join('');
+    }
+
+    function updateAlamatPreview() {
+      const d = state.data;
+      const full = [d.ktp_detail, d.ktp_kelurahan, d.ktp_kecamatan, d.ktp_kabupaten, d.ktp_provinsi]
+        .filter(Boolean).map(up).join(', ');
+      const el = document.getElementById('alamatFullPreview');
+      if (el) el.textContent = full || 'Belum lengkap';
+    }
+
+    // =========================================================================
+    // 7. KOMPRESI & UPLOAD FILE KE GOOGLE DRIVE VIA WORKER
+    // =========================================================================
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = () => resolve({
+            base64: String(reader.result).split(',')[1],
+            mime: file.type || 'application/pdf',
+            ext: (file.name.split('.').pop() || 'pdf').toLowerCase()
+          });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg', ext: 'jpg' });
+        };
+        img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+        img.src = url;
+      });
+    }
+
+    async function handleFileUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const key = inputEl.dataset.filekey;
+      const label = inputEl.dataset.filelabel || key;
+      const statusEl = document.getElementById(`fstatus_${key}`);
+      const noteEl = document.getElementById(`fnote_${key}`);
+
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Ukuran file maksimal 8 MB.');
+        return;
+      }
+      if (statusEl) {
+        statusEl.textContent = 'MENGUNGGAH...';
+        statusEl.className = 'text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full';
+      }
+      try {
+        const prepared = await compressImageToBase64(file);
+        const res = await apiFetch('/api/student/upload', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin,
+            student_name: up(state.data.nama_lengkap) || 'SISWA',
+            column_name: key,
+            file_label: label,
+            mime_type: prepared.mime,
+            file_ext: prepared.ext,
+            base64_data: prepared.base64
+          })
+        });
+        if (res.ok && res.data && (res.data.file_url || res.data.url)) {
+          const url = res.data.file_url || res.data.url;
+          state.data[key] = url;
+          saveLocalBackup();
+          if (statusEl) {
+            statusEl.textContent = 'TERUPLOAD';
+            statusEl.className = 'text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full';
+          }
+          if (noteEl) noteEl.textContent = file.name;
+          showToast(`${label} berhasil diunggah!`);
+        } else {
+          throw new Error(res.error || 'Gagal mengunggah berkas.');
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'GAGAL';
+          statusEl.className = 'text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-full';
+        }
+        showToast(err.message || 'Gagal mengunggah file. Coba lagi.');
+      }
+    }
+
+    // =========================================================================
+    // 8. BANGUN PAYLOAD LENGKAP (378 KOLOM MATI) & HYDRATE DARI SERVER
+    // =========================================================================
+    function buildFullPayload(targetStatus) {
+      const d = state.data;
+      const c = state.custom;
+      const p = {};
+      const dob = dateToObj(d.tgl_lahir_iso);
+      const fullAddr = [d.ktp_detail, d.ktp_kelurahan, d.ktp_kecamatan, d.ktp_kabupaten, d.ktp_provinsi].filter(Boolean).map(up).join(', ');
+      const putPair = (base, dictKey, val, customKey) => {
+        const res = lookupJp(dictKey, val, c[customKey || base + '_id']);
+        p[base + '_id'] = res.id;
+        p[base + '_jp'] = res.jp;
+      };
+
+      p.status_form = targetStatus || state.status_form || 'DRAFT';
+      p.status_sertifikat = state.status_sertifikat;
+      p.kelas_jft = up(d.kelas_jft);
+      p.nik_ktp = String(d.nik_ktp || '').replace(/[^0-9]/g, '');
+      p.nama_lengkap = up(d.nama_lengkap);
+      p.nama_katakana = hiraToKata(d.nama_katakana).replace(/\s+/g, '　').trim();
+      p.nama_panggilan_id = up(d.nama_panggilan_id);
+      p.nama_panggilan_katakana = hiraToKata(d.nama_panggilan_katakana).trim();
+      p.tempat_lahir = up(d.tempat_lahir);
+      if (dob) {
+        p.tgl_lahir_id = dob.id; p.tgl_lahir_jp = dob.jp;
+        p.tgl_lahir_thn = dob.thn; p.tgl_lahir_bln = dob.bln; p.tgl_lahir_tgl = dob.tgl;
+        p.usia = dob.usia; p.usia_jp = dob.usia_jp;
+      }
+      putPair('gender', 'gender', d.gender_id);
+      putPair('agama', 'agama', d.agama_id);
+      p.kewarganegaraan_id = up(d.kewarganegaraan_id);
+      p.kewarganegaraan_jp = up(d.kewarganegaraan_id) === 'INDONESIA' ? 'インドネシア' : '';
+      putPair('status_nikah', 'nikah', d.status_nikah_id);
+      p.jumlah_anak = (d.status_nikah_id === 'MENIKAH' || d.status_nikah_id === 'BERCERAI') ? String(d.jumlah_anak || '') : '';
+      p.catatan_biodata = up(d.catatan_biodata);
+
+      p.ktp_provinsi = up(d.ktp_provinsi);
+      p.ktp_kabupaten = up(d.ktp_kabupaten);
+      p.ktp_kecamatan = up(d.ktp_kecamatan);
+      p.ktp_kelurahan = up(d.ktp_kelurahan);
+      p.ktp_detail = up(d.ktp_detail);
+      p.alamat_ktp_lengkap = fullAddr;
+      p.alamat_domisili_lengkap = d.domisili_sama ? fullAddr : up(d.alamat_domisili_lengkap);
+      p.no_wa = normalizeWa(d.no_wa);
+      p.email = String(d.email || '').trim().toLowerCase();
+      p.catatan_kontak = up(d.catatan_kontak);
+
+      p.tinggi_cm = d.tinggi_cm ? `${d.tinggi_cm}` : '';
+      p.berat_kg = d.berat_kg ? `${d.berat_kg}` : '';
+      p.gol_darah = up(d.gol_darah);
+      p.ukuran_sepatu_jp = d.ukuran_sepatu_jp ? `${d.ukuran_sepatu_jp}` : '';
+      p.ukuran_pakaian = up(d.ukuran_pakaian);
+      p.lingkar_pinggang = d.lingkar_pinggang ? `${d.lingkar_pinggang}` : '';
+      p.lingkar_dada = d.lingkar_dada ? `${d.lingkar_dada}` : '';
+      p.inseam = d.inseam ? `${d.inseam}` : '';
+      putPair('tangan_dominan', 'tangan', d.tangan_dominan_id);
+      p.mata_kiri_angka = String(d.mata_kiri_angka || '').trim();
+      p.mata_kanan_angka = String(d.mata_kanan_angka || '').trim();
+      putPair('kacamata', 'yaTidak', d.kacamata_id);
+      putPair('buta_warna', 'yaTidak', d.buta_warna_id);
+      putPair('kesehatan_umum', 'kesehatanUmum', d.kesehatan_umum_id);
+      putPair('penyakit_kronis', 'yaTidak', d.penyakit_kronis_id);
+      putPair('riwayat_operasi', 'yaTidak', d.riwayat_operasi_id);
+      const opM = d.riwayat_operasi_id === 'YA' ? monthToObj(d.tgl_operasi_ym) : { id: '', jp: '' };
+      p.tgl_operasi_id = opM.id; p.tgl_operasi_jp = opM.jp;
+      putPair('merokok', 'yaTidak', d.merokok_id);
+      p.rokok_per_hari = d.merokok_id === 'YA' ? String(d.rokok_per_hari || '') : '';
+      putPair('alkohol', 'yaTidak', d.alkohol_id);
+      putPair('tato', 'yaTidak', d.tato_id);
+      putPair('tindik', 'yaTidak', d.tindik_id);
+      p.catatan_kesehatan = up(d.catatan_kesehatan);
+
+      const eduFill = (prefix, nama, masuk, lulus) => {
+        p[prefix + '_nama'] = up(nama);
+        const m1 = monthToObj(masuk), m2 = monthToObj(lulus);
+        p[prefix + '_masuk_id'] = m1.id; p[prefix + '_masuk_jp'] = m1.jp;
+        p[prefix + '_lulus_id'] = m2.id; p[prefix + '_lulus_jp'] = m2.jp;
+      };
+      eduFill('sd', d.sd_nama, d.sd_masuk, d.sd_lulus);
+      eduFill('smp', d.smp_nama, d.smp_masuk, d.smp_lulus);
+      eduFill('smak', d.smak_nama, d.smak_masuk, d.smak_lulus);
+      putPair('smak_jenis', 'jenisSmak', d.smak_jenis_id);
+      putPair('smak_jurusan', d.smak_jenis_id === 'SMK' ? 'jurusanSmk' : 'jurusanSma', d.smak_jurusan_id);
+      eduFill('kuliah', d.kuliah_nama, d.kuliah_masuk, d.kuliah_lulus);
+      putPair('kuliah_jenis', 'jenisKuliah', d.kuliah_jenis_id);
+      putPair('kuliah_jurusan', 'jurusanKuliah', d.kuliah_jurusan_id);
+      p.catatan_pendidikan = up(d.catatan_pendidikan);
+
+      // 4 slot kerja mati + kerja_tambahan
+      for (let i = 0; i < 4; i++) {
+        const j = state.jobs[i] || {};
+        const idx = i + 1;
+        const m1 = monthToObj(j.masuk);
+        const m2 = j.masih_kerja ? { id: 'SEKARANG', jp: '現在' } : monthToObj(j.keluar);
+        const bid = lookupJp('bidangIndustri', j.bidang_id, j.bidang_other);
+        const pos = lookupJp('posisiKerja', j.posisi_id, j.posisi_other);
+        const als = lookupJp('alasanBerhenti', j.alasan_id, j.alasan_other);
+        p[`kerja_${idx}_masuk_id`] = m1.id; p[`kerja_${idx}_masuk_jp`] = m1.jp;
+        p[`kerja_${idx}_keluar_id`] = m2.id; p[`kerja_${idx}_keluar_jp`] = m2.jp;
+        p[`kerja_${idx}_perusahaan`] = up(j.perusahaan);
+        p[`kerja_${idx}_bidang_id`] = bid.id; p[`kerja_${idx}_bidang_jp`] = bid.jp;
+        p[`kerja_${idx}_posisi_id`] = pos.id; p[`kerja_${idx}_posisi_jp`] = pos.jp;
+        p[`kerja_${idx}_deskripsi_id`] = up(j.deskripsi_id);
+        p[`kerja_${idx}_gaji`] = String(j.gaji || '').replace(/[^0-9.,]/g, '');
+        p[`kerja_${idx}_alasan_berhenti_id`] = als.id; p[`kerja_${idx}_alasan_berhenti_jp`] = als.jp;
+        p[`kerja_${idx}_alamat`] = up(j.alamat);
+      }
+      p.kerja_tambahan = state.jobs.slice(4).map((j, k) => {
+        const pos = lookupJp('posisiKerja', j.posisi_id, j.posisi_other).id;
+        return `[${k + 5}] ${up(j.perusahaan)} (${pos}) ${j.masuk || ''}–${j.masih_kerja ? 'SEKARANG' : (j.keluar || '')}`;
+      }).join(' | ');
+
+      // Bahasa, LPK, 2 Sertifikat Bahasa + overflow, 3 SSW
+      p.bahasa_dikuasai_id = up(d.bahasa_dikuasai_id);
+      eduFill('lpk', d.lpk_nama, d.lpk_masuk, d.lpk_lulus);
+      const lamaLpk = calcMonthsJp(d.lpk_masuk, d.lpk_lulus);
+      p.lpk_lama_belajar_id = lamaLpk.id; p.lpk_lama_belajar_jp = lamaLpk.jp;
+      for (let i = 0; i < 2; i++) {
+        const b = state.bahasaList[i] || {};
+        const sert = lookupJp('sertifikatBahasa', b.sertifikat_id, b.sertifikat_other);
+        const tm = monthToObj(b.tgl);
+        p[`bahasa_${i + 1}_sertifikat_id`] = sert.id; p[`bahasa_${i + 1}_sertifikat_jp`] = sert.jp;
+        p[`bahasa_${i + 1}_tgl_id`] = tm.id; p[`bahasa_${i + 1}_tgl_jp`] = tm.jp;
+      }
+      p.bahasa_tambahan = state.bahasaList.slice(2).map(b => `${lookupJp('sertifikatBahasa', b.sertifikat_id, b.sertifikat_other).id} (${b.tgl || ''})`).join(' | ');
+      for (let i = 0; i < 3; i++) {
+        const s = state.sswList[i] || {};
+        const bid = lookupJp('bidangSsw', s.bidang_id, s.bidang_other);
+        const tm = monthToObj(s.tgl);
+        p[`ssw_${i + 1}_bidang_id`] = bid.id; p[`ssw_${i + 1}_bidang_jp`] = bid.jp;
+        p[`ssw_${i + 1}_tgl_id`] = tm.id; p[`ssw_${i + 1}_tgl_jp`] = tm.jp;
+      }
+
+      // Paspor, SIM, Riwayat Jepang
+      putPair('paspor_punya', 'punyaTidak', d.paspor_punya_id);
+      p.paspor_nomor = d.paspor_punya_id === 'YA' ? up(d.paspor_nomor) : '';
+      const pt1 = d.paspor_punya_id === 'YA' ? dateToObj(d.paspor_terbit) : null;
+      const pt2 = d.paspor_punya_id === 'YA' ? dateToObj(d.paspor_berakhir) : null;
+      p.paspor_terbit_id = pt1 ? pt1.id : ''; p.paspor_terbit_jp = pt1 ? pt1.jp : '';
+      p.paspor_berakhir_id = pt2 ? pt2.id : ''; p.paspor_berakhir_jp = pt2 ? pt2.jp : '';
+
+      putPair('sim_c_punya', 'punyaTidak', d.sim_c_punya_id);
+      putPair('sim_a_punya', 'punyaTidak', d.sim_a_punya_id);
+      putPair('pernah_ke_jepang', 'yaTidak', d.pernah_ke_jepang_id);
+      if (d.pernah_ke_jepang_id === 'YA') {
+        putPair('visa_sebelumnya', 'visaJepang', d.visa_sebelumnya_id);
+        p.lama_di_jepang = up(d.lama_di_jepang);
+        p.nomor_zairyu = up(d.nomor_zairyu);
+      } else {
+        p.visa_sebelumnya_id = ''; p.visa_sebelumnya_jp = ''; p.lama_di_jepang = ''; p.nomor_zairyu = '';
+      }
+      putPair('pernah_ajukan_visa', 'yaTidak', d.pernah_ajukan_visa_id);
+      p.jumlah_visa_ditolak = d.pernah_ajukan_visa_id === 'YA' ? String(d.jumlah_visa_ditolak || '') : '';
+
+      putPair('gj_pengalaman', 'yaTidak', d.gj_pengalaman_id);
+      if (d.gj_pengalaman_id === 'YA') {
+        p.gj_bidang_id = up(d.gj_bidang_id);
+        p.gj_perusahaan = up(d.gj_perusahaan);
+        p.gj_periode_mulai_jp = monthToObj(d.gj_mulai).jp;
+        p.gj_periode_selesai_jp = monthToObj(d.gj_selesai).jp;
+        p.gj_periode_full_jp = (p.gj_periode_mulai_jp || p.gj_periode_selesai_jp) ? `${p.gj_periode_mulai_jp}〜${p.gj_periode_selesai_jp}` : '';
+        p.gj_lokasi = up(d.gj_lokasi);
+        putPair('gj_senmonkyu', 'punyaTidak', d.gj_senmonkyu_id);
+        p.gj_alasan_pulang_id = up(d.gj_alasan_pulang_id);
+      } else {
+        p.gj_bidang_id = ''; p.gj_perusahaan = ''; p.gj_periode_mulai_jp = ''; p.gj_periode_selesai_jp = ''; p.gj_periode_full_jp = ''; p.gj_lokasi = ''; p.gj_senmonkyu_id = ''; p.gj_senmonkyu_jp = ''; p.gj_alasan_pulang_id = '';
+      }
+      putPair('catatan_kriminal', 'yaTidak', d.catatan_kriminal_id);
+      putPair('keluarga_di_jepang', 'yaTidak', d.keluarga_di_jepang_id);
+      p.keluarga_di_jepang_detail_id = d.keluarga_di_jepang_id === 'YA' ? up(d.keluarga_di_jepang_detail_id) : '';
+
+      // Keluarga (Ayah + Ibu + 4 saudara + overflow)
+      p.ayah_nama = up(d.ayah_nama); p.ayah_hubungan_id = 'AYAH'; p.ayah_hubungan_jp = '父';
+      p.ayah_usia = String(d.ayah_usia || '');
+      putPair('ayah_pekerjaan', 'pekerjaanKeluarga', d.ayah_pekerjaan_id);
+      p.ayah_gaji = String(d.ayah_gaji || ''); p.ayah_no_wa = normalizeWa(d.ayah_no_wa);
+      putPair('ayah_status_tinggal', 'statusTinggal', d.ayah_status_tinggal_id);
+
+      p.ibu_nama = up(d.ibu_nama); p.ibu_hubungan_id = 'IBU'; p.ibu_hubungan_jp = '母';
+      p.ibu_usia = String(d.ibu_usia || '');
+      putPair('ibu_pekerjaan', 'pekerjaanKeluarga', d.ibu_pekerjaan_id);
+      p.ibu_gaji = String(d.ibu_gaji || ''); p.ibu_no_wa_darurat = normalizeWa(d.ibu_no_wa_darurat);
+      putPair('ibu_status_tinggal', 'statusTinggal', d.ibu_status_tinggal_id);
+
+      for (let i = 0; i < 4; i++) {
+        const f = state.familyList[i] || {};
+        const idx = i + 1;
+        const hub = lookupJp('hubunganKeluarga', f.hubungan_id, f.hubungan_other);
+        const pek = lookupJp('pekerjaanKeluarga', f.pekerjaan_id, f.pekerjaan_other);
+        const tgl = lookupJp('statusTinggal', f.tinggal_id);
+        p[`kel_${idx}_nama`] = up(f.nama);
+        p[`kel_${idx}_hubungan_id`] = hub.id; p[`kel_${idx}_hubungan_jp`] = hub.jp;
+        p[`kel_${idx}_usia`] = String(f.usia || '');
+        p[`kel_${idx}_pekerjaan_id`] = pek.id; p[`kel_${idx}_pekerjaan_jp`] = pek.jp;
+        p[`kel_${idx}_status_tinggal_id`] = tgl.id; p[`kel_${idx}_status_tinggal_jp`] = tgl.jp;
+      }
+      p.keluarga_tambahan = state.familyList.slice(4).map(f =>
+        `${up(f.nama)} (${lookupJp('hubunganKeluarga', f.hubungan_id, f.hubungan_other).id}, ${f.usia || '-'} thn)`
+      ).join(' | ');
+      putPair('persetujuan_keluarga', 'yaTidak', d.persetujuan_keluarga_id);
+
+      // Profil Diri, Motivasi, Kesiapan & Hijab
+      p.hobi_id = up(d.hobi_id); p.kelebihan_id = up(d.kelebihan_id); p.kekurangan_id = up(d.kekurangan_id);
+      p.mokuteki_id = up(d.mokuteki_id); p.alasan_selain_kerja_id = up(d.alasan_selain_kerja_id);
+      p.jiko_pr_id = up(d.jiko_pr_id); p.keahlian_khusus_id = up(d.keahlian_khusus_id);
+      p.hari_libur_id = up(d.hari_libur_id); p.keinginan_diterima_id = up(d.keinginan_diterima_id);
+      putPair('lama_ingin_kerja', 'lamaKerja', d.lama_ingin_kerja_id);
+      p.harapan_gaji_bulanan = String(d.harapan_gaji_bulanan || '');
+      p.harapan_tabungan_1thn = String(d.harapan_tabungan_1thn || '');
+      p.rencana_pulang_id = up(d.rencana_pulang_id);
+      p.mapel_favorit_id = up(d.mapel_favorit_id);
+      p.makanan_disukai_id = up(d.makanan_disukai_id);
+      p.makanan_alergi_id = up(d.makanan_alergi_id);
+      putPair('siap_shift_malam', 'kesiapan', d.siap_shift_malam_id);
+      putPair('siap_lembur', 'kesiapan', d.siap_lembur_id);
+      putPair('siap_babi_alkohol', 'kesiapan', d.siap_babi_alkohol_id);
+      putPair('bisa_sepeda', 'yaTidak', d.bisa_sepeda_id);
+      putPair('siap_seluruh_jepang', 'kesiapan', d.siap_seluruh_jepang_id);
+      putPair('target_bidang', 'bidangSsw', d.target_bidang_id);
+      if (d.gender_id === 'PEREMPUAN') {
+        putPair('memakai_hijab', 'yaTidak', d.memakai_hijab_id);
+        if (d.memakai_hijab_id === 'YA') putPair('bersedia_lepas_hijab', 'kesiapan', d.bersedia_lepas_hijab_id);
+        else { p.bersedia_lepas_hijab_id = ''; p.bersedia_lepas_hijab_jp = ''; }
+      } else {
+        p.memakai_hijab_id = ''; p.memakai_hijab_jp = ''; p.bersedia_lepas_hijab_id = ''; p.bersedia_lepas_hijab_jp = '';
+      }
+
+      // Berkas URL
+      ['file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_jft_url','file_ssw1_url','file_ssw2_url','file_ssw3_url','file_paspor_url','file_sim_url','file_senmonkyu_url'].forEach(k => {
+        if (d[k]) p[k] = d[k];
+      });
+      return p;
+    }
+
+    function hydrateFromServerRow(row) {
+      if (!row) return;
+      const d = state.data;
+      state.status_form = row.status_form || 'DRAFT';
+      state.status_sertifikat = row.status_sertifikat || 'LOLOS_JFT_SSW';
+      state.revision_notes = row.revision_notes_json || '';
+      try {
+        const parsedNote = JSON.parse(row.revision_notes_json || '{}');
+        if (parsedNote && typeof parsedNote === 'object') {
+          if (parsedNote.lapor_lolos_perusahaan) state.lolos_company = String(parsedNote.lapor_lolos_perusahaan);
+          if (parsedNote.lapor_lolos_bidang) state.lolos_field = String(parsedNote.lapor_lolos_bidang);
+        }
+      } catch (_) {}
+      if (row.nama_perusahaan_jepang) state.lolos_company = String(row.nama_perusahaan_jepang);
+      if (row.bidang_job_diterima) state.lolos_field = String(row.bidang_job_diterima);
+
+      const directKeys = [
+        'kelas_jft','nik_ktp','nama_lengkap','nama_katakana','nama_panggilan_id','nama_panggilan_katakana',
+        'tempat_lahir','gender_id','agama_id','kewarganegaraan_id','status_nikah_id','jumlah_anak','catatan_biodata',
+        'ktp_provinsi','ktp_kabupaten','ktp_kecamatan','ktp_kelurahan','ktp_detail','alamat_domisili_lengkap',
+        'no_wa','email','catatan_kontak','tinggi_cm','berat_kg','gol_darah','ukuran_sepatu_jp','ukuran_pakaian',
+        'lingkar_pinggang','lingkar_dada','inseam','tangan_dominan_id','mata_kiri_angka','mata_kanan_angka',
+        'kacamata_id','buta_warna_id','kesehatan_umum_id','penyakit_kronis_id','riwayat_operasi_id','merokok_id',
+        'rokok_per_hari','alkohol_id','tato_id','tindik_id','catatan_kesehatan','sd_nama','smp_nama','smak_nama',
+        'smak_jenis_id','smak_jurusan_id','kuliah_nama','kuliah_jenis_id','kuliah_jurusan_id','catatan_pendidikan',
+        'bahasa_dikuasai_id','lpk_nama','paspor_punya_id','paspor_nomor','sim_c_punya_id','sim_a_punya_id',
+        'pernah_ke_jepang_id','visa_sebelumnya_id','lama_di_jepang','nomor_zairyu','pernah_ajukan_visa_id',
+        'jumlah_visa_ditolak','gj_pengalaman_id','gj_bidang_id','gj_perusahaan','gj_lokasi','gj_senmonkyu_id',
+        'gj_alasan_pulang_id','catatan_kriminal_id','keluarga_di_jepang_id','keluarga_di_jepang_detail_id',
+        'ayah_nama','ayah_usia','ayah_pekerjaan_id','ayah_gaji','ayah_no_wa','ayah_status_tinggal_id',
+        'ibu_nama','ibu_usia','ibu_pekerjaan_id','ibu_gaji','ibu_no_wa_darurat','ibu_status_tinggal_id',
+        'persetujuan_keluarga_id','hobi_id','kelebihan_id','kekurangan_id','mokuteki_id','alasan_selain_kerja_id',
+        'jiko_pr_id','keahlian_khusus_id','hari_libur_id','keinginan_diterima_id','lama_ingin_kerja_id',
+        'harapan_gaji_bulanan','harapan_tabungan_1thn','rencana_pulang_id','mapel_favorit_id','makanan_disukai_id',
+        'makanan_alergi_id','siap_shift_malam_id','siap_lembur_id','siap_babi_alkohol_id','bisa_sepeda_id',
+        'siap_seluruh_jepang_id','target_bidang_id','memakai_hijab_id','bersedia_lepas_hijab_id',
+        'file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_jft_url','file_ssw1_url',
+        'file_ssw2_url','file_ssw3_url','file_paspor_url','file_sim_url','file_senmonkyu_url'
+      ];
+      directKeys.forEach(k => { if (row[k] !== undefined && row[k] !== '') d[k] = String(row[k]); });
+      if (row.tgl_lahir_thn && row.tgl_lahir_bln && row.tgl_lahir_tgl) {
+        d.tgl_lahir_iso = `${row.tgl_lahir_thn}-${String(row.tgl_lahir_bln).padStart(2,'0')}-${String(row.tgl_lahir_tgl).padStart(2,'0')}`;
+      }
+      d.domisili_sama = !row.alamat_domisili_lengkap || row.alamat_domisili_lengkap === row.alamat_ktp_lengkap;
+
+      const loadedJobs = [];
+      for (let i = 1; i <= 4; i++) {
+        if (row[`kerja_${i}_perusahaan`] || row[`kerja_${i}_posisi_id`]) {
+          loadedJobs.push({
+            masuk: '', keluar: '', masih_kerja: row[`kerja_${i}_keluar_jp`] === '現在',
+            perusahaan: row[`kerja_${i}_perusahaan`] || '',
+            bidang_id: row[`kerja_${i}_bidang_id`] || '', bidang_other: '',
+            posisi_id: row[`kerja_${i}_posisi_id`] || '', posisi_other: '',
+            deskripsi_id: row[`kerja_${i}_deskripsi_id`] || '',
+            gaji: row[`kerja_${i}_gaji`] || '',
+            alasan_id: row[`kerja_${i}_alasan_berhenti_id`] || '', alasan_other: '',
+            alamat: row[`kerja_${i}_alamat`] || ''
+          });
+        }
+      }
+      if (loadedJobs.length) state.jobs = loadedJobs;
+
+      const loadedFam = [];
+      for (let i = 1; i <= 4; i++) {
+        if (row[`kel_${i}_nama`] || row[`kel_${i}_hubungan_id`]) {
+          loadedFam.push({
+            nama: row[`kel_${i}_nama`] || '',
+            hubungan_id: row[`kel_${i}_hubungan_id`] || '', hubungan_other: '',
+            usia: row[`kel_${i}_usia`] || '',
+            pekerjaan_id: row[`kel_${i}_pekerjaan_id`] || '', pekerjaan_other: '',
+            tinggal_id: row[`kel_${i}_status_tinggal_id`] || 'TINGGAL BERSAMA'
+          });
+        }
+      }
+      if (loadedFam.length) state.familyList = loadedFam;
+    }
+
+    async function saveToServer(targetStatus = 'DRAFT', silent = false) {
+      if (!state.student_id) return false;
+      setSyncStatus('Menyimpan...', 'bg-amber-400');
+      saveLocalBackup();
+      try {
+        const res = await apiFetch('/api/student/save', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin,
+            payload: buildFullPayload(targetStatus)
+          })
+        });
+        if (res.ok) {
+          state.status_form = (res.data && res.data.status_form) || targetStatus;
+          updateStatusBadge();
+          setSyncStatus('Tersimpan', 'bg-emerald-500');
+          if (!silent) showToast(targetStatus === 'SUBMITTED' ? 'Data CV berhasil dikirim!' : 'Draf berhasil disimpan!');
+          return true;
+        }
+        throw new Error(res.error || 'Gagal menyimpan ke server.');
+      } catch (err) {
+        setSyncStatus('Tersimpan lokal', 'bg-amber-500');
+        if (!silent) showToast(err.message || 'Gagal menyambung ke server, draf aman tersimpan di perangkat.');
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 9. 9 ILUSTRASI GARIS MINIMALIS UNIK PER LANGKAH
+    // =========================================================================
+    function getStepIllustration(stepNum) {
+      const base = '<line x1="22" y1="74" x2="338" y2="74" stroke="#c81e1e" stroke-opacity="0.35"/>';
+      const svgs = {
+        1: `
+          <rect x="114" y="16" width="132" height="58" rx="7" fill="#fff8f7" stroke="#c81e1e"/>
+          <rect x="124" y="26" width="32" height="38" rx="4" fill="#fee2e2" stroke="#c81e1e"/>
+          <circle cx="140" cy="40" r="6.5" fill="#ffffff" stroke="#c81e1e"/>
+          <path d="M129 60 C131 52 149 52 151 60" fill="#ffffff" stroke="#c81e1e"/>
+          <line x1="166" y1="32" x2="226" y2="32" stroke="#b91c1c"/>
+          <line x1="166" y1="42" x2="214" y2="42" stroke="#c81e1e" stroke-opacity="0.65"/>
+          <line x1="166" y1="52" x2="202" y2="52" stroke="#c81e1e" stroke-opacity="0.5"/>
+          <circle cx="228" cy="56" r="8" fill="#fee2e2" stroke="#dc2626"/>
+          <path d="M225 56 L227.5 58.5 L232 53.5" stroke="#c81e1e"/>
+          <path d="M72 74 L86 42 L94 46 L80 74" fill="#fff5f5" stroke="#c81e1e" stroke-opacity="0.75"/>
+          <path d="M266 36 C272 28 282 28 282 36 C282 44 272 46 266 36 Z" fill="#fee2e2" stroke="#e11d48" stroke-opacity="0.7"/>
+          ${base}
+        `,
+        2: `
+          <path d="M70 74 V46 L94 28 L118 46 V74" fill="#fff8f7" stroke="#c81e1e"/>
+          <path d="M64 49 L94 26 L124 49" stroke="#c81e1e"/>
+          <rect x="86" y="54" width="16" height="20" rx="1.5" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M180 68 C180 68 160 47 160 33 C160 22 169 13 180 13 C191 13 200 22 200 33 C200 47 180 68 180 68 Z" fill="#fee2e2" stroke="#c81e1e"/>
+          <circle cx="180" cy="33" r="7" fill="#ffffff" stroke="#c81e1e"/>
+          <ellipse cx="180" cy="70" rx="18" ry="3.5" stroke="#c81e1e" stroke-opacity="0.4"/>
+          <rect x="234" y="32" width="26" height="42" rx="4" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="243" y1="37" x2="251" y2="37" stroke="#c81e1e" stroke-opacity="0.6"/>
+          <rect x="268" y="46" width="32" height="22" rx="3" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M269 48 L284 59 L299 48" stroke="#c81e1e"/>
+          ${base}
+        `,
+        3: `
+          <rect x="74" y="18" width="18" height="56" rx="2.5" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="74" y1="28" x2="83" y2="28" stroke="#c81e1e"/>
+          <line x1="74" y1="38" x2="80" y2="38" stroke="#c81e1e"/>
+          <line x1="74" y1="48" x2="84" y2="48" stroke="#c81e1e"/>
+          <line x1="74" y1="58" x2="80" y2="58" stroke="#c81e1e"/>
+          <path d="M180 64 C180 64 146 46 146 29 C146 20 153 14 162 14 C169 14 176 18 180 24 C184 18 191 14 198 14 C207 14 214 20 214 29 C214 46 180 64 180 64 Z" fill="#fee2e2" stroke="#c81e1e"/>
+          <polyline points="124,42 158,42 166,28 175,52 184,34 191,42 232,42" stroke="#b91c1c" stroke-width="1.6"/>
+          <rect x="252" y="24" width="38" height="50" rx="4" fill="#fff8f7" stroke="#c81e1e"/>
+          <path d="M271 33 V43 M266 38 H276" stroke="#c81e1e" stroke-width="1.8"/>
+          <line x1="261" y1="52" x2="281" y2="52" stroke="#c81e1e" stroke-opacity="0.65"/>
+          <line x1="264" y1="60" x2="278" y2="60" stroke="#c81e1e" stroke-opacity="0.5"/>
+          ${base}
+        `,
+        4: `
+          <rect x="132" y="34" width="96" height="40" fill="#fff8f7" stroke="#c81e1e"/>
+          <path d="M124 34 L180 14 L236 34" fill="#fee2e2" stroke="#c81e1e"/>
+          <circle cx="180" cy="26" r="5" fill="#ffffff" stroke="#c81e1e"/>
+          <path d="M180 23.5 V26.5 L182 27.5" stroke="#c81e1e"/>
+          <rect x="171" y="54" width="18" height="20" rx="2" fill="#fee2e2" stroke="#c81e1e"/>
+          <rect x="142" y="44" width="14" height="12" rx="1" stroke="#c81e1e" stroke-opacity="0.7"/>
+          <rect x="204" y="44" width="14" height="12" rx="1" stroke="#c81e1e" stroke-opacity="0.7"/>
+          <polygon points="56,42 82,31 108,42 82,52" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M66 47 V58 Q82 64 98 58 V47" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="104" y1="43" x2="104" y2="59" stroke="#c81e1e"/>
+          <path d="M254 68 Q268 62 280 68 Q292 62 306 68 V46 Q292 40 280 46 Q268 40 254 46 Z" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="280" y1="46" x2="280" y2="68" stroke="#c81e1e"/>
+          ${base}
+        `,
+        5: `
+          <path d="M62 74 V38 L82 48 V38 L102 48 V74" fill="#fff8f7" stroke="#c81e1e"/>
+          <rect x="108" y="24" width="32" height="50" rx="2" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="115" y1="33" x2="133" y2="33" stroke="#c81e1e" stroke-opacity="0.6"/>
+          <line x1="115" y1="42" x2="133" y2="42" stroke="#c81e1e" stroke-opacity="0.6"/>
+          <line x1="115" y1="51" x2="133" y2="51" stroke="#c81e1e" stroke-opacity="0.6"/>
+          <rect x="158" y="34" width="66" height="40" rx="6" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M178 34 V26 C178 23 181 21 184 21 H198 C201 21 204 23 204 26 V34" stroke="#c81e1e"/>
+          <path d="M158 50 H224" stroke="#c81e1e"/>
+          <rect x="185" y="46" width="12" height="9" rx="2" fill="#ffffff" stroke="#c81e1e"/>
+          <circle cx="268" cy="48" r="15" fill="#fff8f7" stroke="#c81e1e"/>
+          <circle cx="268" cy="48" r="6" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M268 29 V33 M268 63 V67 M249 48 H253 M283 48 H287" stroke="#c81e1e"/>
+          ${base}
+        `,
+        6: `
+          <rect x="128" y="20" width="104" height="54" rx="5" fill="#fff8f7" stroke="#c81e1e"/>
+          <line x1="142" y1="33" x2="196" y2="33" stroke="#c81e1e"/>
+          <line x1="142" y1="43" x2="188" y2="43" stroke="#c81e1e" stroke-opacity="0.6"/>
+          <line x1="142" y1="53" x2="176" y2="53" stroke="#c81e1e" stroke-opacity="0.45"/>
+          <circle cx="209" cy="47" r="10" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M204 56 L201 70 L209 65 L217 70 L214 56" fill="#fff8f7" stroke="#c81e1e"/>
+          <rect x="58" y="28" width="52" height="30" rx="10" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M76 58 L70 67 L86 58" fill="#fee2e2" stroke="#c81e1e"/>
+          <text x="84" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#c81e1e" stroke="none">あ / ア</text>
+          <path d="M256 74 V42 M284 74 V42 M248 42 H292 M252 49 H288 M270 42 V49" stroke="#c81e1e"/>
+          ${base}
+        `,
+        7: `
+          <rect x="74" y="22" width="44" height="52" rx="4" fill="#fee2e2" stroke="#c81e1e"/>
+          <circle cx="96" cy="44" r="10" fill="#ffffff" stroke="#c81e1e"/>
+          <ellipse cx="96" cy="44" rx="4.5" ry="10" stroke="#c81e1e"/>
+          <line x1="86" y1="44" x2="106" y2="44" stroke="#c81e1e"/>
+          <line x1="85" y1="62" x2="107" y2="62" stroke="#c81e1e"/>
+          <circle cx="196" cy="22" r="8" fill="#fee2e2" stroke="#dc2626"/>
+          <path d="M138 74 L178 36 L204 36 L244 74" fill="#fff8f7" stroke="#c81e1e"/>
+          <path d="M170 44 Q181 49 191 44 Q201 49 212 44" stroke="#c81e1e"/>
+          <path d="M126 30 Q162 12 204 18" stroke="#c81e1e" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+          <path d="M258 24 L290 16 L274 34 L270 27 L258 24 Z" fill="#fee2e2" stroke="#c81e1e"/>
+          <rect x="256" y="48" width="44" height="26" rx="4" fill="#fff8f7" stroke="#c81e1e"/>
+          <circle cx="268" cy="59" r="3.5" stroke="#c81e1e"/>
+          <line x1="277" y1="57" x2="293" y2="57" stroke="#c81e1e"/>
+          ${base}
+        `,
+        8: `
+          <line x1="78" y1="74" x2="78" y2="52" stroke="#c81e1e"/>
+          <circle cx="78" cy="42" r="12" fill="#fff8f7" stroke="#c81e1e"/>
+          <path d="M108 44 L180 14 L252 44" stroke="#c81e1e" stroke-width="1.6"/>
+          <path d="M122 39 V74 M238 39 V74" stroke="#c81e1e" stroke-opacity="0.5"/>
+          <circle cx="152" cy="45" r="6" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M142 74 V59 C142 54 162 54 162 59 V74" fill="#fff8f7" stroke="#c81e1e"/>
+          <circle cx="208" cy="46" r="6" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M198 74 V60 C198 55 218 55 218 60 V74" fill="#fff8f7" stroke="#c81e1e"/>
+          <circle cx="180" cy="52" r="4.8" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M172 74 V64 C172 60 188 60 188 64 V74" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M180 35 C180 35 173 30 173 26 C173 23.5 175 22 177.2 22 C178.6 22 179.6 22.8 180 23.8 C180.4 22.8 181.4 22 182.8 22 C185 22 187 23.5 187 26 C187 30 180 35 180 35 Z" fill="#fee2e2" stroke="#dc2626"/>
+          <line x1="282" y1="74" x2="282" y2="54" stroke="#c81e1e"/>
+          <circle cx="282" cy="45" r="10" fill="#fee2e2" stroke="#c81e1e"/>
+          ${base}
+        `,
+        9: `
+          <rect x="56" y="38" width="24" height="36" rx="1.5" fill="#fff8f7" stroke="#c81e1e" stroke-opacity="0.75"/>
+          <line x1="62" y1="46" x2="74" y2="46" stroke="#c81e1e" stroke-opacity="0.45"/>
+          <line x1="62" y1="54" x2="74" y2="54" stroke="#c81e1e" stroke-opacity="0.45"/>
+          <rect x="136" y="18" width="88" height="56" rx="6" fill="#fff8f7" stroke="#c81e1e"/>
+          <rect x="164" y="13" width="32" height="10" rx="3" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M150 36 L154 40 L161 33" stroke="#c81e1e"/>
+          <line x1="168" y1="37" x2="210" y2="37" stroke="#c81e1e"/>
+          <path d="M150 50 L154 54 L161 47" stroke="#c81e1e"/>
+          <line x1="168" y1="51" x2="204" y2="51" stroke="#c81e1e" stroke-opacity="0.65"/>
+          <path d="M150 64 L154 68 L161 61" stroke="#c81e1e"/>
+          <line x1="168" y1="65" x2="196" y2="65" stroke="#c81e1e" stroke-opacity="0.45"/>
+          <path d="M254 54 C248 54 244 49 244 44 C244 39 248 35 253 35 C255 29 261 25 268 25 C276 25 282 30 283 37 C288 38 292 42 292 47 C292 51 288 54 283 54 Z" fill="#fee2e2" stroke="#c81e1e"/>
+          <path d="M268 48 V37 M263 42 L268 37 L273 42" stroke="#c81e1e" stroke-width="1.6"/>
+          <path d="M96 24 L120 16 L108 32 L105 26 L96 24 Z" fill="#fee2e2" stroke="#c81e1e"/>
+          ${base}
+        `
+      };
+      return `<svg viewBox="0 0 360 80" class="w-full max-w-[320px] h-[68px] text-[#c81e1e]" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgs[stepNum] || svgs[1]}</svg>`;
+    }
+
+    // =========================================================================
+    // 10. UI BUILDERS (ANTI SCROLL-JUMP: TANPA RE-RENDER PENUH SAAT KETIK/PILIH)
+    // =========================================================================
+    function fieldInput(label, key, opts = {}) {
+      const req = opts.required ? '<span class="text-[#c81e1e] ml-0.5">*</span>' : '';
+      const val = state.data[key] ?? '';
+      const cls = opts.mono ? 'font-mono' : (opts.email ? 'lowercase' : (opts.kata ? '' : 'uppercase'));
+      return `
+        <div class="${opts.span || ''} ${opts.wrapClass || ''}" ${opts.condAttr ? `data-cond="${opts.condAttr}"` : ''}>
+          <label class="flat-label">${label}${req}</label>
+          <input type="${opts.type || 'text'}" data-bind="${key}" value="${safeVal(val)}"
+            placeholder="${safeVal(opts.placeholder || '')}"
+            ${opts.inputmode ? `inputmode="${opts.inputmode}"` : ''}
+            ${opts.maxlength ? `maxlength="${opts.maxlength}"` : ''}
+            class="hanil-input ${cls}" />
+          ${opts.help ? `<p class="text-[11px] text-stone-400 mt-1">${opts.help}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function fieldTextarea(label, key, opts = {}) {
+      const val = state.data[key] ?? '';
+      return `
+        <div class="${opts.span || 'sm:col-span-2'} ${opts.wrapClass || ''}" ${opts.condAttr ? `data-cond="${opts.condAttr}"` : ''}>
+          <label class="flat-label">${label}</label>
+          <textarea data-bind="${key}" rows="${opts.rows || 3}" placeholder="${safeVal(opts.placeholder || '')}"
+            class="hanil-input uppercase mt-1">${safeVal(val)}</textarea>
+          ${opts.help ? `<p class="text-[11px] text-stone-400 mt-1">${opts.help}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function fieldSelect(label, key, dictKey, opts = {}) {
+      const val = state.data[key] ?? '';
+      const list = DICT[dictKey] || [];
+      const allowOther = opts.allowOther !== false;
+      const optionsHtml = [
+        `<option value="">— Pilih —</option>`,
+        ...list.map(it => `<option value="${safeVal(it.id)}" ${val === it.id ? 'selected' : ''}>${it.id} (${it.jp})</option>`),
+        allowOther ? `<option value="LAINNYA" ${val === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>` : ''
+      ].join('');
+      const req = opts.required ? '<span class="text-[#c81e1e] ml-0.5">*</span>' : '';
+      return `
+        <div class="${opts.span || ''} ${opts.wrapClass || ''}" ${opts.condAttr ? `data-cond="${opts.condAttr}"` : ''}>
+          <label class="flat-label">${label}${req}</label>
+          <select data-bind="${key}" ${opts.condTrigger ? `data-cond-trigger="${opts.condTrigger}"` : ''} class="hanil-input">
+            ${optionsHtml}
+          </select>
+          ${allowOther ? `
+            <div data-other-for="${key}" class="${val === 'LAINNYA' ? '' : 'hidden'} mt-2">
+              <input type="text" data-custom="${key}" value="${safeVal(state.custom[key] || '')}"
+                placeholder="Ketik manual di sini..."
+                class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function fileUploadCard(label, key, accept = 'image/*,.pdf', note = 'JPG, PNG, atau PDF') {
+      const uploaded = state.data[key];
+      return `
+        <div class="p-3.5 rounded-2xl border-2 ${uploaded ? 'border-emerald-300 bg-emerald-50/40' : 'border-dashed border-[#e5d4cf] bg-[#fdf9f8]'} transition">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-stone-800">${label}</span>
+            <span id="fstatus_${key}" class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${uploaded ? 'text-emerald-700 bg-emerald-100' : 'text-stone-400 bg-stone-100'}">
+              ${uploaded ? 'TERUPLOAD' : 'BELUM'}
+            </span>
+          </div>
+          <label class="block cursor-pointer">
+            <input type="file" accept="${accept}" data-filekey="${key}" data-filelabel="${safeVal(label)}" class="sr-only" />
+            <div class="min-h-[40px] flex items-center justify-center px-3 py-2 rounded-full btn-3d-light text-xs font-bold">
+              ${uploaded ? 'Ganti File' : 'Pilih File / Kamera'}
+            </div>
+          </label>
+          <p id="fnote_${key}" class="text-[10.5px] text-stone-500 mt-2 truncate">${uploaded ? 'Berkas tersimpan di Drive' : note}</p>
+        </div>
+      `;
+    }
+
+    // Update visibilitas field kondisional SECARA IN-PLACE (TIDAK PERNAH SCROLL JUMP!)
+    function syncConditionals() {
+      const d = state.data;
+      const rules = {
+        anak: d.status_nikah_id === 'MENIKAH' || d.status_nikah_id === 'BERCERAI',
+        domisili: !d.domisili_sama,
+        operasi: d.riwayat_operasi_id === 'YA',
+        rokok: d.merokok_id === 'YA',
+        paspor: d.paspor_punya_id === 'YA',
+        jepang: d.pernah_ke_jepang_id === 'YA',
+        visa_tolak: d.pernah_ajukan_visa_id === 'YA',
+        gj: d.gj_pengalaman_id === 'YA',
+        kel_jp: d.keluarga_di_jepang_id === 'YA',
+        hijab: d.gender_id === 'PEREMPUAN',
+        lepas_hijab: d.gender_id === 'PEREMPUAN' && d.memakai_hijab_id === 'YA'
+      };
+      document.querySelectorAll('[data-cond]').forEach(el => {
+        const key = el.dataset.cond;
+        if (key in rules) el.classList.toggle('hidden', !rules[key]);
+      });
+    }
+
+    function renderWilayahSection() {
+      const wrap = document.getElementById('wilayahBox');
+      if (!wrap) return;
+      const d = state.data;
+      if (state.wilayahManual) {
+        wrap.innerHTML = `
+          ${fieldInput('Provinsi', 'ktp_provinsi', { required: true, placeholder: 'JAWA TENGAH' })}
+          ${fieldInput('Kabupaten / Kota', 'ktp_kabupaten', { required: true, placeholder: 'KARANGANYAR' })}
+          ${fieldInput('Kecamatan', 'ktp_kecamatan', { required: true, placeholder: 'KARANGANYAR' })}
+          ${fieldInput('Kelurahan / Desa', 'ktp_kelurahan', { required: true, placeholder: 'TEGALGEDE' })}
+        `;
+        bindStandardInputs(wrap);
+      } else {
+        wrap.innerHTML = `
+          <div>
+            <label class="flat-label">Provinsi <span class="text-[#c81e1e]">*</span></label>
+            <select id="selProv" class="hanil-input"><option value="">Memuat Provinsi...</option></select>
+          </div>
+          <div>
+            <label class="flat-label">Kabupaten / Kota <span class="text-[#c81e1e]">*</span></label>
+            <select id="selKab" class="hanil-input" disabled><option value="">— Pilih Provinsi dulu —</option></select>
+          </div>
+          <div>
+            <label class="flat-label">Kecamatan <span class="text-[#c81e1e]">*</span></label>
+            <select id="selKec" class="hanil-input" disabled><option value="">— Pilih Kabupaten dulu —</option></select>
+          </div>
+          <div>
+            <label class="flat-label">Kelurahan / Desa <span class="text-[#c81e1e]">*</span></label>
+            <select id="selKel" class="hanil-input" disabled><option value="">— Pilih Kecamatan dulu —</option></select>
+          </div>
+        `;
+        document.getElementById('selProv').addEventListener('change', async (e) => {
+          const opt = e.target.selectedOptions[0];
+          state.data.ktp_provinsi = e.target.value;
+          state.data.ktp_kabupaten = ''; state.data.ktp_kecamatan = ''; state.data.ktp_kelurahan = '';
+          updateAlamatPreview();
+          if (opt && opt.dataset.wid) await loadRegenciesIntoSelect(opt.dataset.wid);
+        });
+        document.getElementById('selKab').addEventListener('change', async (e) => {
+          const opt = e.target.selectedOptions[0];
+          state.data.ktp_kabupaten = e.target.value;
+          state.data.ktp_kecamatan = ''; state.data.ktp_kelurahan = '';
+          updateAlamatPreview();
+          if (opt && opt.dataset.wid) await loadDistrictsIntoSelect(opt.dataset.wid);
+        });
+        document.getElementById('selKec').addEventListener('change', async (e) => {
+          const opt = e.target.selectedOptions[0];
+          state.data.ktp_kecamatan = e.target.value;
+          state.data.ktp_kelurahan = '';
+          updateAlamatPreview();
+          if (opt && opt.dataset.wid) await loadVillagesIntoSelect(opt.dataset.wid);
+        });
+        document.getElementById('selKel').addEventListener('change', (e) => {
+          state.data.ktp_kelurahan = e.target.value;
+          updateAlamatPreview();
+        });
+        loadProvincesIntoSelect();
+      }
+    }
+
+    function renderJobsList() {
+      const box = document.getElementById('jobsList');
+      if (!box) return;
+      box.innerHTML = state.jobs.map((job, idx) => `
+        <div class="p-4 rounded-2xl border ${idx >= 4 ? 'border-amber-300 bg-amber-50/40' : 'border-[#f0e4e0] bg-[#fdfaf9]'}">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold text-stone-800">Pengalaman Kerja ${idx + 1}</span>
+            ${state.jobs.length > 1 ? `<button type="button" data-del-job="${idx}" class="text-xs font-bold text-[#c81e1e] hover:underline">Hapus</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="flat-label">Bulan Masuk</label>
+              <input type="month" data-job="${idx}" data-jf="masuk" value="${safeVal(job.masuk)}" class="hanil-input" />
+            </div>
+            <div>
+              <label class="flat-label">Bulan Keluar</label>
+              <input type="month" id="jobKeluar_${idx}" data-job="${idx}" data-jf="keluar" value="${safeVal(job.keluar)}" ${job.masih_kerja ? 'disabled' : ''} class="hanil-input" />
+              <label class="flex items-center gap-2 text-xs text-stone-600 mt-2 cursor-pointer">
+                <input type="checkbox" data-jobcheck="${idx}" ${job.masih_kerja ? 'checked' : ''} class="w-4 h-4 rounded accent-[#c81e1e]" />
+                Masih bekerja sampai sekarang
+              </label>
+            </div>
+            <div>
+              <label class="flat-label">Nama Perusahaan</label>
+              <input type="text" data-job="${idx}" data-jf="perusahaan" value="${safeVal(job.perusahaan)}" placeholder="PT MAJU JAYA" class="hanil-input uppercase" />
+            </div>
+            <div>
+              <label class="flat-label">Gaji Bulanan (Rp)</label>
+              <input type="text" inputmode="numeric" data-job="${idx}" data-jf="gaji" value="${safeVal(job.gaji)}" placeholder="2500000" class="hanil-input" />
+            </div>
+            <div>
+              <label class="flat-label">Bidang Industri</label>
+              <select data-job="${idx}" data-jf="bidang_id" data-job-other-target="jobBidOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.bidangIndustri.map(o => `<option value="${safeVal(o.id)}" ${job.bidang_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${job.bidang_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="jobBidOther_${idx}" class="${job.bidang_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-job="${idx}" data-jf="bidang_other" value="${safeVal(job.bidang_other)}" placeholder="Ketik bidang industri..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="flat-label">Posisi / Jabatan</label>
+              <select data-job="${idx}" data-jf="posisi_id" data-job-other-target="jobPosOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.posisiKerja.map(o => `<option value="${safeVal(o.id)}" ${job.posisi_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${job.posisi_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="jobPosOther_${idx}" class="${job.posisi_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-job="${idx}" data-jf="posisi_other" value="${safeVal(job.posisi_other)}" placeholder="Ketik posisi / jabatan..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flat-label">Deskripsi Tugas Pekerjaan</label>
+              <textarea data-job="${idx}" data-jf="deskripsi_id" rows="2" placeholder="Jelaskan tugas harian singkat..." class="hanil-input uppercase mt-1">${safeVal(job.deskripsi_id)}</textarea>
+            </div>
+            <div>
+              <label class="flat-label">Alasan Berhenti</label>
+              <select data-job="${idx}" data-jf="alasan_id" data-job-other-target="jobAlsOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.alasanBerhenti.map(o => `<option value="${safeVal(o.id)}" ${job.alasan_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${job.alasan_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="jobAlsOther_${idx}" class="${job.alasan_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-job="${idx}" data-jf="alasan_other" value="${safeVal(job.alasan_other)}" placeholder="Ketik alasan berhenti..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="flat-label">Alamat Perusahaan</label>
+              <input type="text" data-job="${idx}" data-jf="alamat" value="${safeVal(job.alamat)}" placeholder="KARANGANYAR, JAWA TENGAH" class="hanil-input uppercase" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-del-job]').forEach(btn => btn.addEventListener('click', () => {
+        state.jobs.splice(Number(btn.dataset.delJob), 1);
+        renderJobsList();
+      }));
+      box.querySelectorAll('[data-jobcheck]').forEach(cb => cb.addEventListener('change', () => {
+        const i = Number(cb.dataset.jobcheck);
+        state.jobs[i].masih_kerja = cb.checked;
+        const inp = document.getElementById(`jobKeluar_${i}`);
+        if (inp) inp.disabled = cb.checked;
+      }));
+      box.querySelectorAll('[data-job]').forEach(el => {
+        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+          const i = Number(el.dataset.job);
+          state.jobs[i][el.dataset.jf] = el.value;
+          if (el.dataset.jobOtherTarget) {
+            const w = document.getElementById(el.dataset.jobOtherTarget);
+            if (w) w.classList.toggle('hidden', el.value !== 'LAINNYA');
+          }
+        });
+      });
+    }
+
+    function renderCertLists() {
+      const bBox = document.getElementById('bahasaListBox');
+      if (bBox) {
+        bBox.innerHTML = state.bahasaList.map((b, idx) => `
+          <div class="p-3.5 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="flat-label">Sertifikat Bahasa ${idx + 1}</label>
+              <select data-bh="${idx}" data-bf="sertifikat_id" data-bh-other="bhOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.sertifikatBahasa.map(o => `<option value="${safeVal(o.id)}" ${b.sertifikat_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${b.sertifikat_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="bhOther_${idx}" class="${b.sertifikat_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-bh="${idx}" data-bf="sertifikat_other" value="${safeVal(b.sertifikat_other)}" placeholder="Ketik nama sertifikat..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div class="flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <label class="flat-label">Bulan Lulus</label>
+                <input type="month" data-bh="${idx}" data-bf="tgl" value="${safeVal(b.tgl)}" class="hanil-input" />
+              </div>
+              ${state.bahasaList.length > 1 ? `<button type="button" data-del-bh="${idx}" class="pb-2 text-xs font-bold text-[#c81e1e] shrink-0">Hapus</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+        bBox.querySelectorAll('[data-del-bh]').forEach(btn => btn.addEventListener('click', () => {
+          state.bahasaList.splice(Number(btn.dataset.delBh), 1); renderCertLists();
+        }));
+        bBox.querySelectorAll('[data-bh]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+          state.bahasaList[Number(el.dataset.bh)][el.dataset.bf] = el.value;
+          if (el.dataset.bhOther) {
+            const w = document.getElementById(el.dataset.bhOther);
+            if (w) w.classList.toggle('hidden', el.value !== 'LAINNYA');
+          }
+        }));
+      }
+
+      const sBox = document.getElementById('sswListBox');
+      if (sBox) {
+        sBox.innerHTML = state.sswList.map((s, idx) => `
+          <div class="p-3.5 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="flat-label">Bidang SSW ${idx + 1}</label>
+              <select data-ssw="${idx}" data-sf="bidang_id" data-ssw-other="sswOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.bidangSsw.map(o => `<option value="${safeVal(o.id)}" ${s.bidang_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${s.bidang_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="sswOther_${idx}" class="${s.bidang_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-ssw="${idx}" data-sf="bidang_other" value="${safeVal(s.bidang_other)}" placeholder="Ketik bidang SSW..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div class="flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <label class="flat-label">Bulan Lulus</label>
+                <input type="month" data-ssw="${idx}" data-sf="tgl" value="${safeVal(s.tgl)}" class="hanil-input" />
+              </div>
+              ${state.sswList.length > 1 ? `<button type="button" data-del-ssw="${idx}" class="pb-2 text-xs font-bold text-[#c81e1e] shrink-0">Hapus</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+        sBox.querySelectorAll('[data-del-ssw]').forEach(btn => btn.addEventListener('click', () => {
+          state.sswList.splice(Number(btn.dataset.delSsw), 1); renderCertLists();
+        }));
+        sBox.querySelectorAll('[data-ssw]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+          state.sswList[Number(el.dataset.ssw)][el.dataset.sf] = el.value;
+          if (el.dataset.sswOther) {
+            const w = document.getElementById(el.dataset.sswOther);
+            if (w) w.classList.toggle('hidden', el.value !== 'LAINNYA');
+          }
+        }));
+      }
+    }
+
+    function renderFamilyList() {
+      const box = document.getElementById('familyListBox');
+      if (!box) return;
+      box.innerHTML = state.familyList.map((f, idx) => `
+        <div class="p-3.5 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9]">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold text-stone-800">Anggota Keluarga ${idx + 1}</span>
+            ${state.familyList.length > 1 ? `<button type="button" data-del-fam="${idx}" class="text-xs font-bold text-[#c81e1e] hover:underline">Hapus</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="flat-label">Nama Lengkap</label>
+              <input type="text" data-fam="${idx}" data-ff="nama" value="${safeVal(f.nama)}" class="hanil-input uppercase" />
+            </div>
+            <div>
+              <label class="flat-label">Hubungan</label>
+              <select data-fam="${idx}" data-ff="hubungan_id" data-fam-other="famHubOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.hubunganKeluarga.map(o => `<option value="${safeVal(o.id)}" ${f.hubungan_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${f.hubungan_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="famHubOther_${idx}" class="${f.hubungan_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-fam="${idx}" data-ff="hubungan_other" value="${safeVal(f.hubungan_other)}" placeholder="Ketik hubungan keluarga..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div>
+              <label class="flat-label">Usia</label>
+              <input type="number" inputmode="numeric" data-fam="${idx}" data-ff="usia" value="${safeVal(f.usia)}" class="hanil-input" />
+            </div>
+            <div>
+              <label class="flat-label">Pekerjaan</label>
+              <select data-fam="${idx}" data-ff="pekerjaan_id" data-fam-other="famPekOther_${idx}" class="hanil-input">
+                <option value="">— Pilih —</option>
+                ${DICT.pekerjaanKeluarga.map(o => `<option value="${safeVal(o.id)}" ${f.pekerjaan_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+                <option value="LAINNYA" ${f.pekerjaan_id === 'LAINNYA' ? 'selected' : ''}>LAINNYA (Ketik Manual)</option>
+              </select>
+              <div id="famPekOther_${idx}" class="${f.pekerjaan_id === 'LAINNYA' ? '' : 'hidden'} mt-2">
+                <input type="text" data-fam="${idx}" data-ff="pekerjaan_other" value="${safeVal(f.pekerjaan_other)}" placeholder="Ketik pekerjaan..." class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase" />
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flat-label">Status Tinggal</label>
+              <select data-fam="${idx}" data-ff="tinggal_id" class="hanil-input">
+                ${DICT.statusTinggal.map(o => `<option value="${safeVal(o.id)}" ${f.tinggal_id === o.id ? 'selected' : ''}>${o.id} (${o.jp})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-del-fam]').forEach(btn => btn.addEventListener('click', () => {
+        state.familyList.splice(Number(btn.dataset.delFam), 1); renderFamilyList();
+      }));
+      box.querySelectorAll('[data-fam]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+        state.familyList[Number(el.dataset.fam)][el.dataset.ff] = el.value;
+        if (el.dataset.famOther) {
+          const w = document.getElementById(el.dataset.famOther);
+          if (w) w.classList.toggle('hidden', el.value !== 'LAINNYA');
+        }
+      }));
+    }
+
+    function bindStandardInputs(root) {
+      root.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.dataset.bind;
+        const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, () => {
+          state.data[key] = el.value;
+          // Toggle input manual LAINNYA secara in-place
+          const otherWrap = root.querySelector(`[data-other-for="${key}"]`);
+          if (otherWrap) otherWrap.classList.toggle('hidden', el.value !== 'LAINNYA');
+          // Update conditional in-place
+          syncConditionals();
+          // Update kalkulasi otomatis tanpa re-render
+          if (key === 'ktp_detail' || key.startsWith('ktp_')) updateAlamatPreview();
+          if (key === 'lpk_masuk' || key === 'lpk_lulus') {
+            const out = document.getElementById('lamaLpkOut');
+            const calc = calcMonthsJp(state.data.lpk_masuk, state.data.lpk_lulus);
+            if (out) out.textContent = calc.id || '—';
+          }
+          if (key === 'smak_jenis_id') {
+            const jurSel = root.querySelector('[data-bind="smak_jurusan_id"]');
+            if (jurSel) {
+              const list = el.value === 'SMK' ? DICT.jurusanSmk : DICT.jurusanSma;
+              jurSel.innerHTML = `<option value="">— Pilih —</option>` +
+                list.map(it => `<option value="${safeVal(it.id)}">${it.id} (${it.jp})</option>`).join('') +
+                `<option value="LAINNYA">LAINNYA (Ketik Manual)</option>`;
+            }
+          }
+        });
+      });
+      root.querySelectorAll('[data-custom]').forEach(el => {
+        el.addEventListener('input', () => { state.custom[el.dataset.custom] = el.value; });
+      });
+      root.querySelectorAll('[data-filekey]').forEach(el => {
+        el.addEventListener('change', () => handleFileUpload(el));
+      });
+    }
+
+    // =========================================================================
+    // 11. RENDER SCREEN & STEP
+    // =========================================================================
+    function updateStatusBadge() {
+      const b = document.getElementById('statusBadge');
+      const map = {
+        DRAFT: 'bg-amber-400/20 text-amber-200 border-amber-400/30',
+        SUBMITTED: 'bg-sky-400/20 text-sky-200 border-sky-400/30',
+        NEED_REVISION: 'bg-red-500/30 text-red-100 border-red-400/40',
+        APPROVED: 'bg-indigo-400/20 text-indigo-200 border-indigo-400/30',
+        LOLOS_JOB: 'bg-emerald-500/30 text-emerald-100 border-emerald-400/40',
+        MENUNGGU_KONFIRMASI_LOLOS: 'bg-emerald-400/20 text-emerald-100 border-emerald-400/30'
+      };
+      b.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${map[state.status_form] || map.DRAFT}`;
+      b.textContent = state.status_form;
+
+      const rev = document.getElementById('revisionBanner');
+      if (state.status_form === 'NEED_REVISION') {
+        rev.classList.remove('hidden');
+        document.getElementById('revisionBannerText').textContent = state.revision_notes || 'Mohon periksa kembali data yang diminta Editor, lalu kirim ulang pada Langkah 9.';
+      } else {
+        rev.classList.add('hidden');
+      }
+      const lolosLbl = document.getElementById('btnLolosJobLabel');
+      if (lolosLbl) {
+        const isHired = state.status_form === 'LOLOS_JOB' || state.status_form === 'MENUNGGU_KONFIRMASI_LOLOS';
+        lolosLbl.textContent = isHired ? 'Update Info Job' : 'Lolos Job';
+      }
+    }
+
+    function renderScreen() {
+      const isGate = state.screen === 'gate';
+      const isForm = state.screen === 'form';
+      const isDone = state.screen === 'submitted';
+
+      document.getElementById('gateView').classList.toggle('hidden', !isGate);
+      document.getElementById('formView').classList.toggle('hidden', !isForm);
+      document.getElementById('submittedView').classList.toggle('hidden', !isDone);
+      document.getElementById('formSubBar').classList.toggle('hidden', !isForm);
+      document.getElementById('bottomNav').classList.toggle('hidden', !isForm);
+      document.getElementById('btnBackToGate').classList.toggle('hidden', isGate);
+      document.getElementById('btnLolosJob').classList.toggle('hidden', isGate);
+      document.getElementById('statusBadge').classList.toggle('hidden', isGate);
+
+      if (!isGate) {
+        document.getElementById('activeIdPill').textContent = state.student_id || '-';
+        document.getElementById('activeNamePill').textContent = up(state.data.nama_lengkap);
+        document.getElementById('doneIdText').textContent = state.student_id || '-';
+        document.getElementById('donePinText').textContent = state.access_pin || '-';
+        updateStatusBadge();
+      }
+      if (isForm) renderStep();
+      lucide.createIcons();
+    }
+
+    function renderStep() {
+      const s = state.currentStep;
+      const stepObj = STEPS[s - 1];
+      const d = state.data;
+
+      document.getElementById('stepCounterLabel').textContent = `Langkah ${s} dari ${STEPS.length} — ${stepObj.title}`;
+      const pct = Math.round((s / STEPS.length) * 100);
+      document.getElementById('stepPercentLabel').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const pillsEl = document.getElementById('stepPills');
+      pillsEl.innerHTML = STEPS.map(st => {
+        const active = st.id === s;
+        const done = st.id < s;
+        return `
+          <button type="button" data-goto="${st.id}" ${active ? 'data-active-pill="1"' : ''}
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 snap-center transition
+            ${active ? 'btn-3d-red' : done ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'}">
+            <span>${st.id}.</span>
+            <span>${st.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Geser horizontal pil secara aman TANPA mengubah posisi scroll vertikal layar!
+      const activePill = pillsEl.querySelector('[data-active-pill="1"]');
+      if (activePill) {
+        const targetLeft = activePill.offsetLeft - (pillsEl.clientWidth / 2) + (activePill.clientWidth / 2);
+        pillsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+      pillsEl.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => {
+        state.currentStep = Number(btn.dataset.goto);
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+
+      let html = `
+        <div class="mb-6 pb-4 border-b border-stone-100">
+          <div class="flex justify-center mb-3">${getStepIllustration(s)}</div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-red-50 text-[#c81e1e] flex items-center justify-center shrink-0">
+                <i data-lucide="${stepObj.icon}" class="w-4 h-4"></i>
+              </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-stone-900 leading-tight truncate">${s}. ${stepObj.title}</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-[#fff1ec] text-[#c81e1e] text-[10px] font-extrabold shrink-0">${s} / ${STEPS.length}</span>
+          </div>
+        </div>
+      `;
+
+      if (s === 1) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">${fileUploadCard('Pas Foto Formal', 'file_pasfoto_url', 'image/*', 'Format JPG atau PNG')}</div>
+            ${fieldInput('Kelas JFT', 'kelas_jft', { required: true, placeholder: 'AD, S, U, X' })}
+            ${fieldInput('NIK KTP (16 Digit)', 'nik_ktp', { required: true, mono: true, inputmode: 'numeric', maxlength: 16, placeholder: '3313094304070001' })}
+            ${fieldInput('Nama Lengkap (Sesuai KTP)', 'nama_lengkap', { required: true, placeholder: 'BUDI SANTOSO' })}
+            ${fieldInput('Nama Lengkap (Katakana)', 'nama_katakana', { required: true, kata: true, placeholder: 'ブディ　サントソ' })}
+            ${fieldInput('Nama Panggilan', 'nama_panggilan_id', { placeholder: 'BUDI' })}
+            ${fieldInput('Nama Panggilan (Katakana)', 'nama_panggilan_katakana', { kata: true, placeholder: 'ブディ' })}
+            ${fieldInput('Tempat Lahir (Kab/Kota)', 'tempat_lahir', { required: true, placeholder: 'KARANGANYAR' })}
+            ${fieldInput('Tanggal Lahir', 'tgl_lahir_iso', { required: true, type: 'date' })}
+            ${fieldSelect('Jenis Kelamin', 'gender_id', 'gender', { required: true, allowOther: false })}
+            ${fieldSelect('Agama / Keyakinan', 'agama_id', 'agama', { required: true })}
+            ${fieldInput('Kewarganegaraan', 'kewarganegaraan_id', { placeholder: 'INDONESIA' })}
+            ${fieldSelect('Status Pernikahan', 'status_nikah_id', 'nikah', { allowOther: false })}
+            ${fieldInput('Jumlah Anak Kandung', 'jumlah_anak', { type: 'number', inputmode: 'numeric', placeholder: '0', condAttr: 'anak' })}
+            ${fieldTextarea('Catatan Biodata Lainnya (Opsional)', 'catatan_biodata', { rows: 2, placeholder: 'Kosongkan jika tidak ada' })}
+          </div>
+        `;
+      } else if (s === 2) {
+        html += `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold text-stone-700">Alamat Sesuai KTP</span>
+            <button id="btnToggleWilayahManual" type="button" class="text-[11px] font-bold text-[#c81e1e] hover:underline">
+              ${state.wilayahManual ? 'Gunakan Pilihan Daftar Wilayah' : 'Ketik Wilayah Manual'}
+            </button>
+          </div>
+          <div id="wilayahBox" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${fieldInput('Detail Alamat (Dusun / Jalan / RT / RW)', 'ktp_detail', { span: 'sm:col-span-2', required: true, placeholder: 'TEGALWINANGUN RT 002/RW 013' })}
+            <div class="sm:col-span-2 p-3.5 rounded-2xl bg-[#fdf7f5] border border-[#f0e4e0]">
+              <span class="flat-label">Ringkasan Alamat KTP</span>
+              <p id="alamatFullPreview" class="text-xs font-bold text-stone-800 mt-0.5 break-words"></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer">
+                <input id="cbDomisiliSama" type="checkbox" ${d.domisili_sama ? 'checked' : ''} class="w-4 h-4 rounded accent-[#c81e1e]" />
+                Alamat domisili saat ini sama dengan alamat KTP
+              </label>
+            </div>
+            ${fieldTextarea('Alamat Domisili Saat Ini', 'alamat_domisili_lengkap', { rows: 2, placeholder: 'Tulis alamat lengkap tempat tinggal sekarang', condAttr: 'domisili' })}
+            ${fieldInput('Nomor WhatsApp Aktif', 'no_wa', { required: true, mono: true, inputmode: 'tel', placeholder: '081234567890' })}
+            ${fieldInput('Alamat Email Aktif', 'email', { required: true, type: 'email', email: true, placeholder: 'nama@gmail.com' })}
+            ${fieldTextarea('Catatan Kontak Lainnya (Opsional)', 'catatan_kontak', { rows: 2 })}
+          </div>
+        `;
+      } else if (s === 3) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${fieldInput('Tinggi Badan (cm)', 'tinggi_cm', { required: true, type: 'number', inputmode: 'decimal', placeholder: '170' })}
+            ${fieldInput('Berat Badan (kg)', 'berat_kg', { required: true, type: 'number', inputmode: 'decimal', placeholder: '60' })}
+            ${fieldInput('Golongan Darah', 'gol_darah', { placeholder: 'A / B / AB / O' })}
+            ${fieldInput('Ukuran Sepatu (cm)', 'ukuran_sepatu_jp', { type: 'number', inputmode: 'decimal', placeholder: '26.5' })}
+            ${fieldInput('Ukuran Pakaian', 'ukuran_pakaian', { placeholder: 'M / L / XL' })}
+            ${fieldInput('Lingkar Pinggang (cm)', 'lingkar_pinggang', { type: 'number', inputmode: 'numeric', placeholder: '78' })}
+            ${fieldInput('Lingkar Dada (cm)', 'lingkar_dada', { type: 'number', inputmode: 'numeric', placeholder: '90' })}
+            ${fieldInput('Panjang Kaki / Inseam (cm)', 'inseam', { type: 'number', inputmode: 'numeric', placeholder: '75' })}
+            ${fieldSelect('Tangan Dominan', 'tangan_dominan_id', 'tangan', { allowOther: false })}
+            ${fieldInput('Mata Kiri (Angka Desimal)', 'mata_kiri_angka', { placeholder: 'Contoh: 1.0, 0.5, -1.0, -2.5' })}
+            ${fieldInput('Mata Kanan (Angka Desimal)', 'mata_kanan_angka', { placeholder: 'Contoh: 1.0, 0.5, -1.0, -2.5' })}
+            ${fieldSelect('Memakai Kacamata?', 'kacamata_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Buta Warna?', 'buta_warna_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Kesehatan Umum', 'kesehatan_umum_id', 'kesehatanUmum', { allowOther: false })}
+            ${fieldSelect('Penyakit Kronis?', 'penyakit_kronis_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Riwayat Operasi?', 'riwayat_operasi_id', 'yaTidak', { allowOther: false })}
+            ${fieldInput('Bulan & Tahun Operasi', 'tgl_operasi_ym', { type: 'month', condAttr: 'operasi' })}
+            ${fieldSelect('Merokok?', 'merokok_id', 'yaTidak', { allowOther: false })}
+            ${fieldInput('Jumlah Batang / Hari', 'rokok_per_hari', { type: 'number', inputmode: 'numeric', placeholder: '5', condAttr: 'rokok' })}
+            ${fieldSelect('Minum Alkohol?', 'alkohol_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Memiliki Tato?', 'tato_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Memiliki Tindik?', 'tindik_id', 'yaTidak', { allowOther: false })}
+            ${fieldTextarea('Catatan Kesehatan Lainnya (Opsional)', 'catatan_kesehatan', { span: 'sm:col-span-3', rows: 2 })}
+          </div>
+        `;
+      } else if (s === 4) {
+        html += `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${fieldInput('Nama SD', 'sd_nama', { span: 'sm:col-span-2', placeholder: 'SD NEGERI 02 TEGALGEDE' })}
+              ${fieldInput('Masuk SD', 'sd_masuk', { type: 'month' })}
+              ${fieldInput('Lulus SD', 'sd_lulus', { type: 'month' })}
+            </div>
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${fieldInput('Nama SMP', 'smp_nama', { span: 'sm:col-span-2', placeholder: 'SMP NEGERI 1 KARANGANYAR' })}
+              ${fieldInput('Masuk SMP', 'smp_masuk', { type: 'month' })}
+              ${fieldInput('Lulus SMP', 'smp_lulus', { type: 'month' })}
+            </div>
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${fieldInput('Nama SMA / SMK / MA', 'smak_nama', { span: 'sm:col-span-2', placeholder: 'SMK NEGERI 1 KARANGANYAR' })}
+              ${fieldSelect('Jenis Sekolah Atas', 'smak_jenis_id', 'jenisSmak', { allowOther: false })}
+              ${fieldSelect('Jurusan', 'smak_jurusan_id', d.smak_jenis_id === 'SMK' ? 'jurusanSmk' : 'jurusanSma')}
+              ${fieldInput('Masuk SMA/SMK', 'smak_masuk', { type: 'month' })}
+              ${fieldInput('Lulus SMA/SMK', 'smak_lulus', { type: 'month' })}
+            </div>
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${fieldInput('Nama Universitas / Kampus (Opsional)', 'kuliah_nama', { span: 'sm:col-span-2', placeholder: 'Kosongkan jika tidak kuliah' })}
+              ${fieldSelect('Jenjang Kuliah', 'kuliah_jenis_id', 'jenisKuliah', { allowOther: false })}
+              ${fieldSelect('Jurusan Kuliah', 'kuliah_jurusan_id', 'jurusanKuliah')}
+              ${fieldInput('Masuk Kuliah', 'kuliah_masuk', { type: 'month' })}
+              ${fieldInput('Lulus Kuliah', 'kuliah_lulus', { type: 'month' })}
+            </div>
+            ${fieldTextarea('Catatan Pendidikan Lainnya (Opsional)', 'catatan_pendidikan', { rows: 2 })}
+          </div>
+        `;
+      } else if (s === 5) {
+        html += `
+          <div id="jobsList" class="space-y-4"></div>
+          <div class="mt-4">
+            <button type="button" id="btnAddJob" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full btn-3d-red text-xs sm:text-sm font-bold">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Tambah Pengalaman Kerja
+            </button>
+          </div>
+        `;
+      } else if (s === 6) {
+        const lamaLpk = calcMonthsJp(d.lpk_masuk, d.lpk_lulus);
+        html += `
+          <div class="mb-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${[
+              { v: 'LOLOS_JFT_SSW', l: 'Lolos JFT & SSW' },
+              { v: 'BARU_JFT', l: 'Baru Lolos JFT' },
+              { v: 'BARU_SSW', l: 'Baru Lolos SSW' },
+              { v: 'BELUM_KEDUANYA', l: 'Belum Keduanya' }
+            ].map(o => `
+              <button type="button" data-certstatus="${o.v}"
+                class="min-h-[44px] p-2.5 rounded-2xl text-xs font-bold text-center transition ${state.status_sertifikat === o.v ? 'card-3d-red' : 'card-3d-light'}">
+                ${o.l}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            ${fieldInput('Bahasa yang Dikuasai', 'bahasa_dikuasai_id', { span: 'sm:col-span-3', placeholder: 'INDONESIA, JEPANG' })}
+            ${fieldInput('Nama LPK / Sekolah Bahasa Jepang', 'lpk_nama', { span: 'sm:col-span-3' })}
+            ${fieldInput('Masuk LPK', 'lpk_masuk', { type: 'month' })}
+            ${fieldInput('Lulus LPK', 'lpk_lulus', { type: 'month' })}
+            <div class="p-3 rounded-2xl bg-[#fdf7f5] border border-[#f0e4e0] flex flex-col justify-center">
+              <span class="flat-label">Lama Belajar</span>
+              <span id="lamaLpkOut" class="text-sm font-extrabold text-stone-800">${lamaLpk.id || '—'}</span>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-xs font-extrabold text-stone-800 uppercase mb-2.5">Sertifikat Bahasa Jepang</h3>
+            <div id="bahasaListBox" class="space-y-3"></div>
+            <button type="button" id="btnAddBahasa" class="mt-3 min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-3d-light text-xs font-bold">
+              <i data-lucide="plus" class="w-3.5 h-3.5 text-[#c81e1e]"></i>
+              Tambah Sertifikat Bahasa
+            </button>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-extrabold text-stone-800 uppercase mb-2.5">Sertifikat SSW (Tokutei Ginou)</h3>
+            <div id="sswListBox" class="space-y-3"></div>
+            <button type="button" id="btnAddSsw" class="mt-3 min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-3d-light text-xs font-bold">
+              <i data-lucide="plus" class="w-3.5 h-3.5 text-[#c81e1e]"></i>
+              Tambah Sertifikat SSW
+            </button>
+          </div>
+        `;
+      } else if (s === 7) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${fieldSelect('Memiliki Paspor?', 'paspor_punya_id', 'punyaTidak', { allowOther: false })}
+            ${fieldInput('Nomor Paspor', 'paspor_nomor', { mono: true, placeholder: 'E1234567', condAttr: 'paspor' })}
+            ${fieldInput('Tanggal Terbit Paspor', 'paspor_terbit', { type: 'date', condAttr: 'paspor' })}
+            ${fieldInput('Tanggal Berakhir Paspor', 'paspor_berakhir', { type: 'date', condAttr: 'paspor' })}
+            ${fieldSelect('Memiliki SIM C (Motor)?', 'sim_c_punya_id', 'punyaTidak', { allowOther: false })}
+            ${fieldSelect('Memiliki SIM A (Mobil)?', 'sim_a_punya_id', 'punyaTidak', { allowOther: false })}
+            ${fieldSelect('Pernah ke Jepang Sebelumnya?', 'pernah_ke_jepang_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Visa Sebelumnya di Jepang', 'visa_sebelumnya_id', 'visaJepang', { condAttr: 'jepang' })}
+            ${fieldInput('Lama Tinggal di Jepang', 'lama_di_jepang', { placeholder: '3 TAHUN', condAttr: 'jepang' })}
+            ${fieldInput('Nomor Zairyu Card (Jika Ada)', 'nomor_zairyu', { mono: true, condAttr: 'jepang' })}
+            ${fieldSelect('Pernah Mengajukan Visa Jepang Ditolak?', 'pernah_ajukan_visa_id', 'yaTidak', { allowOther: false })}
+            ${fieldInput('Berapa Kali Ditolak?', 'jumlah_visa_ditolak', { type: 'number', inputmode: 'numeric', condAttr: 'visa_tolak' })}
+            ${fieldSelect('Pengalaman Magang (Ginou Jisshu)?', 'gj_pengalaman_id', 'yaTidak', { allowOther: false })}
+            ${fieldInput('Bidang Magang (Ginou Jisshu)', 'gj_bidang_id', { placeholder: 'PENGOLAHAN MAKANAN', condAttr: 'gj' })}
+            ${fieldInput('Nama Perusahaan Magang di Jepang', 'gj_perusahaan', { condAttr: 'gj' })}
+            ${fieldInput('Lokasi / Prefektur di Jepang', 'gj_lokasi', { placeholder: 'AICHI', condAttr: 'gj' })}
+            ${fieldInput('Mulai Magang', 'gj_mulai', { type: 'month', condAttr: 'gj' })}
+            ${fieldInput('Selesai Magang', 'gj_selesai', { type: 'month', condAttr: 'gj' })}
+            ${fieldSelect('Punya Sertifikat Senmonkyu?', 'gj_senmonkyu_id', 'punyaTidak', { allowOther: false, condAttr: 'gj' })}
+            ${fieldInput('Alasan Pulang ke Indonesia', 'gj_alasan_pulang_id', { placeholder: 'KONTRAK SELESAI', condAttr: 'gj' })}
+            ${fieldSelect('Pernah Memiliki Catatan Kriminal?', 'catatan_kriminal_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Ada Keluarga / Kerabat di Jepang?', 'keluarga_di_jepang_id', 'yaTidak', { allowOther: false })}
+            ${fieldInput('Detail Keluarga di Jepang (Hubungan & Prefektur)', 'keluarga_di_jepang_detail_id', { span: 'sm:col-span-2', placeholder: 'KAKAK LAKI-LAKI DI OSAKA', condAttr: 'kel_jp' })}
+          </div>
+        `;
+      } else if (s === 8) {
+        html += `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2 text-xs font-extrabold text-stone-800">Data Ayah</div>
+              ${fieldInput('Nama Lengkap Ayah', 'ayah_nama', { required: true })}
+              ${fieldInput('Usia Ayah', 'ayah_usia', { type: 'number', inputmode: 'numeric' })}
+              ${fieldSelect('Pekerjaan Ayah', 'ayah_pekerjaan_id', 'pekerjaanKeluarga')}
+              ${fieldInput('Penghasilan Bulanan Ayah (Rp)', 'ayah_gaji', { inputmode: 'numeric', placeholder: '2000000' })}
+              ${fieldInput('Nomor WA Ayah', 'ayah_no_wa', { mono: true, inputmode: 'tel', placeholder: '0812...' })}
+              ${fieldSelect('Status Tinggal Ayah', 'ayah_status_tinggal_id', 'statusTinggal', { allowOther: false })}
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2 text-xs font-extrabold text-stone-800">Data Ibu (Kontak Darurat)</div>
+              ${fieldInput('Nama Lengkap Ibu', 'ibu_nama', { required: true })}
+              ${fieldInput('Usia Ibu', 'ibu_usia', { type: 'number', inputmode: 'numeric' })}
+              ${fieldSelect('Pekerjaan Ibu', 'ibu_pekerjaan_id', 'pekerjaanKeluarga')}
+              ${fieldInput('Penghasilan Bulanan Ibu (Rp)', 'ibu_gaji', { inputmode: 'numeric', placeholder: '1500000' })}
+              ${fieldInput('Nomor WA Darurat Ibu', 'ibu_no_wa_darurat', { mono: true, inputmode: 'tel', placeholder: '0812...' })}
+              ${fieldSelect('Status Tinggal Ibu', 'ibu_status_tinggal_id', 'statusTinggal', { allowOther: false })}
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold text-stone-800 uppercase mb-2.5">Saudara / Anggota Keluarga Lainnya</h3>
+              <div id="familyListBox" class="space-y-3"></div>
+              <button type="button" id="btnAddFam" class="mt-3 min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-3d-light text-xs font-bold">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-[#c81e1e]"></i>
+                Tambah Anggota Keluarga
+              </button>
+            </div>
+
+            <div class="pt-2">
+              ${fieldSelect('Apakah Keluarga Menyetujui Bekerja ke Jepang?', 'persetujuan_keluarga_id', 'yaTidak', { allowOther: false })}
+            </div>
+          </div>
+        `;
+      } else if (s === 9) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            ${fieldInput('Hobi', 'hobi_id', { placeholder: 'MEMASAK, OLAHRAGA' })}
+            ${fieldInput('Kelebihan Diri', 'kelebihan_id', { placeholder: 'DISIPLIN, PEKERJA KERAS' })}
+            ${fieldInput('Kekurangan Diri', 'kekurangan_id', { placeholder: 'TERLALU HATI-HATI' })}
+            ${fieldInput('Keahlian Khusus', 'keahlian_khusus_id', { placeholder: 'MENGEMUDI, MEMASAK' })}
+            ${fieldTextarea('Tujuan Bekerja ke Jepang (Mokuteki)', 'mokuteki_id', { rows: 2, placeholder: 'INGIN MEMBANTU EKONOMI KELUARGA DAN BELAJAR DISIPLIN KERJA JEPANG' })}
+            ${fieldTextarea('Alasan ke Jepang Selain Bekerja', 'alasan_selain_kerja_id', { rows: 2 })}
+            ${fieldTextarea('Promosi Diri (Jiko PR)', 'jiko_pr_id', { rows: 3, placeholder: 'Ceritakan singkat keunggulan dan semangat kerja kamu...' })}
+            ${fieldInput('Aktivitas di Hari Libur', 'hari_libur_id', { placeholder: 'BELAJAR BAHASA JEPANG, ISTIRAHAT' })}
+            ${fieldInput('Pelajaran Favorit di Sekolah', 'mapel_favorit_id', { placeholder: 'MATEMATIKA, OLAHRAGA' })}
+            ${fieldInput('Makanan yang Disukai', 'makanan_disukai_id', { placeholder: 'RAMEN, NASI GORENG' })}
+            ${fieldInput('Alergi Makanan (Jika Ada)', 'makanan_alergi_id', { placeholder: 'TIDAK ADA' })}
+            ${fieldSelect('Lama Ingin Bekerja di Jepang', 'lama_ingin_kerja_id', 'lamaKerja')}
+            ${fieldInput('Harapan Gaji Bulanan (Yen)', 'harapan_gaji_bulanan', { inputmode: 'numeric', placeholder: '180000' })}
+            ${fieldInput('Target Tabungan 1 Tahun (Yen)', 'harapan_tabungan_1thn', { inputmode: 'numeric', placeholder: '1000000' })}
+            ${fieldInput('Rencana Setelah Pulang ke Indonesia', 'rencana_pulang_id', { span: 'sm:col-span-2', placeholder: 'MEMBUKA USAHA MANDIRI' })}
+            ${fieldSelect('Target Bidang Pekerjaan', 'target_bidang_id', 'bidangSsw')}
+            ${fieldSelect('Siap Shift Malam?', 'siap_shift_malam_id', 'kesiapan', { allowOther: false })}
+            ${fieldSelect('Siap Kerja Lembur?', 'siap_lembur_id', 'kesiapan', { allowOther: false })}
+            ${fieldSelect('Siap Lingkungan Kerja Ada Babi / Alkohol?', 'siap_babi_alkohol_id', 'kesiapan', { allowOther: false })}
+            ${fieldSelect('Bisa Mengendarai Sepeda?', 'bisa_sepeda_id', 'yaTidak', { allowOther: false })}
+            ${fieldSelect('Bersedia Ditempatkan di Seluruh Jepang?', 'siap_seluruh_jepang_id', 'kesiapan', { allowOther: false })}
+            ${fieldSelect('Apakah Memakai Hijab?', 'memakai_hijab_id', 'yaTidak', { allowOther: false, condAttr: 'hijab' })}
+            ${fieldSelect('Bersedia Melepas Hijab Saat Jam Kerja?', 'bersedia_lepas_hijab_id', 'kesiapan', { allowOther: false, condAttr: 'lepas_hijab' })}
+          </div>
+
+          <h3 class="text-xs font-extrabold text-stone-800 uppercase mb-3 pt-4 border-t border-stone-100">Upload Dokumen Pendukung</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${fileUploadCard('Foto / Scan KTP', 'file_ktp_url')}
+            ${fileUploadCard('Foto / Scan Kartu Keluarga (KK)', 'file_kk_url')}
+            ${fileUploadCard('Ijazah Terakhir', 'file_ijazah_url')}
+            ${fileUploadCard('Sertifikat JFT / JLPT', 'file_jft_url')}
+            ${fileUploadCard('Sertifikat SSW 1', 'file_ssw1_url')}
+            ${fileUploadCard('Sertifikat SSW 2 (Opsional)', 'file_ssw2_url')}
+            ${fileUploadCard('Paspor (Jika Ada)', 'file_paspor_url')}
+            ${fileUploadCard('SIM A / C (Jika Ada)', 'file_sim_url')}
+          </div>
+        `;
+      }
+
+      const container = document.getElementById('stepContainer');
+      container.innerHTML = html;
+      bindStandardInputs(container);
+      syncConditionals();
+
+      if (s === 2) {
+        renderWilayahSection();
+        updateAlamatPreview();
+        const cbDom = document.getElementById('cbDomisiliSama');
+        if (cbDom) cbDom.addEventListener('change', () => {
+          state.data.domisili_sama = cbDom.checked;
+          syncConditionals();
+        });
+        const btnMan = document.getElementById('btnToggleWilayahManual');
+        if (btnMan) btnMan.addEventListener('click', () => {
+          state.wilayahManual = !state.wilayahManual;
+          btnMan.textContent = state.wilayahManual ? 'Gunakan Pilihan Daftar Wilayah' : 'Ketik Wilayah Manual';
+          renderWilayahSection();
+        });
+      }
+      if (s === 5) {
+        renderJobsList();
+        const btnAdd = document.getElementById('btnAddJob');
+        if (btnAdd) btnAdd.addEventListener('click', () => {
+          state.jobs.push({ masuk: '', keluar: '', masih_kerja: false, perusahaan: '', bidang_id: '', bidang_other: '', posisi_id: '', posisi_other: '', deskripsi_id: '', gaji: '', alasan_id: '', alasan_other: '', alamat: '' });
+          renderJobsList();
+        });
+      }
+      if (s === 6) {
+        renderCertLists();
+        container.querySelectorAll('[data-certstatus]').forEach(btn => btn.addEventListener('click', () => {
+          state.status_sertifikat = btn.dataset.certstatus;
+          container.querySelectorAll('[data-certstatus]').forEach(b => {
+            b.className = `min-h-[44px] p-2.5 rounded-2xl text-xs font-bold text-center transition ${b.dataset.certstatus === state.status_sertifikat ? 'card-3d-red' : 'card-3d-light'}`;
+          });
+        }));
+        const bAdd = document.getElementById('btnAddBahasa');
+        if (bAdd) bAdd.addEventListener('click', () => { state.bahasaList.push({ sertifikat_id: '', sertifikat_other: '', tgl: '' }); renderCertLists(); });
+        const sAdd = document.getElementById('btnAddSsw');
+        if (sAdd) sAdd.addEventListener('click', () => { state.sswList.push({ bidang_id: '', bidang_other: '', tgl: '' }); renderCertLists(); });
+      }
+      if (s === 8) {
+        renderFamilyList();
+        const fAdd = document.getElementById('btnAddFam');
+        if (fAdd) fAdd.addEventListener('click', () => {
+          state.familyList.push({ nama: '', hubungan_id: '', hubungan_other: '', usia: '', pekerjaan_id: '', pekerjaan_other: '', tinggal_id: 'TINGGAL BERSAMA' });
+          renderFamilyList();
+        });
+      }
+
+      document.getElementById('btnPrev').disabled = s === 1;
+      document.getElementById('btnNextLabel').textContent = s === STEPS.length ? 'Kirim Data' : 'Berikutnya';
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 12. EVENT HANDLER GERBANG & NAVIGASI
+    // =========================================================================
+    function setGateTab(mode) {
+      const isNew = mode === 'new';
+      document.getElementById('gatePanelNew').classList.toggle('hidden', !isNew);
+      document.getElementById('gatePanelResume').classList.toggle('hidden', isNew);
+      document.getElementById('gatePanelCreated').classList.add('hidden');
+
+      const tabNew = document.getElementById('gateTabNew');
+      const tabRes = document.getElementById('gateTabResume');
+
+      tabNew.className = isNew ? 'text-left p-3.5 rounded-2xl card-3d-red' : 'text-left p-3.5 rounded-2xl card-3d-light';
+      tabNew.innerHTML = `
+        <div class="w-9 h-9 rounded-xl ${isNew ? 'bg-white/20' : 'bg-red-50'} flex items-center justify-center mb-2">
+          <i data-lucide="user-plus" class="w-4 h-4 ${isNew ? 'text-white' : 'text-[#c81e1e]'}"></i>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold leading-tight">Mulai Isi Baru</div>
+        <div class="text-[10.5px] ${isNew ? 'text-red-100' : 'text-stone-500'} mt-0.5 leading-snug">Buat ID &amp; PIN instan</div>
+      `;
+      tabRes.className = !isNew ? 'text-left p-3.5 rounded-2xl card-3d-dark' : 'text-left p-3.5 rounded-2xl card-3d-light';
+      tabRes.innerHTML = `
+        <div class="w-9 h-9 rounded-xl ${!isNew ? 'bg-white/15' : 'bg-stone-100'} flex items-center justify-center mb-2">
+          <i data-lucide="key-round" class="w-4 h-4 ${!isNew ? 'text-white' : 'text-stone-700'}"></i>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold leading-tight">Lanjut / Revisi</div>
+        <div class="text-[10.5px] ${!isNew ? 'text-stone-300' : 'text-stone-500'} mt-0.5 leading-snug">Masuk pakai ID &amp; PIN</div>
+      `;
+      lucide.createIcons();
+    }
+
+    document.getElementById('gateTabNew').addEventListener('click', () => setGateTab('new'));
+    document.getElementById('gateTabResume').addEventListener('click', () => setGateTab('resume'));
+
+    document.getElementById('btnCreateStudent').addEventListener('click', async () => {
+      const kelas = up(document.getElementById('gateKelas').value);
+      const nama = up(document.getElementById('gateNama').value);
+      const dobIso = document.getElementById('gateDob').value.trim();
+      const errEl = document.getElementById('gateNewError');
+
+      if (!kelas || !nama || !dobIso) {
+        errEl.textContent = 'Mohon lengkapi Kelas JFT, Tanggal Lahir, dan Nama Lengkap terlebih dahulu.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('btnCreateStudent');
+      const lbl = document.getElementById('btnCreateLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Membuat ID & PIN...';
+
+      state.data.kelas_jft = kelas;
+      state.data.nama_lengkap = nama;
+      state.data.tgl_lahir_iso = dobIso;
+      const dob = dateToObj(dobIso);
+
+      try {
+        const res = await apiFetch('/api/student/save', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            payload: {
+              status_form: 'DRAFT',
+              kelas_jft: kelas,
+              nama_lengkap: nama,
+              tgl_lahir_id: dob ? dob.id : '',
+              tgl_lahir_jp: dob ? dob.jp : '',
+              tgl_lahir_thn: dob ? dob.thn : '',
+              tgl_lahir_bln: dob ? dob.bln : '',
+              tgl_lahir_tgl: dob ? dob.tgl : '',
+              usia: dob ? dob.usia : '',
+              usia_jp: dob ? dob.usia_jp : ''
+            }
+          })
+        });
+        if (!res.ok || !res.data || !res.data.student_id) {
+          throw new Error(res.error || 'Gagal membuat ID Siswa di server.');
+        }
+        state.student_id = res.data.student_id;
+        state.access_pin = res.data.access_pin;
+        state.status_form = res.data.status_form || 'DRAFT';
+        saveLocalBackup();
+
+        document.getElementById('createdIdText').textContent = state.student_id;
+        document.getElementById('createdPinText').textContent = state.access_pin;
+        const waText = encodeURIComponent(
+          `[DATA AKSES CV LPK HANIL]\nNama: ${nama}\nKelas: ${kelas}\nID Siswa: ${state.student_id}\nPIN Akses: ${state.access_pin}\n\nSimpan pesan ini untuk melanjutkan pengisian atau revisi CV.`
+        );
+        document.getElementById('btnWaCreds').href = `https://wa.me/?text=${waText}`;
+        document.getElementById('gatePanelNew').classList.add('hidden');
+        document.getElementById('gatePanelCreated').classList.remove('hidden');
+        lucide.createIcons();
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal terhubung ke server. Periksa koneksi internet lalu coba lagi.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = 'Buat ID Siswa & Dapatkan PIN';
+      }
+    });
+
+    document.getElementById('btnCopyCreds').addEventListener('click', () => {
+      copyTextSafe(`ID Siswa: ${state.student_id} | PIN: ${state.access_pin}`);
+      showToast('ID Siswa & PIN berhasil disalin!');
+    });
+
+    document.getElementById('btnProceedToForm').addEventListener('click', () => {
+      state.currentStep = 1;
+      state.screen = 'form';
+      renderScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnResumeSubmit').addEventListener('click', async () => {
+      const id = up(document.getElementById('resumeStudentId').value);
+      const pin = document.getElementById('resumePin').value.trim();
+      const errEl = document.getElementById('gateResumeError');
+
+      if (!id || !pin) {
+        errEl.textContent = 'Masukkan ID Siswa dan PIN Akses 6 digit.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('btnResumeSubmit');
+      const lbl = document.getElementById('btnResumeLabel');
+      btn.disabled = true;
+      lbl.textContent = 'Memuat data siswa...';
+
+      try {
+        const res = await apiFetch('/api/student/load', {
+          method: 'POST',
+          body: JSON.stringify({ client_slug: CLIENT_SLUG, student_id: id, access_pin: pin })
+        });
+        if (!res.ok || !res.data) {
+          throw new Error(res.error || 'ID Siswa atau PIN tidak cocok.');
+        }
+        state.student_id = id;
+        state.access_pin = pin;
+        hydrateFromServerRow(res.data);
+        state.currentStep = 1;
+        state.screen = 'form';
+        renderScreen();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Data siswa berhasil dimuat!');
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal memuat data siswa.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = 'Masuk & Lanjutkan Pengisian';
+      }
+    });
+
+    document.getElementById('btnBackToGate').addEventListener('click', () => {
+      state.screen = 'gate';
+      setGateTab('new');
+      renderScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', async () => {
+      if (state.currentStep > 1) {
+        saveToServer(state.status_form || 'DRAFT', true);
+        state.currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btnNext').addEventListener('click', async () => {
+      if (state.currentStep < STEPS.length) {
+        saveToServer(state.status_form || 'DRAFT', true);
+        state.currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const btn = document.getElementById('btnNext');
+        btn.disabled = true;
+        const ok = await saveToServer('SUBMITTED', false);
+        btn.disabled = false;
+        if (ok) {
+          state.screen = 'submitted';
+          renderScreen();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    });
+
+    document.getElementById('btnSaveDraft').addEventListener('click', () => saveToServer('DRAFT', false));
+    document.getElementById('btnEditAgain').addEventListener('click', () => { state.screen = 'form'; renderScreen(); });
+
+    document.getElementById('btnFontToggle').addEventListener('click', () => {
+      state.fontLarge = !state.fontLarge;
+      document.body.classList.toggle('font-large', state.fontLarge);
+      document.getElementById('btnFontToggle').textContent = state.fontLarge ? 'A-' : 'A+';
+    });
+
+    // Modal Lolos Job (Opsional & Bisa Diubah / Dilengkapi Kapan Saja)
+    const openLolos = () => {
+      document.getElementById('lolosError').classList.add('hidden');
+      document.getElementById('lolosCompany').value = state.lolos_company || '';
+      document.getElementById('lolosField').value = state.lolos_field || '';
+      document.getElementById('lolosModal').classList.remove('hidden');
+    };
+    document.getElementById('btnLolosJob').addEventListener('click', openLolos);
+    document.getElementById('btnDoneLolos').addEventListener('click', openLolos);
+    document.getElementById('closeLolosModal').addEventListener('click', () => document.getElementById('lolosModal').classList.add('hidden'));
+
+    document.getElementById('btnConfirmLolos').addEventListener('click', async () => {
+      const comp = up(document.getElementById('lolosCompany').value);
+      const fld = up(document.getElementById('lolosField').value);
+      const errEl = document.getElementById('lolosError');
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('btnConfirmLolos');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiFetch('/api/student/lolos-job', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin,
+            nama_perusahaan_jepang: comp,
+            bidang_job_diterima: fld
+          })
+        });
+        if (!res.ok) throw new Error(res.error || 'Gagal menyimpan status Lolos Job.');
+        state.lolos_company = comp;
+        state.lolos_field = fld;
+        state.status_form = res.mode === 'AUTO' ? 'LOLOS_JOB' : 'MENUNGGU_KONFIRMASI_LOLOS';
+        updateStatusBadge();
+        document.getElementById('lolosModal').classList.add('hidden');
+        showToast(comp || fld ? 'Info Lolos Job berhasil disimpan & bisa diubah kapan saja!' : 'Status Lolos Job disimpan! Nama perusahaan bisa dilengkapi nanti.');
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal menghubungi server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Status Lolos Job';
+      }
+    });
+
+    // Init
+    checkClientConnection();
+    renderScreen();
+  </script>
+</body>
+</html>
