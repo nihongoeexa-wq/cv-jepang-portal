@@ -867,7 +867,6 @@
         siap_seluruh_jepang_id: 'BERSEDIA', target_bidang_id: '',
         memakai_hijab_id: 'TIDAK', bersedia_lepas_hijab_id: 'BERSEDIA',
         file_pasfoto_url: '', file_ktp_url: '', file_kk_url: '', file_ijazah_url: '',
-        file_jft_url: '', file_ssw1_url: '', file_ssw2_url: '', file_ssw3_url: '',
         file_paspor_url: '', file_sim_url: '', file_senmonkyu_url: ''
       },
       custom: {},
@@ -1439,7 +1438,7 @@
       }
 
       // Berkas URL
-      ['file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_jft_url','file_ssw1_url','file_ssw2_url','file_ssw3_url','file_paspor_url','file_sim_url','file_senmonkyu_url'].forEach(k => {
+      ['file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_paspor_url','file_sim_url','file_senmonkyu_url'].forEach(k => {
         if (d[k]) p[k] = d[k];
       });
       return p;
@@ -1481,8 +1480,7 @@
         'harapan_gaji_bulanan','harapan_tabungan_1thn','rencana_pulang_id','mapel_favorit_id','makanan_disukai_id',
         'makanan_alergi_id','siap_shift_malam_id','siap_lembur_id','siap_babi_alkohol_id','bisa_sepeda_id',
         'siap_seluruh_jepang_id','target_bidang_id','memakai_hijab_id','bersedia_lepas_hijab_id',
-        'file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_jft_url','file_ssw1_url',
-        'file_ssw2_url','file_ssw3_url','file_paspor_url','file_sim_url','file_senmonkyu_url'
+        'file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_paspor_url','file_sim_url','file_senmonkyu_url'
       ];
       directKeys.forEach(k => { if (row[k] !== undefined && row[k] !== '') d[k] = String(row[k]); });
       if (row.tgl_lahir_thn && row.tgl_lahir_bln && row.tgl_lahir_tgl) {
@@ -2491,9 +2489,6 @@
             ${fileUploadCard('Foto / Scan KTP', 'file_ktp_url')}
             ${fileUploadCard('Foto / Scan Kartu Keluarga (KK)', 'file_kk_url')}
             ${fileUploadCard('Ijazah Terakhir', 'file_ijazah_url')}
-            ${fileUploadCard('Sertifikat JFT / JLPT', 'file_jft_url')}
-            ${fileUploadCard('Sertifikat SSW 1', 'file_ssw1_url')}
-            ${fileUploadCard('Sertifikat SSW 2 (Opsional)', 'file_ssw2_url')}
             ${fileUploadCard('Paspor (Jika Ada)', 'file_paspor_url')}
             ${fileUploadCard('SIM A / C (Jika Ada)', 'file_sim_url')}
           </div>
