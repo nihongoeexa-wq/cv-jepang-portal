@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Editor CV Jepang — LPK HANIL JAPANESE & KOREAN CENTER</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson: #c81e1e;
+      --crimson-dark: #991b1b;
+      --charcoal: #141417;
+      --blush-bg: #f9f3f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--blush-bg);
+      color: #1c1917;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hanil-header {
+      background: linear-gradient(100deg, #141417 0%, #241013 55%, #3a1214 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .logo-medallion {
+      background: #ffffff;
+      border-radius: 9999px;
+      padding: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(200,30,30,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-3d-primary {
+      background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #7f1d1d, 0 8px 16px -4px rgba(185,28,28,0.42);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-primary:hover { filter: brightness(1.06); }
+    .btn-3d-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1d1d; }
+    .btn-3d-emerald {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #065f46, 0 8px 16px -4px rgba(5,150,105,0.38);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-emerald:hover { filter: brightness(1.05); }
+    .btn-3d-emerald:active { transform: translateY(3px); box-shadow: 0 1px 0 #065f46; }
+    .btn-3d-dark {
+      background: linear-gradient(180deg, #292524 0%, #1c1917 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0c0a09, 0 8px 16px -4px rgba(28,25,23,0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-dark:hover { filter: brightness(1.1); }
+    .btn-3d-dark:active { transform: translateY(3px); box-shadow: 0 1px 0 #0c0a09; }
+    .btn-3d-amber {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #92400e, 0 8px 16px -4px rgba(217,119,6,0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-amber:hover { filter: brightness(1.05); }
+    .btn-3d-amber:active { transform: translateY(3px); box-shadow: 0 1px 0 #92400e; }
+    .btn-3d-indigo {
+      background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #312e81, 0 8px 16px -4px rgba(67,56,202,0.38);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d-indigo:hover { filter: brightness(1.06); }
+    .btn-3d-indigo:active { transform: translateY(3px); box-shadow: 0 1px 0 #312e81; }
+    .btn-3d-locked {
+      background: linear-gradient(180deg, #e7e5e4 0%, #d6d3d1 100%);
+      color: #57534e;
+      box-shadow: 0 3px 0 #a8a29e;
+      border: 1px dashed #a8a29e;
+      cursor: not-allowed;
+    }
+    .btn-3d-light {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f5f4 100%);
+      color: #292524;
+      border: 1px solid #e7e5e4;
+      box-shadow: 0 3px 0 #d6d3d1, 0 4px 10px -2px rgba(0,0,0,0.06);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+    .btn-3d-light:hover { background: #ffffff; }
+    .btn-3d-light:active { transform: translateY(2px); box-shadow: 0 1px 0 #d6d3d1; }
+
+    .flat-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #d6d3d1;
+      padding: 8px 4px 6px;
+      font-size: 0.9rem;
+      color: #1c1917;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .flat-input:focus { border-bottom-color: #c81e1e; }
+    .soft-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.875rem;
+      color: #1c1917;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .soft-input:focus {
+      border-color: #c81e1e;
+      box-shadow: 0 0 0 3px rgba(200,30,30,0.12);
+    }
+
+    /* RED WARNING HIGHLIGHT FOR FIELDS NEEDING REVISION / TRANSLATION */
+    .field-warn-flat {
+      border-bottom: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+      border-radius: 6px 6px 0 0;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .field-warn-soft {
+      border: 1.5px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+    }
+    .warn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1.5px solid #f0e6e3;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px -6px rgba(28,25,23,0.08);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #fca5a5;
+      box-shadow: 0 8px 22px -8px rgba(200,30,30,0.16);
+    }
+    .kpi-card.active-kpi {
+      border-color: #c81e1e;
+      box-shadow: 0 0 0 3px rgba(200,30,30,0.14), 0 8px 20px -6px rgba(200,30,30,0.18);
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #efe4e1;
+      border-radius: 20px;
+      box-shadow: 0 6px 24px -10px rgba(28,25,23,0.08);
+    }
+    .quarantine-row { background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); }
+    .quarantine-row:hover { background: #fef3c7; }
+    .modal-backdrop { background: rgba(20, 20, 23, 0.58); backdrop-filter: blur(4px); }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .pulse-badge { animation: pulseSoft 2.2s infinite; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- DARK CRIMSON-CHARCOAL HEADER -->
+  <header class="hanil-header text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center gap-3.5">
+      <div class="logo-medallion w-12 h-12 sm:w-14 sm:h-14">
+        <img
+          src="https://raw.githubusercontent.com/nihongoeexa-wq/kaiwa/52d60a640e993ec055684650704cfdbfa94b5c6c/HANIL%20LOGO.png"
+          alt="Logo LPK Hanil"
+          class="w-full h-full object-contain rounded-full"
+          onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-xs font-extrabold text-red-700\'>HANIL</span>';"
+        />
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 id="headerClientTitle" class="text-sm sm:text-lg font-extrabold tracking-tight leading-snug text-white">
+            LPK HANIL JAPANESE &amp; KOREAN CENTER
+          </h1>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-600/25 text-red-200 border border-red-400/30">
+            <i data-lucide="shield-check" class="w-3 h-3"></i> PORTAL EDITOR &amp; SENSEI
+          </span>
+        </div>
+        <p class="text-[11px] sm:text-xs text-stone-300 mt-0.5 flex items-start gap-1 leading-snug">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5"></i>
+          <span>Jl. Gajahmada No. 68, Tegalwinangun, 02/13, Tegalgede, Karanganyar, Jawa Tengah 57752</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- UTILITY BAR BELOW HEADER (Visible after login) -->
+  <div id="utilityBar" class="hidden bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-800 text-xs font-bold">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+          <span id="editorNameBadge">Editor</span>
+        </span>
+        <span id="aiStatusTopBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-stone-100 border-stone-300 text-stone-600">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="aiTopLabel">AI: Memeriksa...</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="openMasterModalBtn" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 text-stone-800">
+          <i data-lucide="file-up" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <span>Upload Master Excel</span>
+        </button>
+        <button type="button" id="toggleGuideBtn" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 text-red-700 border-red-200">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span id="toggleGuideLabel">Panduan</span>
+        </button>
+        <button type="button" id="refreshBtn" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Muat Ulang</span>
+        </button>
+        <button type="button" id="logoutBtn" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 text-stone-600 hover:text-red-700">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: LOGIN SCREEN ==================== -->
+    <section id="loginView" class="max-w-md mx-auto my-4 sm:my-10 animate-fade">
+      <div class="panel-card overflow-hidden">
+        <div class="bg-gradient-to-b from-red-50/80 to-white px-6 pt-7 pb-5 text-center border-b border-red-100/70">
+          <svg viewBox="0 0 220 72" class="w-44 h-14 mx-auto mb-3" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="20" y1="62" x2="200" y2="62" stroke="#e7d4d0" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="64" y="12" width="92" height="44" rx="8" stroke="#c81e1e" stroke-width="1.8" fill="#fff"/>
+            <line x1="64" y1="24" x2="156" y2="24" stroke="#f3c6c6" stroke-width="1.4"/>
+            <circle cx="72" cy="18" r="2" fill="#c81e1e"/>
+            <circle cx="79" cy="18" r="2" fill="#f87171"/>
+            <rect x="74" y="31" width="32" height="17" rx="4" stroke="#c81e1e" stroke-width="1.4" fill="#fef2f2"/>
+            <path d="M85 39.5L88.5 43L95 36" stroke="#c81e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="114" y1="35" x2="146" y2="35" stroke="#d6b4ae" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="114" y1="41" x2="140" y2="41" stroke="#d6b4ae" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="114" y1="47" x2="132" y2="47" stroke="#e7d4d0" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h2 class="text-xl font-extrabold text-stone-900">Masuk Dashboard Editor</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">
+            Tersambung langsung ke database Google Sheets &amp; Drive LPK.
+          </p>
+        </div>
+        <form id="loginForm" class="p-6 space-y-5">
+          <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold"></div>
+          <div class="bg-stone-50/90 border border-stone-200/80 rounded-2xl p-4 space-y-4">
+            <div>
+              <label for="loginSlug" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Kode Klien (Slug)</label>
+              <input id="loginSlug" type="text" value="lpk-demo" placeholder="Contoh: lpk-demo" class="soft-input font-mono text-xs" required />
+            </div>
+            <div>
+              <label for="loginUser" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Username Editor</label>
+              <input id="loginUser" type="text" placeholder="Masukkan username editor" class="soft-input font-medium" autocomplete="username" required />
+            </div>
+            <div>
+              <label for="loginPin" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">PIN / Password Editor</label>
+              <div class="relative">
+                <input id="loginPin" type="password" placeholder="Masukkan PIN / password" class="soft-input font-mono pr-11" autocomplete="current-password" required />
+                <button type="button" id="toggleLoginPinBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition" aria-label="Tampilkan atau sembunyikan password" title="Tampilkan / Sembunyikan Password">
+                  <i id="toggleLoginPinIcon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn-3d-primary w-full py-3.5 px-5 rounded-full font-bold text-sm flex items-center justify-between">
+            <span id="loginBtnText">Masuk ke Dashboard Editor</span>
+            <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD ==================== -->
+    <section id="dashboardView" class="hidden space-y-5 animate-fade">
+
+      <!-- LOADING BANNER -->
+      <div id="loadingBanner" class="hidden panel-card p-4 flex items-center justify-center gap-2.5 text-xs font-bold text-stone-600">
+        <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-red-600"></i>
+        <span>Memuat data siswa &amp; daftar Master dari server...</span>
+      </div>
+
+      <!-- 6 KPI CARDS IN 2 SYMMETRICAL ROWS -->
+      <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+
+      <!-- SUB-VIEW SWITCHER: DATA MASUK vs BELUM ISI FORM -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-2xl bg-white border border-stone-200 shadow-sm">
+          <button type="button" id="tabSubmittedBtn" class="px-4 py-2 rounded-xl text-xs font-bold transition bg-red-600 text-white shadow-sm flex items-center gap-1.5">
+            <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+            <span>Data Siswa Masuk</span>
+            <span id="tabSubmittedCount" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 text-white">0</span>
+          </button>
+          <button type="button" id="tabMissingBtn" class="px-4 py-2 rounded-xl text-xs font-bold transition text-stone-600 hover:text-stone-900 flex items-center gap-1.5">
+            <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
+            <span>Belum Isi Form</span>
+            <span id="tabMissingCount" class="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-100 text-stone-700">0</span>
+          </button>
+        </div>
+
+        <div id="quarantineQuickAlert" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold shadow-sm">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span id="quarantineAlertText">Ada siswa di luar daftar wajib yang mengisi form.</span>
+          <button type="button" id="jumpQuarantineBtn" class="underline font-bold text-amber-900 hover:text-red-700 ml-1">Lihat Paling Atas</button>
+        </div>
+      </div>
+
+      <!-- PANEL A: SUBMITTED STUDENTS -->
+      <div id="submittedPanel" class="space-y-4">
+        <div class="panel-card p-4 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="filterSearch" type="text" placeholder="Cari nama, ID siswa, atau kelas..." class="soft-input pl-9" />
+            </div>
+            <select id="filterKelas" class="soft-input">
+              <option value="">Semua Kelas</option>
+            </select>
+            <select id="filterStatus" class="soft-input">
+              <option value="">Semua Status Form</option>
+              <option value="QUARANTINE">⚠ Di Luar Daftar (Karantina)</option>
+              <option value="PERLU_DITERJEMAHKAN">Perlu Diterjemahkan (Belum JP)</option>
+              <option value="SUBMITTED">Menunggu Review (SUBMITTED)</option>
+              <option value="NEED_REVISION">Perlu Revisi (NEED_REVISION)</option>
+              <option value="APPROVED">Siap CV (APPROVED)</option>
+              <option value="MENUNGGU_KONFIRMASI_LOLOS">Konfirmasi Lolos Job</option>
+              <option value="LOLOS_JOB">Lolos Job (LOLOS_JOB)</option>
+              <option value="DRAFT">Draft Siswa (DRAFT)</option>
+            </select>
+            <select id="filterCert" class="soft-input">
+              <option value="">Semua Status Sertifikat</option>
+              <option value="LOLOS_JFT_SSW">Lulus JFT &amp; SSW</option>
+              <option value="BARU_JFT">Lulus JFT</option>
+              <option value="BARU_SSW">Lulus SSW</option>
+              <option value="BELUM_KEDUANYA">Belum Lulus Keduanya</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-stone-600">
+              <span id="resultCountText" class="font-semibold">Menampilkan 0 siswa</span>
+              <button type="button" id="resetFiltersBtn" class="hidden text-red-700 font-bold hover:underline">Reset Filter</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="downloadFilteredExcelBtn" class="btn-3d-emerald px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span id="downloadExcelBtnLabel">Download Excel (0)</span>
+              </button>
+              <button type="button" id="exportBatchDriveBtn" class="btn-3d-dark px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="folder-down" class="w-4 h-4"></i>
+                <span>Export Folder Drive (Batch)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESKTOP TABLE -->
+        <div class="hidden md:block panel-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-900 text-stone-100 text-[11px] uppercase tracking-wider">
+                  <th class="px-4 py-3.5 font-bold">Siswa &amp; ID</th>
+                  <th class="px-3 py-3.5 font-bold">Kelas</th>
+                  <th class="px-3 py-3.5 font-bold">Sertifikat</th>
+                  <th class="px-3 py-3.5 font-bold">Terjemahan JP</th>
+                  <th class="px-3 py-3.5 font-bold">Status Form</th>
+                  <th class="px-3 py-3.5 font-bold">Update</th>
+                  <th class="px-4 py-3.5 font-bold text-right">Aksi Cepat</th>
+                </tr>
+              </thead>
+              <tbody id="desktopTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MOBILE CARD LIST -->
+        <div id="mobileCardList" class="md:hidden space-y-3"></div>
+      </div>
+
+      <!-- PANEL B: MISSING STUDENTS -->
+      <div id="missingPanel" class="hidden space-y-4 animate-fade">
+        <div class="panel-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-stone-900">Daftar Siswa Wajib yang Belum Mengisi Form</h3>
+              <p class="text-xs text-stone-500 mt-0.5">
+                Otomatis dibandingkan antara tab <span class="font-mono font-semibold text-stone-700">MASTER_SISWA</span> dan data yang sudah masuk.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="missingKelasFilter" class="soft-input w-auto text-xs py-2">
+                <option value="">Semua Kelas</option>
+              </select>
+              <button type="button" id="downloadMissingExcelBtn" class="btn-3d-emerald px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                <span>Unduh Daftar Belum Isi</span>
+              </button>
+              <button type="button" id="openMasterFromMissingBtn" class="btn-3d-light px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5 text-red-700"></i>
+                <span>Tambah / Upload Master</span>
+              </button>
+            </div>
+          </div>
+          <div id="missingListContainer" class="divide-y divide-stone-100 border border-stone-200 rounded-2xl overflow-hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PANDUAN PENGGUNAAN ==================== -->
+    <section id="guideView" class="hidden space-y-6 animate-fade">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-xs font-bold mb-2">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> BUKU PANDUAN EDITOR &amp; SENSEI
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">Panduan Lengkap Dashboard Editor CV Jepang</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">Penjelasan sederhana fungsi setiap kartu, tombol, tanda merah kolom, dan langkah penggunaan sehari-hari.</p>
+        </div>
+        <button type="button" id="backToDashTopBtn" class="btn-3d-primary px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Dashboard</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-extrabold text-sm">1</span>
+          <div>
+            <h3 class="text-base font-extrabold text-stone-900">Urutan Kerja Sehari-hari (5 Langkah Mudah)</h3>
+            <p class="text-xs text-stone-500">Ikuti urutan ini agar data siswa selalu rapi dan siap untuk VLOOKUP / Mail Merge.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-stone-900 text-white text-[10px] font-bold">LANGKAH 1</span>
+            <h4 class="text-sm font-bold text-stone-900">Upload Daftar Master</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">Klik <strong>Upload Master Excel</strong> untuk memasukkan daftar siswa wajib isi. Upload bulan berikutnya otomatis digabung tanpa menghapus data lama.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-bold">LANGKAH 2</span>
+            <h4 class="text-sm font-bold text-stone-900">Cek Data &amp; Karantina</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">Pantau kartu <strong>Data Masuk</strong>. Jika ada tanda peringatan kuning (siswa di luar daftar), klik kartunya lalu pilih <strong>Terima (Ikusei Shuro)</strong> atau <strong>Tolak</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-bold">LANGKAH 3</span>
+            <h4 class="text-sm font-bold text-stone-900">Periksa Tanda Merah</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">Buka <strong>Detail / Edit</strong>. Setiap kolom yang kosong atau belum diterjemahkan ke Jepang otomatis diberi <strong>tanda merah</strong> agar langsung terlihat.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold">LANGKAH 4</span>
+            <h4 class="text-sm font-bold text-stone-900">Revisi atau Setujui</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">Jika ada foto/data siswa keliru, kirim <strong>Perlu Revisi</strong>. Jika data &amp; terjemahan sudah lengkap, ubah ke <strong>Siap CV</strong>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">LANGKAH 5</span>
+            <h4 class="text-sm font-bold text-stone-900">Unduh &amp; Lolos Job</h4>
+            <p class="text-xs text-stone-600 leading-relaxed">Unduh <strong>Excel</strong> atau buat <strong>Folder Drive</strong> (<code>[KELAS] - [NAMA]</code>). Saat siswa lolos wawancara, konfirmasi di <strong>Konfirmasi Lolos Job</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-extrabold text-sm">2</span>
+          <h3 class="text-base font-extrabold text-stone-900">Arti 6 Kartu Ringkasan &amp; Tanda Merah Kolom</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 rounded-2xl border border-stone-200 bg-white space-y-1">
+            <div class="font-extrabold text-stone-900 text-sm">Total Siswa</div>
+            <p class="text-stone-600 leading-relaxed">Total seluruh siswa wajib isi dari daftar Master + siswa jalur khusus <em>Ikusei Shuro</em> yang disetujui.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/40 space-y-1">
+            <div class="font-extrabold text-blue-900 text-sm">Data Masuk</div>
+            <p class="text-stone-600 leading-relaxed">Jumlah siswa yang sudah mengisi dibanding target. Ikon peringatan kuning muncul jika ada siswa di luar daftar wajib (otomatis di baris paling atas).</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 space-y-1">
+            <div class="font-extrabold text-indigo-900 text-sm">Perlu Diterjemahkan</div>
+            <p class="text-stone-600 leading-relaxed">Data siswa sudah masuk, tapi kolom Jepangnya masih kosong. Klik <strong>Detail / Edit</strong> otomatis diarahkan ke Tab 2 (Terjemahan &amp; AI).</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-red-200 bg-red-50/40 space-y-1">
+            <div class="font-extrabold text-red-900 text-sm">Perlu Revisi</div>
+            <p class="text-stone-600 leading-relaxed">Form yang dikembalikan ke siswa karena ada kesalahan foto, NIK, atau berkas dari sisi siswa.</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 space-y-1">
+            <div class="font-extrabold text-amber-900 text-sm">Konfirmasi Lolos Job</div>
+            <p class="text-stone-600 leading-relaxed">Siswa yang melapor lolos wawancara. Klik <strong>Detail / Edit</strong> otomatis langsung membuka bagian konfirmasi Lolos Job (nama perusahaan boleh menyusul).</p>
+          </div>
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-1">
+            <div class="font-extrabold text-emerald-900 text-sm">Lolos Job</div>
+            <p class="text-stone-600 leading-relaxed">Siswa terkonfirmasi lolos. Datanya disalin ke tab <code>LOLOS_JOB</code> dan ditandai hijau muda di <code>DATA_SISWA</code>.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200 text-xs text-red-950">
+          <strong>Tanda Peringatan Merah pada Kolom:</strong> Saat membuka jendela <em>Detail / Edit</em>, kolom yang kosong atau belum diterjemahkan ke bahasa Jepang otomatis diberi garis merah dan label <span class="warn-pill">⚠ Belum diterjemahkan</span> / <span class="warn-pill">⚠ Perlu diisi</span>. Tanda merah langsung hilang begitu kolom diisi.
+        </div>
+      </div>
+
+      <div class="panel-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-extrabold text-sm">3</span>
+          <h3 class="text-base font-extrabold text-stone-900">Fungsi Semua Tombol Utama</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div class="font-bold text-stone-900 text-sm">Upload Master Excel (Smart Merge)</div>
+            <p class="text-stone-600 leading-relaxed">Baik file lengkap (misal 170 nama) maupun file tambahan saja (20 nama baru), sistem otomatis menggabungkan tanpa menghapus data lama dan tanpa duplikat.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div class="font-bold text-stone-900 text-sm">Download Excel (Per Orang / Per Kelas / Semua)</div>
+            <p class="text-stone-600 leading-relaxed">Mengunduh seluruh kolom baku dalam format <strong>Plain Text (@)</strong> sehingga NIK 16 digit dan No. WA <code>08...</code> aman untuk Excel VLOOKUP &amp; Mail Merge.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div class="font-bold text-stone-900 text-sm">Export Folder Drive (Batch / Per Orang)</div>
+            <p class="text-stone-600 leading-relaxed">Membuat folder <code>[KELAS] - [NAMA LENGKAP]</code> di Google Drive berisi Excel perorangan + seluruh berkas upload siswa &amp; editor.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+            <div class="font-bold text-stone-900 text-sm">AI Revisi &amp; Terjemahkan</div>
+            <p class="text-stone-600 leading-relaxed">Jika paket AI aktif, sekali klik akan menerjemahkan kolom Indonesia ke bahasa Jepang. Jika paket AI nonaktif, tombol tampil <strong>Terkunci</strong> dan editor bisa mengisi manual.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center pb-2">
+        <button type="button" id="backToDashBottomBtn" class="btn-3d-primary px-6 py-3 rounded-full text-sm font-bold inline-flex items-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Dashboard Editor</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-5 text-center text-xs text-stone-500 border-t border-stone-200/70 bg-white/60 mt-auto">
+    Built by <span class="font-bold text-stone-700">Hafidz Nur As-Syifa</span> | <span class="font-bold text-red-700">NEEXA System</span>
+  </footer>
+
+  <!-- ==================== MODAL 1: DETAIL & EDIT SISWA ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-fade">
+      <div class="hanil-header text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mStudentId" class="px-2.5 py-0.5 rounded-full bg-white/15 font-mono text-[11px] font-bold">SIS-0000</span>
+            <span id="mKelasBadge" class="px-2 py-0.5 rounded-md bg-red-600 text-[11px] font-bold">-</span>
+            <span id="mStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20">Status</span>
+            <span id="mAutoTabHint" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/25 text-amber-200 border border-amber-300/30">Diarahkan otomatis</span>
+          </div>
+          <h3 id="mStudentName" class="text-lg font-extrabold mt-1 truncate">NAMA SISWA</h3>
+          <p id="mStudentKatakana" class="text-xs text-stone-300 font-medium">-</p>
+        </div>
+        <button type="button" id="closeDetailModalBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Quarantine Banner inside Modal -->
+      <div id="mQuarantineBanner" class="hidden bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs text-amber-900">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span><strong>Di Luar Daftar Wajib (Karantina):</strong> Tidak ada di Excel Master. Terima jika jalur Ikusei Shuro atau tolak jika belum waktunya.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="mApproveQuarantineBtn" class="btn-3d-emerald px-3 py-1.5 rounded-full text-xs font-bold">Terima (Ikusei Shuro)</button>
+          <button type="button" id="mRejectQuarantineBtn" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-bold text-red-700">Tolak / Hapus</button>
+        </div>
+      </div>
+
+      <!-- Field Warning Summary Strip -->
+      <div id="mFieldAlertStrip" class="hidden px-5 py-2.5 bg-red-50 border-b border-red-200 flex items-center gap-2 text-xs text-red-800 font-semibold">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0"></i>
+        <span id="mFieldAlertText">Ada kolom yang masih kosong atau belum diterjemahkan (ditandai warna merah).</span>
+      </div>
+
+      <!-- 3 Tabs -->
+      <div class="bg-stone-50 border-b border-stone-200 px-4 pt-3 flex gap-1.5 overflow-x-auto">
+        <button type="button" data-modal-tab="tab1" class="modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 transition whitespace-nowrap inline-flex items-center gap-1.5">
+          <span>1. Data &amp; Berkas</span>
+          <span id="tab1WarnDot" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
+        </button>
+        <button type="button" data-modal-tab="tab2" class="modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 transition whitespace-nowrap inline-flex items-center gap-1.5">
+          <span>2. Zona Khusus Editor &amp; AI</span>
+          <span id="tab2WarnDot" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
+        </button>
+        <button type="button" data-modal-tab="tab3" class="modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 transition whitespace-nowrap inline-flex items-center gap-1.5">
+          <span>3. Status, Revisi &amp; Lolos Job</span>
+          <span id="tab3WarnDot" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- TAB 1: DATA & BERKAS -->
+        <div id="tab1" class="modal-tab-pane space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Nama Lengkap (UPPERCASE)</label>
+                <span data-warn-for="fNama" class="warn-pill hidden">⚠ Perlu diisi</span>
+              </div>
+              <input id="fNama" data-check-req="flat" type="text" class="flat-input font-semibold uppercase" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Nama Katakana (JP)</label>
+                <span data-warn-for="fKatakana" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              </div>
+              <input id="fKatakana" data-check-jp="flat" type="text" class="flat-input" placeholder="Contoh: ブディ サントソ" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">NIK KTP (16 Digit)</label>
+                <span data-warn-for="fNik" class="warn-pill hidden">⚠ Perlu dicek</span>
+              </div>
+              <input id="fNik" data-check-req="flat" type="text" class="flat-input font-mono" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Kelas JFT</label>
+                <span data-warn-for="fKelas" class="warn-pill hidden">⚠ Perlu diisi</span>
+              </div>
+              <input id="fKelas" data-check-req="flat" type="text" class="flat-input uppercase font-mono" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">No. WhatsApp (08...)</label>
+                <span data-warn-for="fWa" class="warn-pill hidden">⚠ Perlu diisi</span>
+              </div>
+              <input id="fWa" data-check-req="flat" type="text" class="flat-input font-mono" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Email (lowercase)</label>
+                <span data-warn-for="fEmail" class="warn-pill hidden">⚠ Perlu diisi</span>
+              </div>
+              <input id="fEmail" data-check-req="flat" type="email" class="flat-input lowercase" />
+            </div>
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Alamat KTP Lengkap</label>
+                <span data-warn-for="fAlamatKtp" class="warn-pill hidden">⚠ Perlu diisi</span>
+              </div>
+              <input id="fAlamatKtp" data-check-req="flat" type="text" class="flat-input uppercase" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Sertifikat Bahasa (ID)</label>
+              <input id="fBahasaId" type="text" class="flat-input uppercase" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Bidang SSW 1 (ID)</label>
+              <input id="fSswId" type="text" class="flat-input uppercase" />
+            </div>
+          </div>
+
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Berkas Upload Siswa</h4>
+              <span class="text-[11px] text-stone-500">Folder Drive: <strong id="mFolderNamePreview" class="font-mono text-stone-800">-</strong></span>
+            </div>
+            <div id="mFilesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ZONA KHUSUS EDITOR & AI -->
+        <div id="tab2" class="modal-tab-pane hidden space-y-5">
+          <!-- AI CARD (Active when ON, Locked Upsell when OFF) -->
+          <div id="aiActionCard" class="rounded-2xl border p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1 max-w-xl">
+                <div class="flex items-center gap-2">
+                  <i id="aiCardIcon" data-lucide="sparkles" class="w-4 h-4"></i>
+                  <h4 class="text-sm font-extrabold text-stone-900">AI Revisi &amp; Terjemahkan Otomatis</h4>
+                  <span id="aiStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold">AKTIF</span>
+                </div>
+                <p id="aiCardDesc" class="text-xs text-stone-600 leading-relaxed"></p>
+              </div>
+              <button type="button" id="runAiBtn" class="px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
+                <i id="runAiIcon" data-lucide="sparkles" class="w-4 h-4"></i>
+                <span id="runAiLabel">AI Revisi &amp; Terjemahkan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Translation Pairs with Red Warning Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Pengalaman Kerja 1 — Posisi (ID)</label>
+              <input id="fKerjaId" type="text" class="flat-input uppercase" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Pengalaman Kerja 1 — Posisi (JP)</label>
+                <span data-warn-for="fKerjaJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              </div>
+              <input id="fKerjaJp" data-check-jp="flat" data-pair-id="fKerjaId" type="text" class="flat-input" placeholder="Contoh: 食品製造スタッフ" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Motivasi / Mokuteki (ID)</label>
+              <input id="fMokutekiId" type="text" class="flat-input uppercase" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Motivasi / Mokuteki (JP)</label>
+                <span data-warn-for="fMokutekiJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              </div>
+              <input id="fMokutekiJp" data-check-jp="flat" data-pair-id="fMokutekiId" type="text" class="flat-input" placeholder="Terjemahan motivasi kerja..." />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Komentar Sensei (Indonesia)</label>
+              <textarea id="fKomentarId" rows="3" class="soft-input" placeholder="Tulis penilaian sikap, kedisiplinan, &amp; kemampuan bahasa..."></textarea>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Komentar Sensei (Bahasa Jepang)</label>
+                <span data-warn-for="fKomentarJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              </div>
+              <textarea id="fKomentarJp" data-check-jp="soft" rows="3" class="soft-input" placeholder="Terjemahan bahasa Jepang (manual atau via AI)..."></textarea>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Catatan Internal Editor (Terisolasi dari Siswa)</label>
+            <input id="fCatatanInternal" type="text" class="soft-input" placeholder="Catatan internal tim LPK..." />
+          </div>
+
+          <!-- Editor File Uploads -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Upload Berkas Khusus Editor (CV PDF / Excel / Tambahan)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="p-3 rounded-xl bg-white border border-stone-200 hover:border-red-300 cursor-pointer flex flex-col gap-1">
+                <span class="font-bold text-stone-800">CV Final (PDF)</span>
+                <span id="lblEditorPdf" class="text-[11px] text-stone-500 truncate">Pilih file PDF...</span>
+                <input type="file" data-editor-upload="editor_cv_pdf_url" accept=".pdf" class="hidden" />
+              </label>
+              <label class="p-3 rounded-xl bg-white border border-stone-200 hover:border-red-300 cursor-pointer flex flex-col gap-1">
+                <span class="font-bold text-stone-800">CV Final (Excel)</span>
+                <span id="lblEditorExcel" class="text-[11px] text-stone-500 truncate">Pilih file Excel...</span>
+                <input type="file" data-editor-upload="editor_cv_excel_url" accept=".xlsx,.xls" class="hidden" />
+              </label>
+              <label class="p-3 rounded-xl bg-white border border-stone-200 hover:border-red-300 cursor-pointer flex flex-col gap-1">
+                <span class="font-bold text-stone-800">Berkas Tambahan</span>
+                <span id="lblEditorExtra" class="text-[11px] text-stone-500 truncate">Pilih file...</span>
+                <input type="file" data-editor-upload="editor_berkas_tambahan_url" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: STATUS, REVISI & LOLOS JOB -->
+        <div id="tab3" class="modal-tab-pane hidden space-y-5">
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Status Formulir &amp; Catatan Revisi ke Siswa</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 mb-1">Status Form</label>
+                <select id="fStatusForm" class="soft-input font-semibold">
+                  <option value="DRAFT">Draft Siswa (DRAFT)</option>
+                  <option value="SUBMITTED">Menunggu Review (SUBMITTED)</option>
+                  <option value="NEED_REVISION">Perlu Revisi (NEED_REVISION)</option>
+                  <option value="APPROVED">Siap CV (APPROVED)</option>
+                  <option value="MENUNGGU_KONFIRMASI_LOLOS">Konfirmasi Lolos Job</option>
+                  <option value="LOLOS_JOB">Lolos Job (LOLOS_JOB)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 mb-1">Status Sertifikat</label>
+                <select id="fStatusCert" class="soft-input font-semibold">
+                  <option value="LOLOS_JFT_SSW">Lulus JFT &amp; SSW</option>
+                  <option value="BARU_JFT">Lulus JFT</option>
+                  <option value="BARU_SSW">Lulus SSW</option>
+                  <option value="BELUM_KEDUANYA">Belum Lulus Keduanya</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-red-700 mb-1">Catatan Revisi (Tampil di Layar Siswa saat status = Perlu Revisi)</label>
+              <textarea id="fCatatanRevisi" rows="2" class="soft-input" placeholder="Contoh: Mohon upload ulang pasfoto latar putih polos."></textarea>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="quickRevisionBtn" class="btn-3d-amber px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Kirim Status Perlu Revisi</span>
+              </button>
+              <button type="button" id="quickApproveBtn" class="btn-3d-emerald px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>Setujui (Siap CV)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="award" class="w-5 h-5 text-emerald-700"></i>
+                <h4 class="text-sm font-extrabold text-emerald-900">Konfirmasi &amp; Update Info Lolos Job</h4>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Nama perusahaan boleh menyusul</span>
+            </div>
+            <p class="text-xs text-emerald-800/90 leading-relaxed">
+              Menyalin baris siswa ke tab <code>LOLOS_JOB</code> dan mewarnai hijau muda di <code>DATA_SISWA</code>. Jika nama perusahaan baru diketahui saat tanda tangan kontrak, kamu bisa klik tombol ini lagi kapan saja untuk memperbarui.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-emerald-900 mb-1">Nama Perusahaan Jepang (Opsional)</label>
+                <input id="fPerusahaanJp" type="text" class="soft-input uppercase" placeholder="Boleh kosong dulu" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-emerald-900 mb-1">Bidang Job Diterima (Opsional)</label>
+                <input id="fBidangJob" type="text" class="soft-input uppercase" placeholder="Contoh: PENGOLAHAN MAKANAN" />
+              </div>
+            </div>
+            <button type="button" id="confirmLolosJobBtn" class="btn-3d-emerald px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+              <span>Konfirmasi / Simpan Info Lolos Job</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-stone-50 border-t border-stone-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="modalDownloadExcelBtn" class="btn-3d-light px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 text-emerald-800">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            <span>Excel Siswa Ini</span>
+          </button>
+          <button type="button" id="modalExportDriveBtn" class="btn-3d-light px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 text-stone-800">
+            <i data-lucide="folder-down" class="w-3.5 h-3.5"></i>
+            <span>Export Folder Drive</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cancelDetailBtn" class="px-4 py-2 rounded-full text-xs font-bold text-stone-600 hover:bg-stone-200/70">Tutup</button>
+          <button type="button" id="saveDetailBtn" class="btn-3d-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: UPLOAD MASTER EXCEL (SMART MERGE) ==================== -->
+  <div id="masterModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade">
+      <div class="hanil-header text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Upload Daftar Master Siswa (Smart Merge)</h3>
+          <p class="text-xs text-stone-300 mt-0.5">Gabung &amp; perbarui tab MASTER_SISWA tanpa menghapus data lama.</p>
+        </div>
+        <button type="button" id="closeMasterModalBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5">
+        <div class="border-2 border-dashed border-stone-300 rounded-2xl p-5 text-center bg-stone-50/70 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-stone-800">Pilih File Excel (.xlsx / .csv) Daftar Siswa Wajib</p>
+            <p class="text-xs text-stone-500 mt-0.5">Kolom: <code>kelas</code>, <code>nama_lengkap</code>, <code>nik_ktp</code> (opsional), <code>jalur</code> (opsional).</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <label class="btn-3d-emerald px-4 py-2 rounded-full text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Pilih File Excel</span>
+              <input id="masterExcelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+            </label>
+            <button type="button" id="downloadMasterTemplateBtn" class="btn-3d-light px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Unduh Template Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mergePreviewBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3 animate-fade">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-emerald-950 space-y-1">
+              <p class="font-extrabold text-sm">Pratinjau Smart Merge Siap Disimpan</p>
+              <p id="mergePreviewSummary"></p>
+            </div>
+          </div>
+          <div id="mergePreviewList" class="max-h-36 overflow-y-auto bg-white rounded-xl border border-emerald-200 divide-y divide-stone-100 text-xs"></div>
+          <div class="flex justify-end gap-2">
+            <button type="button" id="cancelMergeBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-stone-600 hover:bg-stone-200">Batal</button>
+            <button type="button" id="confirmMergeBtn" class="btn-3d-primary px-4 py-2 rounded-full text-xs font-bold">Simpan ke MASTER_SISWA</button>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Tambah 1 Siswa Manual (Izin Khusus Ikusei Shuro)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="manualMasterNama" type="text" placeholder="Nama Lengkap" class="soft-input uppercase text-xs" />
+            <input id="manualMasterKelas" type="text" placeholder="Kelas (mis. AH)" class="soft-input uppercase font-mono text-xs" />
+            <select id="manualMasterJalur" class="soft-input text-xs">
+              <option value="IKUSEI_SHURO">Ikusei Shuro / Magang</option>
+              <option value="TOKUTEI_GINOU">Tokutei Ginou (SSW)</option>
+            </select>
+          </div>
+          <button type="button" id="addManualMasterBtn" class="btn-3d-dark px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            <span>Tambahkan ke MASTER_SISWA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EXPORT FOLDER DRIVE ==================== -->
+  <div id="driveModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 space-y-4 animate-fade">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-stone-900 text-white flex items-center justify-center">
+            <i data-lucide="folder-down" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-stone-900">Export Folder Google Drive</h3>
+            <p class="text-xs text-stone-500">Format: <code>[KELAS] - [NAMA LENGKAP]</code></p>
+          </div>
+        </div>
+        <button type="button" id="closeDriveModalBtn" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="w-full bg-stone-100 rounded-full h-2.5 overflow-hidden">
+        <div id="driveProgressBar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div id="driveLogList" class="max-h-60 overflow-y-auto space-y-2 text-xs"></div>
+      <div class="flex justify-end">
+        <button type="button" id="doneDriveModalBtn" class="btn-3d-primary px-5 py-2 rounded-full text-xs font-bold">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-stone-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 animate-fade"></div>
+
+  <script>
+    const API_BASE = 'https://api-cv.neexasystem.com';
+    const STORAGE_KEY = 'neexa_cv_editor_session_v1';
+
+    const state = {
+      token: '',
+      client: null,
+      username: '',
+      aiEnabled: false,
+      currentView: 'dashboard',
+      subTab: 'submitted',
+      activeKpi: 'ALL',
+      filters: { search: '', kelas: '', status: '', cert: '' },
+      missingKelas: '',
+      editingId: null,
+      pendingMergeRows: null,
+      masterList: [],
+      students: []
+    };
+
+    // ==================== UTILITIES ====================
+    function normName(v) {
+      return String(v || '').trim().toUpperCase().replace(/\s+/g, ' ');
+    }
+    function normNik(v) {
+      return String(v || '').replace(/[^0-9]/g, '');
+    }
+    function needsTranslation(s) {
+      const noKatakana = !String(s.nama_katakana || '').trim();
+      const noKomentarJp = !String(s.editor_komentar_sensei_jp || '').trim();
+      const kerjaMissingJp = Boolean(String(s.kerja_1_posisi_id || '').trim()) && !String(s.kerja_1_posisi_jp || '').trim();
+      return noKatakana || noKomentarJp || kerjaMissingJp;
+    }
+    function isStudentInMaster(s) {
+      if (!state.masterList.length) return true; // Jika Master belum diupload, jangan karantina semua
+      const sNik = normNik(s.nik_ktp);
+      const sNama = normName(s.nama_lengkap);
+      const sKelas = normName(s.kelas_jft);
+      return state.masterList.some(m =>
+        (m.nik_ktp && sNik && normNik(m.nik_ktp) === sNik) ||
+        (normName(m.nama_lengkap) === sNama && (!m.kelas || normName(m.kelas) === sKelas))
+      );
+    }
+    function isQuarantine(s) {
+      if (!state.masterList.length) return false;
+      return !isStudentInMaster(s);
+    }
+    function getMissingMasterStudents() {
+      return state.masterList.filter(m => {
+        const mNik = normNik(m.nik_ktp);
+        const mNama = normName(m.nama_lengkap);
+        const mKelas = normName(m.kelas);
+        return !state.students.some(s =>
+          (mNik && s.nik_ktp && normNik(s.nik_ktp) === mNik) ||
+          (normName(s.nama_lengkap) === mNama && (!mKelas || normName(s.kelas_jft) === mKelas))
+        );
+      });
+    }
+    function parseRevisionNotes(raw) {
+      if (!raw) return { text: '', perusahaan: '', bidang: '' };
+      try {
+        const obj = JSON.parse(raw);
+        if (typeof obj === 'object' && obj !== null) {
+          return {
+            text: obj.catatan_revisi || obj.note || '',
+            perusahaan: obj.lapor_lolos_perusahaan || '',
+            bidang: obj.lapor_lolos_bidang || ''
+          };
+        }
+      } catch (e) {}
+      return { text: String(raw), perusahaan: '', bidang: '' };
+    }
+    function statusMeta(st) {
+      const map = {
+        DRAFT: { label: 'Draft Siswa', cls: 'bg-stone-100 text-stone-700 border-stone-200' },
+        SUBMITTED: { label: 'Menunggu Review', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+        NEED_REVISION: { label: 'Perlu Revisi', cls: 'bg-red-50 text-red-700 border-red-200' },
+        APPROVED: { label: 'Siap CV', cls: 'bg-teal-50 text-teal-800 border-teal-200' },
+        MENUNGGU_KONFIRMASI_LOLOS: { label: 'Konfirmasi Lolos Job', cls: 'bg-amber-50 text-amber-800 border-amber-300' },
+        LOLOS_JOB: { label: 'Lolos Job', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' }
+      };
+      return map[st] || { label: st || 'DRAFT', cls: 'bg-stone-100 text-stone-700 border-stone-200' };
+    }
+    function certLabel(c) {
+      return {
+        LOLOS_JFT_SSW: 'Lulus JFT & SSW',
+        BARU_JFT: 'Lulus JFT',
+        BARU_SSW: 'Lulus SSW',
+        BELUM_KEDUANYA: 'Belum Lulus Keduanya'
+      }[c] || (c || 'Belum Lulus Keduanya');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
+      const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+      if (res.status === 401 && state.token) {
+        logoutSession('Sesi login habis. Silakan masuk kembali.');
+        throw new Error('Unauthorized');
+      }
+      return data;
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          token: state.token,
+          client: state.client,
+          username: state.username,
+          aiEnabled: state.aiEnabled
+        }));
+      } catch (e) {}
+    }
+    function clearSession() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+    function logoutSession(msg) {
+      state.token = '';
+      state.client = null;
+      state.students = [];
+      state.masterList = [];
+      clearSession();
+      document.getElementById('utilityBar').classList.add('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('guideView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      if (msg) showToast(msg);
+    }
+
+    // ==================== LIVE DATA LOADING ====================
+    async function loadDashboardData() {
+      document.getElementById('loadingBanner').classList.remove('hidden');
+      try {
+        const res = await apiFetch('/api/editor/students');
+        if (!res.ok) {
+          showToast(res.error || 'Gagal memuat data siswa.');
+          return;
+        }
+        state.students = Array.isArray(res.data) ? res.data : [];
+        state.masterList = Array.isArray(res.master_students) ? res.master_students : [];
+        state.aiEnabled = Boolean(res.ai_enabled);
+        syncTopAiBadge();
+        renderAll();
+      } catch (err) {
+        if (err.message !== 'Unauthorized') {
+          showToast('Gagal terhubung ke server API. Periksa koneksi internet.');
+        }
+      } finally {
+        document.getElementById('loadingBanner').classList.add('hidden');
+      }
+    }
+
+    function syncTopAiBadge() {
+      const badge = document.getElementById('aiStatusTopBadge');
+      const label = document.getElementById('aiTopLabel');
+      if (state.aiEnabled) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-indigo-50 border-indigo-200 text-indigo-800';
+        label.textContent = 'Paket AI: Aktif';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-stone-100 border-stone-300 text-stone-600';
+        label.textContent = 'Paket AI: Terkunci';
+      }
+    }
+
+    // ==================== FILTERING & SORTING ====================
+    function getFilteredStudents() {
+      const { search, kelas, status, cert } = state.filters;
+      const q = search.trim().toLowerCase();
+      const list = state.students.filter(s => {
+        if (kelas && normName(s.kelas_jft) !== kelas) return false;
+        if (cert && (s.status_sertifikat || 'BELUM_KEDUANYA') !== cert) return false;
+        if (status === 'QUARANTINE' && !isQuarantine(s)) return false;
+        if (status === 'PERLU_DITERJEMAHKAN' && !needsTranslation(s)) return false;
+        if (status && status !== 'QUARANTINE' && status !== 'PERLU_DITERJEMAHKAN' && s.status_form !== status) return false;
+        if (q) {
+          const hay = `${s.student_id} ${s.nama_lengkap} ${s.nama_katakana} ${s.kelas_jft} ${s.nik_ktp}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      return list.sort((a, b) => {
+        const qa = isQuarantine(a), qb = isQuarantine(b);
+        if (qa && !qb) return -1;
+        if (!qa && qb) return 1;
+        return String(b.updated_at || '').localeCompare(String(a.updated_at || ''));
+      });
+    }
+
+    // ==================== REAL EXCEL EXPORT (PLAIN TEXT @) ====================
+    function downloadExcel(rows, filename) {
+      if (typeof XLSX === 'undefined') { showToast('Library Excel belum siap.'); return; }
+      if (!rows.length) { showToast('Tidak ada data untuk diunduh.'); return; }
+      const headers = Object.keys(rows[0]);
+      const data = rows.map(r => {
+        const obj = {};
+        headers.forEach(h => { obj[h] = String(r[h] ?? ''); });
+        return obj;
+      });
+      const ws = XLSX.utils.json_to_sheet(data, { header: headers });
+      const range = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+      for (let r = range.s.r; r <= range.e.r; r++) {
+        for (let c = range.s.c; c <= range.e.c; c++) {
+          const addr = XLSX.utils.encode_cell({ r, c });
+          if (ws[addr]) { ws[addr].t = 's'; ws[addr].z = '@'; }
+        }
+      }
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'DATA_SISWA');
+      XLSX.writeFile(wb, filename);
+      showToast(`File ${filename} berhasil diunduh (${rows.length} siswa).`);
+    }
+
+    function downloadMissingExcel() {
+      if (typeof XLSX === 'undefined') return;
+      const rows = getMissingMasterStudents().filter(m => !state.missingKelas || normName(m.kelas) === state.missingKelas);
+      if (!rows.length) { showToast('Semua siswa pada filter ini sudah mengisi form.'); return; }
+      const data = rows.map((m, idx) => ({
+        no: String(idx + 1),
+        kelas: m.kelas,
+        nama_lengkap: m.nama_lengkap,
+        nik_ktp: String(m.nik_ktp || ''),
+        jalur: m.jalur || 'TOKUTEI_GINOU',
+        status: 'BELUM ISI FORM'
+      }));
+      const ws = XLSX.utils.json_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'BELUM_ISI');
+      XLSX.writeFile(wb, 'Daftar_Belum_Isi_CV.xlsx');
+      showToast(`Daftar ${rows.length} siswa belum isi berhasil diunduh.`);
+    }
+
+    // ==================== LIVE EXPORT FOLDER DRIVE ====================
+    async function runDriveExport(rows) {
+      if (!rows.length) { showToast('Tidak ada siswa untuk di-export.'); return; }
+      const modal = document.getElementById('driveModal');
+      const bar = document.getElementById('driveProgressBar');
+      const log = document.getElementById('driveLogList');
+      modal.classList.remove('hidden');
+      bar.style.width = '5%';
+      log.innerHTML = '';
+
+      for (let i = 0; i < rows.length; i++) {
+        const s = rows[i];
+        const expectedName = `${s.kelas_jft || 'UMUM'} - ${s.nama_lengkap || s.student_id}`;
+        const item = document.createElement('div');
+        item.className = 'p-3 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-2';
+        item.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-bold text-stone-900 truncate font-mono">${expectedName}/</p>
+            <p class="text-[11px] text-stone-500">Membuat Excel &amp; menyalin berkas ke Google Drive...</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 font-bold text-[10px] shrink-0">Proses</span>
+        `;
+        log.appendChild(item);
+
+        try {
+          const res = await apiFetch('/api/editor/export-folder', {
+            method: 'POST',
+            body: JSON.stringify({ student_id: s.student_id })
+          });
+          if (res.ok && res.data) {
+            item.innerHTML = `
+              <div class="min-w-0">
+                <p class="font-bold text-stone-900 truncate font-mono">${res.data.folder_name}/</p>
+                <p class="text-[11px] text-stone-500">Excel + ${res.data.copied_files_count} berkas disalin</p>
+              </div>
+              <a href="${res.data.folder_url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 font-bold text-[11px] shrink-0">Buka Folder ↗</a>
+            `;
+          } else {
+            item.innerHTML = `
+              <div class="min-w-0">
+                <p class="font-bold text-red-800 truncate font-mono">${expectedName}</p>
+                <p class="text-[11px] text-red-600">${res.error || 'Gagal export folder'}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px] shrink-0">Gagal</span>
+            `;
+          }
+        } catch (err) {
+          item.innerHTML = `<div class="text-red-700 font-semibold">${expectedName}: Gagal terhubung ke server.</div>`;
+        }
+        bar.style.width = `${Math.round(((i + 1) / rows.length) * 100)}%`;
+      }
+      showToast(`Proses export ${rows.length} Folder Drive selesai.`);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function refreshClassDropdowns() {
+      const classes = Array.from(new Set([
+        ...state.masterList.map(m => normName(m.kelas)),
+        ...state.students.map(s => normName(s.kelas_jft))
+      ].filter(Boolean))).sort();
+
+      const sel1 = document.getElementById('filterKelas');
+      const prev1 = sel1.value;
+      sel1.innerHTML = '<option value="">Semua Kelas</option>' + classes.map(c => `<option value="${c}">Kelas ${c}</option>`).join('');
+      sel1.value = classes.includes(prev1) ? prev1 : '';
+
+      const sel2 = document.getElementById('missingKelasFilter');
+      const prev2 = sel2.value;
+      sel2.innerHTML = '<option value="">Semua Kelas</option>' + classes.map(c => `<option value="${c}">Kelas ${c}</option>`).join('');
+      sel2.value = classes.includes(prev2) ? prev2 : '';
+    }
+
+    function renderKpis() {
+      const quarantineList = state.students.filter(s => isQuarantine(s));
+      const officialEntered = state.students.filter(s => !isQuarantine(s));
+      const totalTarget = state.masterList.length > 0 ? state.masterList.length : state.students.length;
+      const missingCount = getMissingMasterStudents().length;
+      const needTransCount = state.students.filter(s => needsTranslation(s)).length;
+      const needRevCount = state.students.filter(s => s.status_form === 'NEED_REVISION').length;
+      const konfLolosCount = state.students.filter(s => s.status_form === 'MENUNGGU_KONFIRMASI_LOLOS').length;
+      const lolosCount = state.students.filter(s => s.status_form === 'LOLOS_JOB').length;
+
+      const cards = [
+        {
+          key: 'ALL',
+          label: 'Total Siswa',
+          val: `${totalTarget}`,
+          sub: state.masterList.length > 0 ? `${missingCount} belum isi form` : 'Upload Master Excel untuk target',
+          icon: 'users',
+          tone: 'text-stone-700 bg-stone-100',
+          warn: 0
+        },
+        {
+          key: 'DATA_MASUK',
+          label: 'Data Masuk',
+          val: state.masterList.length > 0 ? `${officialEntered.length} / ${totalTarget}` : `${state.students.length}`,
+          sub: quarantineList.length > 0 ? `+${quarantineList.length} di luar daftar` : 'Data siswa yang sudah masuk',
+          icon: 'inbox',
+          tone: 'text-blue-700 bg-blue-100',
+          warn: quarantineList.length
+        },
+        {
+          key: 'PERLU_DITERJEMAHKAN',
+          label: 'Perlu Diterjemahkan',
+          val: `${needTransCount}`,
+          sub: 'Kolom Jepang masih kosong',
+          icon: 'languages',
+          tone: 'text-indigo-700 bg-indigo-100',
+          warn: 0
+        },
+        {
+          key: 'NEED_REVISION',
+          label: 'Perlu Revisi',
+          val: `${needRevCount}`,
+          sub: 'Dikembalikan ke siswa',
+          icon: 'alert-circle',
+          tone: 'text-red-700 bg-red-100',
+          warn: 0
+        },
+        {
+          key: 'MENUNGGU_KONFIRMASI_LOLOS',
+          label: 'Konfirmasi Lolos Job',
+          val: `${konfLolosCount}`,
+          sub: 'Menunggu verifikasi editor',
+          icon: 'clock',
+          tone: 'text-amber-700 bg-amber-100',
+          warn: 0
+        },
+        {
+          key: 'LOLOS_JOB',
+          label: 'Lolos Job',
+          val: `${lolosCount}`,
+          sub: 'Tercatat di tab LOLOS_JOB',
+          icon: 'award',
+          tone: 'text-emerald-700 bg-emerald-100',
+          warn: 0
+        }
+      ];
+
+      const grid = document.getElementById('kpiGrid');
+      grid.innerHTML = cards.map(c => `
+        <button type="button" data-kpi="${c.key}" class="kpi-card p-4 text-left flex flex-col justify-between gap-2.5 ${state.activeKpi === c.key ? 'active-kpi' : ''}">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div class="w-9 h-9 rounded-xl ${c.tone} flex items-center justify-center shrink-0">
+              <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+            </div>
+            <div class="text-right">
+              <div class="text-xl sm:text-2xl font-extrabold text-stone-900 leading-none">${c.val}</div>
+              ${c.warn > 0 ? `
+                <span class="pulse-badge mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold">
+                  <i data-lucide="alert-triangle" class="w-3 h-3 text-amber-600"></i> ${c.warn} Karantina
+                </span>
+              ` : ''}
+            </div>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-stone-800">${c.label}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-kpi]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-kpi');
+          state.activeKpi = k;
+          state.subTab = 'submitted';
+          if (k === 'ALL' || k === 'DATA_MASUK') {
+            state.filters.status = '';
+            document.getElementById('filterStatus').value = '';
+          } else {
+            state.filters.status = k;
+            document.getElementById('filterStatus').value = k;
+          }
+          renderAll();
+          if (k === 'DATA_MASUK' && quarantineList.length > 0) {
+            showToast(`${quarantineList.length} siswa di luar daftar ditampilkan paling atas.`);
+          }
+        });
+      });
+
+      document.getElementById('tabSubmittedCount').textContent = state.students.length;
+      document.getElementById('tabMissingCount').textContent = missingCount;
+
+      const qAlert = document.getElementById('quarantineQuickAlert');
+      if (quarantineList.length > 0) {
+        qAlert.classList.remove('hidden');
+        document.getElementById('quarantineAlertText').textContent = `${quarantineList.length} siswa di luar daftar wajib mengisi form (Karantina).`;
+      } else {
+        qAlert.classList.add('hidden');
+      }
+    }
+
+    function renderSubmittedTable() {
+      const rows = getFilteredStudents();
+      const hasFilter = state.filters.search || state.filters.kelas || state.filters.status || state.filters.cert;
+      document.getElementById('resultCountText').textContent = `Menampilkan ${rows.length} siswa sesuai filter`;
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
+      document.getElementById('downloadExcelBtnLabel').textContent = hasFilter ? `Download Excel Filter (${rows.length})` : `Download Excel Semua (${rows.length})`;
+
+      const tbody = document.getElementById('desktopTableBody');
+      const mobile = document.getElementById('mobileCardList');
+
+      if (!rows.length) {
+        const emptyHtml = `<div class="p-10 text-center text-stone-400 text-sm font-medium">Belum ada data siswa yang cocok dengan filter ini.</div>`;
+        tbody.innerHTML = `<tr><td colspan="7">${emptyHtml}</td></tr>`;
+        mobile.innerHTML = `<div class="panel-card">${emptyHtml}</div>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => {
+        const st = statusMeta(s.status_form);
+        const jpBelum = needsTranslation(s);
+        const qFlag = isQuarantine(s);
+        return `
+          <tr class="${qFlag ? 'quarantine-row' : 'hover:bg-stone-50/80'} transition">
+            <td class="px-4 py-3.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold text-stone-900">${s.nama_lengkap || '(TANPA NAMA)'}</span>
+                ${qFlag ? `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">
+                    <i data-lucide="alert-triangle" class="w-3 h-3"></i> Di Luar Daftar
+                  </span>
+                ` : ''}
+              </div>
+              <div class="text-[11px] text-stone-500 font-mono mt-0.5">${s.nama_katakana || 'Belum ada Katakana'} · ${s.student_id}</div>
+            </td>
+            <td class="px-3 py-3.5">
+              <span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 font-mono font-bold text-xs text-stone-800">${s.kelas_jft || '-'}</span>
+            </td>
+            <td class="px-3 py-3.5">
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold text-[11px] whitespace-nowrap">${certLabel(s.status_sertifikat)}</span>
+            </td>
+            <td class="px-3 py-3.5">
+              ${jpBelum
+                ? `<span class="warn-pill">⚠ Belum JP</span>`
+                : `<span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] whitespace-nowrap">Sudah JP</span>`
+              }
+            </td>
+            <td class="px-3 py-3.5">
+              <span class="px-2.5 py-1 rounded-full border font-bold text-[11px] whitespace-nowrap ${st.cls}">${st.label}</span>
+            </td>
+            <td class="px-3 py-3.5 text-xs text-stone-500 font-mono whitespace-nowrap">${(s.updated_at || '').slice(0, 16)}</td>
+            <td class="px-4 py-3.5 text-right">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                ${qFlag ? `
+                  <button type="button" data-accept-q="${s.student_id}" class="btn-3d-emerald px-2.5 py-1.5 rounded-full text-[11px] font-bold">Terima</button>
+                  <button type="button" data-reject-q="${s.student_id}" class="btn-3d-light px-2.5 py-1.5 rounded-full text-[11px] font-bold text-red-700">Tolak</button>
+                ` : ''}
+                <button type="button" data-edit="${s.student_id}" class="btn-3d-primary px-3.5 py-1.5 rounded-full text-xs font-bold">Detail / Edit</button>
+                <button type="button" data-excel-one="${s.student_id}" class="p-1.5 rounded-full btn-3d-light text-emerald-700" title="Download Excel Siswa Ini">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-drive-one="${s.student_id}" class="p-1.5 rounded-full btn-3d-light text-stone-700" title="Export Folder Drive">
+                  <i data-lucide="folder-down" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobile.innerHTML = rows.map(s => {
+        const st = statusMeta(s.status_form);
+        const jpBelum = needsTranslation(s);
+        const qFlag = isQuarantine(s);
+        return `
+          <div class="panel-card p-4 space-y-3 ${qFlag ? 'border-amber-300 bg-amber-50/70' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded bg-stone-100 font-mono text-[10px] font-bold text-stone-800">${s.kelas_jft || '-'}</span>
+                  <span class="font-extrabold text-sm text-stone-900">${s.nama_lengkap || '(TANPA NAMA)'}</span>
+                </div>
+                <div class="text-[11px] text-stone-500 font-mono mt-0.5">${s.student_id} · ${certLabel(s.status_sertifikat)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border font-bold text-[10px] shrink-0 ${st.cls}">${st.label}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${qFlag ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">⚠ Di Luar Daftar</span>` : ''}
+              ${jpBelum
+                ? `<span class="warn-pill">⚠ Belum JP</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Sudah JP</span>`
+              }
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-200/70">
+              ${qFlag ? `
+                <button type="button" data-accept-q="${s.student_id}" class="btn-3d-emerald px-3 py-1.5 rounded-full text-xs font-bold flex-1">Terima</button>
+                <button type="button" data-reject-q="${s.student_id}" class="btn-3d-light px-3 py-1.5 rounded-full text-xs font-bold text-red-700">Tolak</button>
+              ` : ''}
+              <button type="button" data-edit="${s.student_id}" class="btn-3d-primary px-4 py-1.5 rounded-full text-xs font-bold flex-1">Detail / Edit</button>
+              <button type="button" data-excel-one="${s.student_id}" class="p-2 rounded-full btn-3d-light text-emerald-700"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></button>
+              <button type="button" data-drive-one="${s.student_id}" class="p-2 rounded-full btn-3d-light text-stone-700"><i data-lucide="folder-down" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openDetailModal(b.getAttribute('data-edit'))));
+      document.querySelectorAll('[data-excel-one]').forEach(b => b.addEventListener('click', () => {
+        const st = state.students.find(x => x.student_id === b.getAttribute('data-excel-one'));
+        if (st) downloadExcel([st], `${st.kelas_jft || 'UMUM'}_${(st.nama_lengkap || st.student_id).replace(/\s+/g, '_')}.xlsx`);
+      }));
+      document.querySelectorAll('[data-drive-one]').forEach(b => b.addEventListener('click', () => {
+        const st = state.students.find(x => x.student_id === b.getAttribute('data-drive-one'));
+        if (st) runDriveExport([st]);
+      }));
+      document.querySelectorAll('[data-accept-q]').forEach(b => b.addEventListener('click', () => acceptQuarantine(b.getAttribute('data-accept-q'))));
+      document.querySelectorAll('[data-reject-q]').forEach(b => b.addEventListener('click', () => rejectQuarantine(b.getAttribute('data-reject-q'))));
+    }
+
+    function renderMissingList() {
+      const rows = getMissingMasterStudents().filter(m => !state.missingKelas || normName(m.kelas) === state.missingKelas);
+      const box = document.getElementById('missingListContainer');
+      if (!state.masterList.length) {
+        box.innerHTML = `<div class="p-8 text-center text-stone-500 text-xs font-semibold">Belum ada daftar Master. Klik <strong>Upload Master Excel</strong> di atas untuk memasukkan daftar siswa wajib isi.</div>`;
+        return;
+      }
+      if (!rows.length) {
+        box.innerHTML = `<div class="p-8 text-center text-emerald-700 font-bold text-sm bg-emerald-50/40">Semua siswa dalam daftar Master sudah mengisi formulir CV!</div>`;
+        return;
+      }
+      box.innerHTML = rows.map(m => `
+        <div class="p-3.5 bg-white flex flex-wrap items-center justify-between gap-2 hover:bg-stone-50">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 font-mono font-bold text-xs text-stone-800">${m.kelas}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-stone-900 truncate">${m.nama_lengkap}</div>
+              <div class="text-[11px] text-stone-500 font-mono">${m.nik_ktp || 'Tanpa NIK'} · ${m.jalur || 'TOKUTEI_GINOU'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="warn-pill">Belum Isi</span>
+            <button type="button" data-remove-master="${m.master_id}" class="btn-3d-light px-2.5 py-1 rounded-full text-[11px] font-bold text-stone-600 hover:text-red-700">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-remove-master]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-remove-master');
+          btn.disabled = true;
+          try {
+            const res = await apiFetch('/api/editor/master/delete', {
+              method: 'POST',
+              body: JSON.stringify({ master_id: id })
+            });
+            if (res.ok) {
+              state.masterList = state.masterList.filter(x => x.master_id !== id);
+              renderAll();
+              showToast('Siswa dihapus dari daftar Master.');
+            } else {
+              showToast(res.error || 'Gagal menghapus dari Master.');
+            }
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderSubTabVisibility() {
+      const isSub = state.subTab === 'submitted';
+      document.getElementById('submittedPanel').classList.toggle('hidden', !isSub);
+      document.getElementById('missingPanel').classList.toggle('hidden', isSub);
+      const bSub = document.getElementById('tabSubmittedBtn');
+      const bMis = document.getElementById('tabMissingBtn');
+      bSub.className = isSub
+        ? 'px-4 py-2 rounded-xl text-xs font-bold transition bg-red-600 text-white shadow-sm flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-xl text-xs font-bold transition text-stone-600 hover:text-stone-900 flex items-center gap-1.5';
+      bMis.className = !isSub
+        ? 'px-4 py-2 rounded-xl text-xs font-bold transition bg-red-600 text-white shadow-sm flex items-center gap-1.5'
+        : 'px-4 py-2 rounded-xl text-xs font-bold transition text-stone-600 hover:text-stone-900 flex items-center gap-1.5';
+    }
+
+    function renderAll() {
+      refreshClassDropdowns();
+      renderKpis();
+      renderSubTabVisibility();
+      renderSubmittedTable();
+      renderMissingList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== QUARANTINE LIVE ACTIONS ====================
+    async function acceptQuarantine(studentId) {
+      const s = state.students.find(x => x.student_id === studentId);
+      if (!s) return;
+      showToast(`Menyetujui ${s.nama_lengkap} ke jalur Ikusei Shuro...`);
+      const res = await apiFetch('/api/editor/master/upsert', {
+        method: 'POST',
+        body: JSON.stringify({
+          rows: [{ kelas: s.kelas_jft || 'UMUM', nama_lengkap: s.nama_lengkap, nik_ktp: s.nik_ktp || '', jalur: 'IKUSEI_SHURO' }]
+        })
+      });
+      if (res.ok && res.data && res.data.master_students) {
+        state.masterList = res.data.master_students;
+        renderAll();
+        if (state.editingId === studentId) openDetailModal(studentId);
+        showToast(`${s.nama_lengkap} disetujui masuk jalur Ikusei Shuro.`);
+      } else {
+        showToast(res.error || 'Gagal menyetujui siswa.');
+      }
+    }
+
+    async function rejectQuarantine(studentId) {
+      const s = state.students.find(x => x.student_id === studentId);
+      if (!s) return;
+      const res = await apiFetch('/api/editor/delete-student', {
+        method: 'POST',
+        body: JSON.stringify({ student_id: studentId })
+      });
+      if (res.ok) {
+        state.students = state.students.filter(x => x.student_id !== studentId);
+        if (state.editingId === studentId) closeDetailModal();
+        renderAll();
+        showToast(`${s.nama_lengkap} ditolak dan dihapus dari DATA_SISWA.`);
+      } else {
+        showToast(res.error || 'Gagal menghapus data siswa.');
+      }
+    }
+
+    // ==================== LIVE RED WARNING BADGE EVALUATOR ====================
+    function updateModalFieldWarnings() {
+      let tab1Warns = 0;
+      let tab2Warns = 0;
+
+      // Required biodata fields
+      document.querySelectorAll('[data-check-req]').forEach(el => {
+        const styleType = el.getAttribute('data-check-req');
+        const empty = !String(el.value || '').trim();
+        const warnCls = styleType === 'soft' ? 'field-warn-soft' : 'field-warn-flat';
+        el.classList.toggle(warnCls, empty);
+        const badge = document.querySelector(`[data-warn-for="${el.id}"]`);
+        if (badge) badge.classList.toggle('hidden', !empty);
+        if (empty) tab1Warns++;
+      });
+
+      // Japanese translation fields
+      document.querySelectorAll('[data-check-jp]').forEach(el => {
+        const styleType = el.getAttribute('data-check-jp');
+        const pairId = el.getAttribute('data-pair-id');
+        const pairHasVal = pairId ? Boolean(String(document.getElementById(pairId)?.value || '').trim()) : true;
+        const missingJp = pairHasVal && !String(el.value || '').trim();
+        const warnCls = styleType === 'soft' ? 'field-warn-soft' : 'field-warn-flat';
+        el.classList.toggle(warnCls, missingJp);
+        const badge = document.querySelector(`[data-warn-for="${el.id}"]`);
+        if (badge) badge.classList.toggle('hidden', !missingJp);
+        if (missingJp) {
+          if (el.closest('#tab1')) tab1Warns++;
+          if (el.closest('#tab2')) tab2Warns++;
+        }
+      });
+
+      document.getElementById('tab1WarnDot').classList.toggle('hidden', tab1Warns === 0);
+      document.getElementById('tab2WarnDot').classList.toggle('hidden', tab2Warns === 0);
+
+      const stForm = document.getElementById('fStatusForm').value;
+      document.getElementById('tab3WarnDot').classList.toggle('hidden', !(stForm === 'NEED_REVISION' || stForm === 'MENUNGGU_KONFIRMASI_LOLOS'));
+
+      const totalWarns = tab1Warns + tab2Warns;
+      const strip = document.getElementById('mFieldAlertStrip');
+      if (totalWarns > 0) {
+        strip.classList.remove('hidden');
+        document.getElementById('mFieldAlertText').textContent = `${totalWarns} kolom masih kosong atau belum diterjemahkan ke bahasa Jepang (ditandai warna merah).`;
+      } else {
+        strip.classList.add('hidden');
+      }
+    }
+
+    // ==================== DETAIL MODAL + SMART AUTO-TAB + LOCKED AI ====================
+    function switchModalTab(tabId) {
+      document.querySelectorAll('.modal-tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+      document.querySelectorAll('.modal-tab-btn').forEach(b => {
+        const active = b.getAttribute('data-modal-tab') === tabId;
+        b.className = active
+          ? 'modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold border-b-2 border-red-600 text-red-700 bg-white transition whitespace-nowrap inline-flex items-center gap-1.5'
+          : 'modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition whitespace-nowrap inline-flex items-center gap-1.5';
+      });
+    }
+
+    function syncAiCardUI() {
+      const card = document.getElementById('aiActionCard');
+      const pill = document.getElementById('aiStatusPill');
+      const desc = document.getElementById('aiCardDesc');
+      const btn = document.getElementById('runAiBtn');
+      const label = document.getElementById('runAiLabel');
+      const icon = document.getElementById('runAiIcon');
+      const cardIcon = document.getElementById('aiCardIcon');
+
+      if (state.aiEnabled) {
+        card.className = 'rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-3 transition';
+        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-600 text-white';
+        pill.textContent = 'AI AKTIF';
+        desc.textContent = 'Klik sekali untuk menerjemahkan Katakana, Posisi Kerja, Motivasi, dan Komentar Sensei ke bahasa Jepang formal (Rirekisho).';
+        btn.className = 'btn-3d-indigo px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0';
+        label.textContent = 'AI Revisi & Terjemahkan';
+        icon.setAttribute('data-lucide', 'sparkles');
+        cardIcon.setAttribute('data-lucide', 'sparkles');
+        cardIcon.className = 'w-4 h-4 text-indigo-700';
+      } else {
+        card.className = 'rounded-2xl border border-stone-300 bg-stone-100/90 p-4 space-y-3 transition';
+        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-300 text-stone-700';
+        pill.textContent = 'TERKUNCI';
+        desc.textContent = 'Fitur AI belum aktif atau kuota token habis. Hubungi Admin NEEXA System untuk aktivasi token AI—sementara itu kolom Jepang tetap dapat diisi manual.';
+        btn.className = 'btn-3d-locked px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0';
+        label.textContent = 'AI Revisi & Terjemahkan (Terkunci)';
+        icon.setAttribute('data-lucide', 'lock');
+        cardIcon.setAttribute('data-lucide', 'lock');
+        cardIcon.className = 'w-4 h-4 text-stone-500';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDetailModal(studentId) {
+      const s = state.students.find(x => x.student_id === studentId);
+      if (!s) return;
+      state.editingId = studentId;
+
+      document.getElementById('mStudentId').textContent = s.student_id;
+      document.getElementById('mKelasBadge').textContent = `Kelas ${s.kelas_jft || '-'}`;
+      document.getElementById('mStatusPill').textContent = statusMeta(s.status_form).label;
+      document.getElementById('mStudentName').textContent = s.nama_lengkap || '(TANPA NAMA)';
+      document.getElementById('mStudentKatakana').textContent = s.nama_katakana || 'Katakana belum diisi';
+      document.getElementById('mFolderNamePreview').textContent = `${s.kelas_jft || 'UMUM'} - ${s.nama_lengkap || s.student_id}`;
+      document.getElementById('mQuarantineBanner').classList.toggle('hidden', !isQuarantine(s));
+
+      const rev = parseRevisionNotes(s.revision_notes_json);
+
+      document.getElementById('fNama').value = s.nama_lengkap || '';
+      document.getElementById('fKatakana').value = s.nama_katakana || '';
+      document.getElementById('fNik').value = s.nik_ktp || '';
+      document.getElementById('fKelas').value = s.kelas_jft || '';
+      document.getElementById('fWa').value = s.no_wa || '';
+      document.getElementById('fEmail').value = s.email || '';
+      document.getElementById('fAlamatKtp').value = s.alamat_ktp_lengkap || '';
+      document.getElementById('fBahasaId').value = s.bahasa_1_sertifikat_id || '';
+      document.getElementById('fSswId').value = s.ssw_1_bidang_id || '';
+
+      document.getElementById('fKerjaId').value = s.kerja_1_posisi_id || '';
+      document.getElementById('fKerjaJp').value = s.kerja_1_posisi_jp || '';
+      document.getElementById('fMokutekiId').value = s.mokuteki_id || '';
+      document.getElementById('fMokutekiJp').value = s.mokuteki_jp || '';
+      document.getElementById('fKomentarId').value = s.editor_komentar_sensei_id || '';
+      document.getElementById('fKomentarJp').value = s.editor_komentar_sensei_jp || '';
+      document.getElementById('fCatatanInternal').value = s.editor_catatan_internal || '';
+
+      document.getElementById('lblEditorPdf').textContent = s.editor_cv_pdf_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file PDF...';
+      document.getElementById('lblEditorExcel').textContent = s.editor_cv_excel_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file Excel...';
+      document.getElementById('lblEditorExtra').textContent = s.editor_berkas_tambahan_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file...';
+
+      document.getElementById('fStatusForm').value = s.status_form || 'DRAFT';
+      document.getElementById('fStatusCert').value = s.status_sertifikat || 'BELUM_KEDUANYA';
+      document.getElementById('fCatatanRevisi').value = rev.text;
+      document.getElementById('fPerusahaanJp').value = rev.perusahaan;
+      document.getElementById('fBidangJob').value = rev.bidang;
+
+      const fileCols = [
+        { key: 'file_pasfoto_url', label: 'Pas Foto Formal' },
+        { key: 'file_ktp_url', label: 'KTP' },
+        { key: 'file_kk_url', label: 'Kartu Keluarga' },
+        { key: 'file_ijazah_url', label: 'Ijazah' },
+        { key: 'file_jft_url', label: 'Sertifikat JFT/JLPT' },
+        { key: 'file_ssw1_url', label: 'Sertifikat SSW 1' },
+        { key: 'file_paspor_url', label: 'Paspor' },
+        { key: 'editor_cv_pdf_url', label: 'CV PDF (Editor)' }
+      ];
+      document.getElementById('mFilesList').innerHTML = fileCols.map(fc => {
+        const url = s[fc.key];
+        return `
+          <div class="p-2.5 rounded-xl bg-white border ${url ? 'border-stone-200' : (fc.key === 'file_pasfoto_url' ? 'border-red-300 bg-red-50/40' : 'border-stone-200')} flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-stone-800 truncate">${fc.label}</span>
+            ${url
+              ? `<a href="${url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-[10px] shrink-0">Buka ↗</a>`
+              : `<span class="${fc.key === 'file_pasfoto_url' ? 'warn-pill' : 'text-[10px] text-stone-400 font-semibold'}">${fc.key === 'file_pasfoto_url' ? '⚠ Kosong' : 'Belum ada'}</span>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      syncAiCardUI();
+      updateModalFieldWarnings();
+
+      // SMART AUTO-TAB ROUTING
+      let targetTab = 'tab1';
+      let hintText = '';
+      if (state.filters.status === 'MENUNGGU_KONFIRMASI_LOLOS' || s.status_form === 'MENUNGGU_KONFIRMASI_LOLOS') {
+        targetTab = 'tab3';
+        hintText = 'Langsung ke Konfirmasi Lolos Job';
+      } else if (state.filters.status === 'NEED_REVISION' || s.status_form === 'NEED_REVISION') {
+        targetTab = 'tab3';
+        hintText = 'Langsung ke Catatan Revisi';
+      } else if (state.filters.status === 'PERLU_DITERJEMAHKAN') {
+        targetTab = 'tab2';
+        hintText = 'Langsung ke Terjemahan JP & AI';
+      }
+
+      const hintEl = document.getElementById('mAutoTabHint');
+      if (hintText) {
+        hintEl.textContent = hintText;
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      switchModalTab(targetTab);
+      document.getElementById('detailModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      state.editingId = null;
+    }
+
+    async function saveDetailChanges(overrideStatus) {
+      const s = state.students.find(x => x.student_id === state.editingId);
+      if (!s) return;
+      const btn = document.getElementById('saveDetailBtn');
+      btn.disabled = true;
+
+      const revPayload = JSON.stringify({
+        catatan_revisi: document.getElementById('fCatatanRevisi').value.trim(),
+        lapor_lolos_perusahaan: normName(document.getElementById('fPerusahaanJp').value),
+        lapor_lolos_bidang: normName(document.getElementById('fBidangJob').value)
+      });
+
+      const payload = {
+        nama_lengkap: document.getElementById('fNama').value.trim(),
+        nama_katakana: document.getElementById('fKatakana').value.trim(),
+        nik_ktp: document.getElementById('fNik').value.trim(),
+        kelas_jft: document.getElementById('fKelas').value.trim(),
+        no_wa: document.getElementById('fWa').value.trim(),
+        email: document.getElementById('fEmail').value.trim().toLowerCase(),
+        alamat_ktp_lengkap: document.getElementById('fAlamatKtp').value.trim(),
+        bahasa_1_sertifikat_id: document.getElementById('fBahasaId').value.trim(),
+        ssw_1_bidang_id: document.getElementById('fSswId').value.trim(),
+        kerja_1_posisi_id: document.getElementById('fKerjaId').value.trim(),
+        kerja_1_posisi_jp: document.getElementById('fKerjaJp').value.trim(),
+        mokuteki_id: document.getElementById('fMokutekiId').value.trim(),
+        mokuteki_jp: document.getElementById('fMokutekiJp').value.trim(),
+        editor_komentar_sensei_id: document.getElementById('fKomentarId').value.trim(),
+        editor_komentar_sensei_jp: document.getElementById('fKomentarJp').value.trim(),
+        editor_catatan_internal: document.getElementById('fCatatanInternal').value.trim(),
+        editor_reviewed_by: state.username || 'EDITOR',
+        status_form: overrideStatus || document.getElementById('fStatusForm').value,
+        status_sertifikat: document.getElementById('fStatusCert').value,
+        revision_notes_json: revPayload
+      };
+
+      try {
+        const res = await apiFetch('/api/editor/save', {
+          method: 'POST',
+          body: JSON.stringify({ student_id: s.student_id, payload })
+        });
+        if (res.ok) {
+          Object.assign(s, payload, { updated_at: (res.data && res.data.updated_at) || s.updated_at });
+          renderAll();
+          closeDetailModal();
+          showToast(`Perubahan data ${s.nama_lengkap} tersimpan di Google Sheets.`);
+        } else {
+          showToast(res.error || 'Gagal menyimpan perubahan.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function confirmLolosJobLive() {
+      const s = state.students.find(x => x.student_id === state.editingId);
+      if (!s) return;
+      const btn = document.getElementById('confirmLolosJobBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/editor/lolos-job', {
+          method: 'POST',
+          body: JSON.stringify({
+            student_id: s.student_id,
+            nama_perusahaan_jepang: document.getElementById('fPerusahaanJp').value.trim(),
+            bidang_job_diterima: document.getElementById('fBidangJob').value.trim(),
+            dikonfirmasi_oleh: state.username || 'EDITOR'
+          })
+        });
+        if (res.ok) {
+          s.status_form = 'LOLOS_JOB';
+          renderAll();
+          closeDetailModal();
+          showToast(`${s.nama_lengkap} dikonfirmasi LOLOS JOB & disalin ke tab LOLOS_JOB.`);
+        } else {
+          showToast(res.error || 'Gagal mengonfirmasi Lolos Job.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==================== SMART MERGE MASTER EXCEL ====================
+    function previewSmartMerge(incomingRows) {
+      const added = [];
+      const updated = [];
+      incomingRows.forEach(r => {
+        const nama = normName(r.nama_lengkap || r.nama || r.NAMA_LENGKAP || r.NAMA);
+        const kelas = normName(r.kelas || r.kelas_jft || r.KELAS || r.KELAS_JFT || 'UMUM');
+        const nik = normNik(r.nik_ktp || r.nik || r.NIK_KTP || r.NIK || '');
+        const jalur = normName(r.jalur || r.JALUR || 'TOKUTEI_GINOU');
+        if (!nama) return;
+
+        const exists = state.masterList.find(m =>
+          (nik && m.nik_ktp && normNik(m.nik_ktp) === nik) ||
+          (normName(m.nama_lengkap) === nama && normName(m.kelas) === kelas)
+        );
+        if (exists) {
+          updated.push({ kelas, nama_lengkap: nama, nik_ktp: nik, jalur, type: 'UPDATE' });
+        } else {
+          added.push({ kelas, nama_lengkap: nama, nik_ktp: nik, jalur, type: 'NEW' });
+        }
+      });
+
+      state.pendingMergeRows = [...added, ...updated];
+      const totalAfter = state.masterList.length + added.length;
+      document.getElementById('mergePreviewSummary').innerHTML =
+        `Ditemukan <strong>${state.pendingMergeRows.length} baris valid</strong>: <strong>+${added.length} siswa baru</strong>, <strong>${updated.length} sudah ada</strong> (diperbarui, nol duplikat). Total Master menjadi <strong>${totalAfter} siswa</strong>.`;
+
+      document.getElementById('mergePreviewList').innerHTML = state.pendingMergeRows.slice(0, 50).map(item => `
+        <div class="px-3 py-2 flex items-center justify-between gap-2">
+          <span><strong class="font-mono">${item.kelas}</strong> — ${item.nama_lengkap}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.type === 'NEW' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-600'}">
+            ${item.type === 'NEW' ? 'BARU (+)' : 'SUDAH ADA'}
+          </span>
+        </div>
+      `).join('');
+      document.getElementById('mergePreviewBox').classList.remove('hidden');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    // Password Show/Hide Eye Toggle
+    document.getElementById('toggleLoginPinBtn').addEventListener('click', () => {
+      const inp = document.getElementById('loginPin');
+      const icon = document.getElementById('toggleLoginPinIcon');
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      icon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Login Submit
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const slug = document.getElementById('loginSlug').value.trim();
+      const username = document.getElementById('loginUser').value.trim();
+      const pin = document.getElementById('loginPin').value.trim();
+      const errBox = document.getElementById('loginErrorBox');
+      const btnText = document.getElementById('loginBtnText');
+      errBox.classList.add('hidden');
+      btnText.textContent = 'Memverifikasi...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/editor/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ client_slug: slug, username, pin })
+        });
+        const data = await res.json();
+        if (!data.ok || !data.token) {
+          errBox.textContent = data.error || 'Login gagal. Periksa Kode Klien, Username, dan PIN.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        state.token = data.token;
+        state.client = data.client;
+        state.username = username;
+        state.aiEnabled = Boolean(data.client && data.client.ai_enabled);
+        saveSession();
+        enterDashboard();
+      } catch (err) {
+        errBox.textContent = 'Tidak dapat terhubung ke server API. Periksa koneksi internet.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btnText.textContent = 'Masuk ke Dashboard Editor';
+      }
+    });
+
+    function enterDashboard() {
+      document.getElementById('editorNameBadge').textContent = state.username || 'Editor';
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('utilityBar').classList.remove('hidden');
+      setMainView('dashboard');
+      syncTopAiBadge();
+      loadDashboardData();
+    }
+
+    function setMainView(view) {
+      state.currentView = view;
+      const isGuide = view === 'guide';
+      document.getElementById('dashboardView').classList.toggle('hidden', isGuide);
+      document.getElementById('guideView').classList.toggle('hidden', !isGuide);
+      document.getElementById('toggleGuideLabel').textContent = isGuide ? 'Kembali ke Dashboard' : 'Panduan';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => logoutSession('Kamu telah keluar dari Dashboard Editor.'));
+    document.getElementById('toggleGuideBtn').addEventListener('click', () => setMainView(state.currentView === 'guide' ? 'dashboard' : 'guide'));
+    document.getElementById('backToDashTopBtn').addEventListener('click', () => setMainView('dashboard'));
+    document.getElementById('backToDashBottomBtn').addEventListener('click', () => setMainView('dashboard'));
+    document.getElementById('refreshBtn').addEventListener('click', loadDashboardData);
+
+    document.getElementById('tabSubmittedBtn').addEventListener('click', () => { state.subTab = 'submitted'; renderAll(); });
+    document.getElementById('tabMissingBtn').addEventListener('click', () => { state.subTab = 'missing'; renderAll(); });
+    document.getElementById('jumpQuarantineBtn').addEventListener('click', () => {
+      state.subTab = 'submitted';
+      state.activeKpi = 'DATA_MASUK';
+      state.filters.status = 'QUARANTINE';
+      document.getElementById('filterStatus').value = 'QUARANTINE';
+      renderAll();
+    });
+
+    ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        const key = { filterSearch: 'search', filterKelas: 'kelas', filterStatus: 'status', filterCert: 'cert' }[id];
+        state.filters[key] = e.target.value;
+        if (id === 'filterStatus') state.activeKpi = e.target.value || 'ALL';
+        renderAll();
+      });
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.filters = { search: '', kelas: '', status: '', cert: '' };
+      state.activeKpi = 'ALL';
+      ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert'].forEach(id => document.getElementById(id).value = '');
+      renderAll();
+    });
+
+    document.getElementById('missingKelasFilter').addEventListener('change', e => {
+      state.missingKelas = e.target.value;
+      renderMissingList();
+    });
+
+    document.getElementById('downloadFilteredExcelBtn').addEventListener('click', () => {
+      const rows = getFilteredStudents();
+      const suffix = state.filters.kelas ? `Kelas_${state.filters.kelas}` : 'Semua';
+      downloadExcel(rows, `Data_CV_LPK_Hanil_${suffix}.xlsx`);
+    });
+    document.getElementById('exportBatchDriveBtn').addEventListener('click', () => runDriveExport(getFilteredStudents()));
+    document.getElementById('downloadMissingExcelBtn').addEventListener('click', downloadMissingExcel);
+
+    // Detail Modal Events
+    document.querySelectorAll('.modal-tab-btn').forEach(btn => btn.addEventListener('click', () => switchModalTab(btn.getAttribute('data-modal-tab'))));
+    document.querySelectorAll('#detailModal input, #detailModal textarea, #detailModal select').forEach(el => {
+      el.addEventListener('input', updateModalFieldWarnings);
+      el.addEventListener('change', updateModalFieldWarnings);
+    });
+    document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('cancelDetailBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('saveDetailBtn').addEventListener('click', () => saveDetailChanges());
+    document.getElementById('quickRevisionBtn').addEventListener('click', () => saveDetailChanges('NEED_REVISION'));
+    document.getElementById('quickApproveBtn').addEventListener('click', () => saveDetailChanges('APPROVED'));
+    document.getElementById('confirmLolosJobBtn').addEventListener('click', confirmLolosJobLive);
+    document.getElementById('mApproveQuarantineBtn').addEventListener('click', () => acceptQuarantine(state.editingId));
+    document.getElementById('mRejectQuarantineBtn').addEventListener('click', () => rejectQuarantine(state.editingId));
+
+    document.getElementById('modalDownloadExcelBtn').addEventListener('click', () => {
+      const st = state.students.find(x => x.student_id === state.editingId);
+      if (st) downloadExcel([st], `${st.kelas_jft || 'UMUM'}_${(st.nama_lengkap || st.student_id).replace(/\s+/g, '_')}.xlsx`);
+    });
+    document.getElementById('modalExportDriveBtn').addEventListener('click', () => {
+      const st = state.students.find(x => x.student_id === state.editingId);
+      if (st) runDriveExport([st]);
+    });
+
+    // Live AI Button (Active vs Locked Upsell)
+    document.getElementById('runAiBtn').addEventListener('click', async () => {
+      if (!state.aiEnabled) {
+        showToast('Fitur AI terkunci. Hubungi Admin NEEXA System untuk mengaktifkan paket token AI.');
+        return;
+      }
+      const s = state.students.find(x => x.student_id === state.editingId);
+      if (!s) return;
+      const lbl = document.getElementById('runAiLabel');
+      lbl.textContent = 'Memproses AI...';
+      try {
+        const res = await apiFetch('/api/editor/ai-process', {
+          method: 'POST',
+          body: JSON.stringify({
+            student_id: s.student_id,
+            action_type: 'TRANSLATE_CV',
+            fields: {
+              nama_lengkap: document.getElementById('fNama').value,
+              kerja_1_posisi_id: document.getElementById('fKerjaId').value,
+              mokuteki_id: document.getElementById('fMokutekiId').value,
+              editor_komentar_sensei_id: document.getElementById('fKomentarId').value
+            }
+          })
+        });
+        if (res.ok && res.data) {
+          if (res.data.nama_katakana) document.getElementById('fKatakana').value = res.data.nama_katakana;
+          if (res.data.kerja_1_posisi_jp) document.getElementById('fKerjaJp').value = res.data.kerja_1_posisi_jp;
+          if (res.data.mokuteki_jp) document.getElementById('fMokutekiJp').value = res.data.mokuteki_jp;
+          if (res.data.editor_komentar_sensei_jp) document.getElementById('fKomentarJp').value = res.data.editor_komentar_sensei_jp;
+          updateModalFieldWarnings();
+          showToast('Terjemahan AI selesai! Periksa hasilnya lalu klik Simpan Perubahan.');
+        } else {
+          showToast(res.error || 'Gagal menjalankan AI.');
+        }
+      } finally {
+        lbl.textContent = state.aiEnabled ? 'AI Revisi & Terjemahkan' : 'AI Revisi & Terjemahkan (Terkunci)';
+      }
+    });
+
+    // Editor File Uploads
+    document.querySelectorAll('[data-editor-upload]').forEach(inp => {
+      inp.addEventListener('change', async e => {
+        const file = e.target.files[0];
+        const col = inp.getAttribute('data-editor-upload');
+        const s = state.students.find(x => x.student_id === state.editingId);
+        if (!file || !s) return;
+        showToast(`Mengunggah ${file.name}...`);
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const base64 = String(reader.result).split(',')[1] || '';
+          const ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+          const res = await apiFetch('/api/editor/upload', {
+            method: 'POST',
+            body: JSON.stringify({
+              student_id: s.student_id,
+              student_name: s.nama_lengkap || s.student_id,
+              column_name: col,
+              file_label: col.replace('editor_', '').toUpperCase(),
+              mime_type: file.type || 'application/octet-stream',
+              file_ext: ext,
+              base64_data: base64
+            })
+          });
+          if (res.ok && res.data) {
+            s[col] = res.data.file_url;
+            showToast(`${file.name} berhasil diunggah ke Drive!`);
+            openDetailModal(s.student_id);
+          } else {
+            showToast(res.error || 'Gagal mengunggah berkas.');
+          }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+    });
+
+    // Master Modal Events
+    const openMasterModal = () => {
+      document.getElementById('mergePreviewBox').classList.add('hidden');
+      document.getElementById('masterModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    };
+    document.getElementById('openMasterModalBtn').addEventListener('click', openMasterModal);
+    document.getElementById('openMasterFromMissingBtn').addEventListener('click', openMasterModal);
+    document.getElementById('closeMasterModalBtn').addEventListener('click', () => document.getElementById('masterModal').classList.add('hidden'));
+
+    document.getElementById('downloadMasterTemplateBtn').addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') return;
+      const ws = XLSX.utils.json_to_sheet([
+        { kelas: 'AD', nama_lengkap: 'CONTOH NAMA SISWA', nik_ktp: '3313091605000010', jalur: 'TOKUTEI_GINOU' }
+      ]);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'MASTER_SISWA');
+      XLSX.writeFile(wb, 'Template_Master_Siswa_LPK.xlsx');
+      showToast('Template Excel Master berhasil diunduh.');
+    });
+
+    document.getElementById('masterExcelInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+          if (!json.length) { showToast('File Excel kosong.'); return; }
+          previewSmartMerge(json);
+        } catch (err) {
+          showToast('Gagal membaca file Excel.');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('cancelMergeBtn').addEventListener('click', () => {
+      state.pendingMergeRows = null;
+      document.getElementById('mergePreviewBox').classList.add('hidden');
+    });
+
+    document.getElementById('confirmMergeBtn').addEventListener('click', async () => {
+      if (!state.pendingMergeRows || !state.pendingMergeRows.length) return;
+      const btn = document.getElementById('confirmMergeBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/editor/master/upsert', {
+          method: 'POST',
+          body: JSON.stringify({ rows: state.pendingMergeRows })
+        });
+        if (res.ok && res.data) {
+          state.masterList = res.data.master_students || state.masterList;
+          state.pendingMergeRows = null;
+          document.getElementById('masterModal').classList.add('hidden');
+          renderAll();
+          showToast(`Smart Merge selesai: +${res.data.added} baru, ${res.data.updated} diperbarui (Total ${res.data.total}).`);
+        } else {
+          showToast(res.error || 'Gagal menyimpan daftar Master.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('addManualMasterBtn').addEventListener('click', async () => {
+      const nama = normName(document.getElementById('manualMasterNama').value);
+      const kelas = normName(document.getElementById('manualMasterKelas').value);
+      const jalur = document.getElementById('manualMasterJalur').value;
+      if (!nama || !kelas) { showToast('Isi Nama Lengkap dan Kelas terlebih dahulu.'); return; }
+      const res = await apiFetch('/api/editor/master/upsert', {
+        method: 'POST',
+        body: JSON.stringify({ rows: [{ kelas, nama_lengkap: nama, nik_ktp: '', jalur }] })
+      });
+      if (res.ok && res.data) {
+        state.masterList = res.data.master_students || state.masterList;
+        document.getElementById('manualMasterNama').value = '';
+        document.getElementById('manualMasterKelas').value = '';
+        document.getElementById('masterModal').classList.add('hidden');
+        renderAll();
+        showToast(`${nama} (${kelas}) ditambahkan ke MASTER_SISWA.`);
+      } else {
+        showToast(res.error || 'Gagal menambahkan siswa.');
+      }
+    });
+
+    document.getElementById('closeDriveModalBtn').addEventListener('click', () => document.getElementById('driveModal').classList.add('hidden'));
+    document.getElementById('doneDriveModalBtn').addEventListener('click', () => document.getElementById('driveModal').classList.add('hidden'));
+
+    // ==================== BOOTSTRAP (URL SLUG + SAVED SESSION) ====================
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const urlSlug = params.get('slug');
+      if (urlSlug) document.getElementById('loginSlug').value = urlSlug;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.token) {
+          state.token = saved.token;
+          state.client = saved.client;
+          state.username = saved.username;
+          state.aiEnabled = Boolean(saved.aiEnabled);
+          enterDashboard();
+          return;
+        }
+      } catch (e) {}
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
