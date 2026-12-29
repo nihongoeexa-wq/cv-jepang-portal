@@ -2,7 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Dashboard Editor CV Jepang — LPK HANIL JAPANESE & KOREAN CENTER</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -18,12 +21,67 @@
       --blush-bg: #f9f3f1;
     }
     * { box-sizing: border-box; }
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--blush-bg);
       color: #1c1917;
       margin: 0;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* ====== OPTIMASI SAFARI / IPHONE (iOS) ====== */
+    button, a, input, select, textarea, .chip, .card-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, .btn, .chip {
+      min-height: 44px;
+    }
+    input, select, textarea {
+      -webkit-appearance: none;
+      appearance: none;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      -webkit-appearance: checkbox;
+      appearance: auto;
+    }
+    input[type="date"] {
+      min-width: 100%;
+      width: 100%;
+      min-height: 44px;
+    }
+    /* Panah indikator dropdown tetap terlihat meski appearance: none (iOS) */
+    select.soft-input, select.flat-input {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.6rem center;
+      background-size: 1rem 1rem;
+      padding-right: 2rem;
+    }
+    @media (max-width: 768px) {
+      /* Mencegah auto-zoom Safari iPhone saat fokus input */
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    .sticky-bar, .modal-footer, footer {
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .modal-body, .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    @media print {
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print, header, nav, .btn-print-hide { display: none !important; }
     }
     .hanil-header {
       background: linear-gradient(100deg, #141417 0%, #241013 55%, #3a1214 100%);
@@ -176,6 +234,29 @@
     .quarantine-row { background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); }
     .quarantine-row:hover { background: #fef3c7; }
     .modal-backdrop { background: rgba(20, 20, 23, 0.58); backdrop-filter: blur(4px); }
+
+    /* ====== MODAL DETAIL: HEADER / BANNER / TAB / FOOTER TIDAK BOLEH TERHIMPIT ====== */
+    .modal-fixed-part {
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .detail-modal-panel {
+      max-height: 92vh;
+      max-height: 92dvh;
+    }
+    .modal-body,
+    .modal-scroll-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    /* Input ringkas untuk blok Antrean Terjemahan di Tab 2 */
+    .tq-input {
+      font-size: 0.78rem;
+      padding: 6px 9px;
+    }
     @keyframes pulseSoft {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.05); }
@@ -226,6 +307,18 @@
           <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
           <span id="editorNameBadge">Editor</span>
         </span>
+        <!-- SAKLAR PILL 2 LAYER: Kelola CV (default) vs Keberangkatan & Lolos Job -->
+        <div class="inline-flex items-center p-1 rounded-full bg-stone-100 border border-stone-200 shadow-inner">
+          <button type="button" id="layerCvBtn" class="px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-600 text-white shadow-sm inline-flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>Kelola CV</span>
+          </button>
+          <button type="button" id="layerDepartureBtn" class="px-3 py-1.5 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900 inline-flex items-center gap-1.5">
+            <i data-lucide="plane" class="w-3.5 h-3.5"></i>
+            <span>Keberangkatan &amp; Lolos Job</span>
+            <span id="layerDepartureBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-200 text-stone-700 font-extrabold">0</span>
+          </button>
+        </div>
         <span id="aiStatusTopBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-stone-100 border-stone-300 text-stone-600">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span id="aiTopLabel">AI: Memeriksa...</span>
@@ -316,6 +409,9 @@
         <span>Memuat data siswa &amp; daftar Master dari server...</span>
       </div>
 
+      <!-- ==================== LAYER 1: KELOLA CV (DEFAULT 100% UTUH) ==================== -->
+      <div id="cvLayer" class="space-y-5">
+
       <!-- 6 KPI CARDS IN 2 SYMMETRICAL ROWS -->
       <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
 
@@ -344,7 +440,7 @@
       <!-- PANEL A: SUBMITTED STUDENTS -->
       <div id="submittedPanel" class="space-y-4">
         <div class="panel-card p-4 space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="filterSearch" type="text" placeholder="Cari nama, ID siswa, atau kelas..." class="soft-input pl-9" />
@@ -369,6 +465,15 @@
               <option value="BARU_JFT">Lulus JFT</option>
               <option value="BARU_SSW">Lulus SSW</option>
               <option value="BELUM_KEDUANYA">Belum Lulus Keduanya</option>
+            </select>
+            <select id="filterProgress" class="soft-input">
+              <option value="">Semua Lolos (Tahap Keberangkatan)</option>
+              <option value="SEMUA_LOLOS">Semua Lolos</option>
+              <option value="BELUM_TTD_KONTRAK">Belum TTD Kontrak</option>
+              <option value="SIAP_PASPOR_MCU">Siap Paspor &amp; MCU</option>
+              <option value="SIAP_AJUKAN_COE">Siap Ajukan COE</option>
+              <option value="SIAP_EPMI_VISA">Siap EPMI/KTKLN &amp; Visa</option>
+              <option value="SIAP_TERBANG">Siap Terbang</option>
             </select>
           </div>
 
@@ -440,6 +545,83 @@
           </div>
           <div id="missingListContainer" class="divide-y divide-stone-100 border border-stone-200 rounded-2xl overflow-hidden"></div>
         </div>
+      </div>
+      </div><!-- /#cvLayer -->
+
+      <!-- ==================== LAYER 2: KEBERANGKATAN & LOLOS JOB ==================== -->
+      <div id="departureLayer" class="hidden space-y-5 animate-fade">
+        <!-- 6 KPI KEBERANGKATAN (GRID 3x2) -->
+        <div id="depKpiGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+
+        <div class="panel-card p-4 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="depSearch" type="text" placeholder="Cari nama, ID siswa, perusahaan..." class="soft-input pl-9" />
+            </div>
+            <select id="depFilterStage" class="soft-input">
+              <option value="">Semua Tahap Keberangkatan</option>
+              <option value="BELUM_TTD_KONTRAK">Belum TTD Kontrak</option>
+              <option value="PROSES_PASPOR_MCU">Proses Paspor &amp; MCU</option>
+              <option value="PROSES_COE">Pengajuan / Tunggu COE</option>
+              <option value="PROSES_EPMI_VISA">EPMI / KTKLN &amp; Visa</option>
+              <option value="SIAP_SUDAH_TERBANG">Siap / Sudah Terbang</option>
+              <option value="SIAP_TERBANG">Siap Terbang (belum berangkat)</option>
+              <option value="SUDAH_TERBANG">Sudah Terbang</option>
+            </select>
+            <select id="depFilterCompany" class="soft-input">
+              <option value="">Semua Perusahaan Jepang</option>
+            </select>
+            <select id="depFilterPrefektur" class="soft-input">
+              <option value="">Semua Penempatan / Prefektur</option>
+            </select>
+            <select id="depFilterKelas" class="soft-input">
+              <option value="">Semua Kelas</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-100">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-stone-600">
+              <span id="depResultCountText" class="font-semibold">Menampilkan 0 siswa</span>
+              <button type="button" id="depResetFiltersBtn" class="hidden text-red-700 font-bold hover:underline">Reset Filter</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="depExportPreset" class="soft-input w-auto text-xs py-2">
+                <option value="paspor">Khusus Paspor (14 Kolom)</option>
+                <option value="mcu">Khusus MCU (13 Kolom)</option>
+                <option value="coe">Khusus COE (16 Kolom)</option>
+                <option value="epmi">Khusus EPMI/KTKLN &amp; Visa (15 Kolom)</option>
+                <option value="terbang">Manifest Terbang (11 Kolom)</option>
+                <option value="full">Rekap Lengkap Keberangkatan</option>
+              </select>
+              <button type="button" id="depDownloadExcelBtn" class="btn-3d-emerald px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span id="depDownloadExcelLabel">Download Excel Terfilter (0)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL DESKTOP PIPELINE KEBERANGKATAN -->
+        <div class="hidden md:block panel-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-900 text-stone-100 text-[11px] uppercase tracking-wider">
+                  <th class="px-4 py-3.5 font-bold">#</th>
+                  <th class="px-3 py-3.5 font-bold">Siswa &amp; Tgl Lolos</th>
+                  <th class="px-3 py-3.5 font-bold">Perusahaan &amp; Penempatan</th>
+                  <th class="px-3 py-3.5 font-bold">Status 6 Tahap</th>
+                  <th class="px-4 py-3.5 font-bold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="depDesktopTableBody" class="divide-y divide-stone-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KARTU MOBILE PIPELINE KEBERANGKATAN -->
+        <div id="depMobileCardList" class="md:hidden space-y-3"></div>
       </div>
     </section>
 
@@ -573,8 +755,8 @@
 
   <!-- ==================== MODAL 1: DETAIL & EDIT SISWA ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-fade">
-      <div class="hanil-header text-white px-5 py-4 flex items-start justify-between gap-3">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl detail-modal-panel flex flex-col overflow-hidden animate-fade">
+      <div class="hanil-header modal-fixed-part text-white px-5 py-4 flex items-start justify-between gap-3">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="mStudentId" class="px-2.5 py-0.5 rounded-full bg-white/15 font-mono text-[11px] font-bold">SIS-0000</span>
@@ -591,7 +773,7 @@
       </div>
 
       <!-- Quarantine Banner inside Modal -->
-      <div id="mQuarantineBanner" class="hidden bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div id="mQuarantineBanner" class="modal-fixed-part hidden bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs text-amber-900">
           <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
           <span><strong>Di Luar Daftar Wajib (Karantina):</strong> Tidak ada di Excel Master. Terima jika jalur Ikusei Shuro atau tolak jika belum waktunya.</span>
@@ -603,13 +785,13 @@
       </div>
 
       <!-- Field Warning Summary Strip -->
-      <div id="mFieldAlertStrip" class="hidden px-5 py-2.5 bg-red-50 border-b border-red-200 flex items-center gap-2 text-xs text-red-800 font-semibold">
+      <div id="mFieldAlertStrip" class="modal-fixed-part hidden px-5 py-2.5 bg-red-50 border-b border-red-200 flex items-center gap-2 text-xs text-red-800 font-semibold">
         <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0"></i>
         <span id="mFieldAlertText">Ada kolom yang masih kosong atau belum diterjemahkan (ditandai warna merah).</span>
       </div>
 
       <!-- 3 Tabs -->
-      <div class="bg-stone-50 border-b border-stone-200 px-4 pt-3 flex gap-1.5 overflow-x-auto">
+      <div class="modal-fixed-part bg-stone-50 border-b border-stone-200 px-4 pt-3 flex flex-wrap gap-1.5">
         <button type="button" data-modal-tab="tab1" class="modal-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 transition whitespace-nowrap inline-flex items-center gap-1.5">
           <span>1. Data &amp; Berkas</span>
           <span id="tab1WarnDot" class="hidden w-2 h-2 rounded-full bg-red-600"></span>
@@ -625,7 +807,7 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div class="modal-scroll-body p-5 space-y-5">
         <!-- TAB 1: DATA & BERKAS -->
         <div id="tab1" class="modal-tab-pane space-y-5">
           <div id="bioAccordion" class="space-y-3"></div>
@@ -658,7 +840,27 @@
             </div>
           </div>
 
-
+          <!-- ANTREAN TERJEMAHAN & CEK BAHASA (OTOMATIS) -->
+          <div id="translationQueueBlock" class="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-stone-50 border-b border-stone-200">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="languages" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Antrean Terjemahan &amp; Cek Bahasa</h4>
+                <span id="translationQueueCount" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-stone-100 text-stone-600 border border-stone-200">0</span>
+              </div>
+              <button type="button" data-tq-toggle class="btn-3d-light px-3 py-1.5 rounded-full text-[11px] font-bold text-stone-700">
+                <span id="toggleTranslationQueueLabel">Tampilkan semua pasangan</span>
+              </button>
+            </div>
+            <div id="translationQueueBody" class="hidden p-3 space-y-2.5"></div>
+            <div id="translationQueueAllClear" class="hidden px-4 py-2 text-[11.5px] font-bold text-emerald-800 bg-emerald-50 border-t border-emerald-200 items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>&#10003; Semua kolom CV sudah diterjemahkan</span>
+              </span>
+              <button type="button" data-tq-toggle class="underline font-bold text-emerald-900 hover:text-red-700">Lihat semua</button>
+            </div>
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -818,11 +1020,31 @@
               <span>Konfirmasi / Simpan Info Lolos Job</span>
             </button>
           </div>
+
+          <!-- PROGRES KEBERANGKATAN (5 TAHAP) -->
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="plane" class="w-5 h-5 text-stone-700"></i>
+                <h4 class="text-sm font-extrabold text-stone-900">Progres Keberangkatan (5 Tahap)</h4>
+              </div>
+              <span id="mInterviewBadge" class="hidden text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Wawancara: 0x</span>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Penempatan / Prefektur</label>
+              <input id="fPenempatanPrefektur" type="text" class="soft-input uppercase" placeholder="Contoh: AICHI" />
+            </div>
+            <div id="mProgressStages" class="space-y-2.5"></div>
+            <button type="button" id="saveProgressBtn" class="btn-3d-indigo px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Simpan Progres Keberangkatan</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Modal Footer -->
-      <div class="bg-stone-50 border-t border-stone-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="modal-fixed-part bg-stone-50 border-t border-stone-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="modalDownloadExcelBtn" class="btn-3d-light px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 text-emerald-800">
             <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
@@ -939,6 +1161,39 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 4: UPDATE PROGRES KEBERANGKATAN (6 TAHAP) ==================== -->
+  <div id="depProgressModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl detail-modal-panel flex flex-col overflow-hidden animate-fade">
+      <div class="hanil-header modal-fixed-part text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="depmStudentId" class="px-2.5 py-0.5 rounded-full bg-white/15 font-mono text-[11px] font-bold">SIS-0000</span>
+            <span id="depmOrderBadge" class="px-2 py-0.5 rounded-md bg-red-600 text-[11px] font-bold">#1</span>
+          </div>
+          <h3 id="depmStudentName" class="text-lg font-extrabold mt-1 truncate">NAMA SISWA</h3>
+          <p id="depmCompanyLine" class="text-xs text-stone-300 font-medium">-</p>
+        </div>
+        <button type="button" id="closeDepModalBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="modal-scroll-body p-5 space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Penempatan / Prefektur</label>
+          <input id="depmPrefektur" type="text" class="soft-input uppercase" placeholder="Contoh: AICHI" />
+        </div>
+        <div id="depmStages" class="space-y-2.5"></div>
+      </div>
+      <div class="modal-fixed-part bg-stone-50 border-t border-stone-200 px-5 py-3.5 flex flex-wrap items-center justify-end gap-2">
+        <button type="button" id="cancelDepModalBtn" class="px-4 py-2 rounded-full text-xs font-bold text-stone-600 hover:bg-stone-200/70">Tutup</button>
+        <button type="button" id="depSaveProgressBtn" class="btn-3d-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i>
+          <span>Simpan Progres 6 Tahap</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-stone-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/10 animate-fade"></div>
 
@@ -954,13 +1209,819 @@
       currentView: 'dashboard',
       subTab: 'submitted',
       activeKpi: 'ALL',
-      filters: { search: '', kelas: '', status: '', cert: '' },
+      filters: { search: '', kelas: '', status: '', cert: '', progress: '' },
       missingKelas: '',
       editingId: null,
       pendingMergeRows: null,
       masterList: [],
-      students: []
+      interviews: [],
+      students: [],
+      // Layer 2: Keberangkatan & Lolos Job (default tetap layer Kelola CV)
+      dashLayer: 'cv',
+      depFilters: { search: '', stage: '', company: '', prefektur: '', kelas: '' },
+      depActiveKpi: 'ALL',
+      depEditingId: null
     };
+
+    // ==================== PROGRES KEBERANGKATAN (5 TAHAP) ====================
+    const PROGRESS_STAGES = [
+      { key: 'ttd_kontrak', label: '1. Tanda Tangan Kontrak', statusCol: 'status_ttd_kontrak', dateCol: 'tgl_ttd_kontrak' },
+      { key: 'paspor_mcu', label: '2. Persiapan & Pembuatan Paspor + MCU', statusCol: 'status_paspor_mcu', dateCol: 'tgl_paspor_mcu' },
+      { key: 'coe', label: '3. Pengajuan & Turunnya COE', statusCol: 'status_coe', dateCol: 'tgl_coe' },
+      { key: 'epmi_visa', label: '4. Penyiapan Data EPMI/KTKLN & Visa', statusCol: 'status_epmi_visa', dateCol: 'tgl_epmi_visa' },
+      { key: 'terbang', label: '5. Jadwal Terbang ke Jepang', statusCol: 'status_terbang', dateCol: 'tgl_terbang' }
+    ];
+
+    function progressStageOf(s) {
+      const done = (col) => String(s[col] || '').toUpperCase() === 'SELESAI';
+      if (!done('status_ttd_kontrak')) return 'BELUM_TTD_KONTRAK';
+      // Tahap Paspor & MCU: dukung status terpisah (baru) + status gabungan legacy.
+      const pasporDone = String(s.status_paspor || s.status_paspor_mcu || '').toUpperCase() === 'SELESAI';
+      const mcuDone = String(s.status_mcu || s.status_paspor_mcu || '').toUpperCase() === 'SELESAI';
+      if (!(pasporDone && mcuDone)) return 'SIAP_PASPOR_MCU';
+      if (!done('status_coe')) return 'SIAP_AJUKAN_COE';
+      if (!done('status_epmi_visa')) return 'SIAP_EPMI_VISA';
+      if (!done('status_terbang')) return 'SIAP_TERBANG';
+      return 'SUDAH_TERBANG';
+    }
+
+    function progressStageLabel(s) {
+      const map = {
+        BELUM_TTD_KONTRAK: 'Belum TTD Kontrak',
+        SIAP_PASPOR_MCU: 'Siap Paspor & MCU',
+        SIAP_AJUKAN_COE: 'Siap Ajukan COE',
+        SIAP_EPMI_VISA: 'Siap EPMI/KTKLN & Visa',
+        SIAP_TERBANG: 'Siap Terbang',
+        SUDAH_TERBANG: 'Sudah Terbang'
+      };
+      return map[progressStageOf(s)] || 'Belum TTD Kontrak';
+    }
+
+    function isLolosStudent(s) {
+      const st = String(s.status_form || '').toUpperCase();
+      return st === 'LOLOS_JOB' || st === 'KONFIRMASI_LOLOS' || String(s.in_lolos_job || '').toUpperCase() === 'TRUE';
+    }
+
+    function interviewCountOf(studentId) {
+      return (state.interviews || []).filter(it => String(it.student_id || '') === String(studentId || '')).length;
+    }
+
+    function interviewBadgeHtml(studentId) {
+      const n = interviewCountOf(studentId);
+      if (!n) return '';
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-extrabold whitespace-nowrap">Wawancara: ${n}x</span>`;
+    }
+
+    // ==================== LAYER 2: KEBERANGKATAN & LOLOS JOB (OPSI B) ====================
+    function escHtml(v) {
+      return String(v === undefined || v === null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Siswa yang sudah masuk registry LOLOS_JOB (status LOLOS_JOB, Konfirmasi Lolos,
+    // atau sudah punya baris di tab LOLOS_JOB).
+    function isDeparturePipelineStudent(s) {
+      return isLolosStudent(s);
+    }
+
+    function depInfoOf(s) {
+      const rev = parseRevisionNotes(s.revision_notes_json);
+      return {
+        urutan: s._dep_order || '',
+        perusahaan: normName(s.nama_perusahaan_jepang || rev.perusahaan || ''),
+        bidang: normName(s.bidang_job_diterima || rev.bidang || ''),
+        prefektur: normName(s.penempatan_prefektur || ''),
+        tglLolos: String(s.tgl_lolos_job_id || '')
+      };
+    }
+
+    function depStatusOf(s, key) {
+      const g = (v) => String(v || '').trim().toUpperCase();
+      if (key === 'kontrak') return g(s.status_ttd_kontrak) || 'BELUM';
+      if (key === 'paspor') return g(s.status_paspor) || g(s.status_paspor_mcu) || 'BELUM';
+      if (key === 'mcu') return g(s.status_mcu) || g(s.status_paspor_mcu) || 'BELUM';
+      if (key === 'coe') return g(s.status_coe) || 'BELUM';
+      if (key === 'epmi') return g(s.status_epmi_visa) || 'BELUM';
+      if (key === 'terbang') return g(s.status_terbang) || 'BELUM';
+      return 'BELUM';
+    }
+
+    function depStageOf(s) {
+      if (depStatusOf(s, 'kontrak') !== 'SELESAI') return 'BELUM_TTD_KONTRAK';
+      if (depStatusOf(s, 'paspor') !== 'SELESAI' || depStatusOf(s, 'mcu') !== 'SELESAI') return 'PROSES_PASPOR_MCU';
+      if (depStatusOf(s, 'coe') !== 'SELESAI') return 'PROSES_COE';
+      if (depStatusOf(s, 'epmi') !== 'SELESAI') return 'PROSES_EPMI_VISA';
+      if (depStatusOf(s, 'terbang') !== 'SELESAI') return 'SIAP_TERBANG';
+      return 'SUDAH_TERBANG';
+    }
+
+    const DEP_STAGE_FILTER_MAP = {
+      BELUM_TTD_KONTRAK: ['BELUM_TTD_KONTRAK'],
+      PROSES_PASPOR_MCU: ['PROSES_PASPOR_MCU'],
+      PROSES_COE: ['PROSES_COE'],
+      PROSES_EPMI_VISA: ['PROSES_EPMI_VISA'],
+      SIAP_TERBANG: ['SIAP_TERBANG'],
+      SUDAH_TERBANG: ['SUDAH_TERBANG'],
+      SIAP_SUDAH_TERBANG: ['SIAP_TERBANG', 'SUDAH_TERBANG']
+    };
+
+    function depStageMatches(s, filterKey) {
+      if (!filterKey) return true;
+      const allowed = DEP_STAGE_FILTER_MAP[filterKey] || [filterKey];
+      return allowed.indexOf(depStageOf(s)) !== -1;
+    }
+
+    // Daftar siswa LOLOS_JOB dengan nomor urut kronologis #1, #2, #3...
+    function getDepartureStudents() {
+      const raw = state.students.filter(isDeparturePipelineStudent);
+      const decorated = raw.map(function(s, idx) { return { s: s, idx: idx }; });
+      decorated.sort(function(a, b) {
+        const ua = parseInt(String(a.s.urutan_lolos || '').replace(/[^0-9]/g, ''), 10);
+        const ub = parseInt(String(b.s.urutan_lolos || '').replace(/[^0-9]/g, ''), 10);
+        const hasA = !isNaN(ua) && ua > 0;
+        const hasB = !isNaN(ub) && ub > 0;
+        if (hasA && hasB && ua !== ub) return ua - ub;
+        if (hasA && !hasB) return -1;
+        if (!hasA && hasB) return 1;
+        return a.idx - b.idx;
+      });
+      decorated.forEach(function(x, i) { x.s._dep_order = i + 1; });
+      return decorated.map(function(x) { return x.s; });
+    }
+
+    function getFilteredDepartureStudents() {
+      const f = state.depFilters;
+      const q = String(f.search || '').trim().toLowerCase();
+      return getDepartureStudents().filter(function(s) {
+        const info = depInfoOf(s);
+        if (f.kelas && normName(s.kelas_jft) !== f.kelas) return false;
+        if (f.company && info.perusahaan !== f.company) return false;
+        if (f.prefektur && info.prefektur !== f.prefektur) return false;
+        if (!depStageMatches(s, f.stage)) return false;
+        if (q) {
+          const hay = `${s.student_id || ''} ${s.nama_lengkap || ''} ${s.nama_katakana || ''} ${s.kelas_jft || ''} ${info.perusahaan} ${info.bidang} ${info.prefektur}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    // ===== PETA KOLOM EXPORT EXCEL (PLAIN TEXT @ via SheetJS, selaras 5 tab ramping GAS) =====
+    function depExportRecord(s) {
+      const info = depInfoOf(s);
+      const tempatTgl = [s.tempat_lahir, s.tgl_lahir_id].filter(Boolean).join(', ');
+      const alamat = s.alamat_ktp_lengkap || [s.ktp_detail, s.ktp_kelurahan, s.ktp_kecamatan, s.ktp_kabupaten, s.ktp_provinsi].filter(Boolean).join(', ');
+      const noPaspor = String(s.no_paspor_progres || s.paspor_nomor || '');
+      const statusMcu = String(s.status_mcu || s.status_paspor_mcu || '');
+      const noCoe = String(s.no_coe || '');
+      const tglCoe = String(s.tgl_coe || '');
+      const statusEpmi = String(s.status_epmi_visa || '');
+      const tglEpmi = String(s.tgl_epmi_visa || '');
+      const maskapai = String(s.maskapai_rute || '');
+      return {
+        urutan_lolos: String(info.urutan),
+        student_id: s.student_id || '',
+        nama_lengkap: s.nama_lengkap || '',
+        nama_katakana: s.nama_katakana || '',
+        kelas_jft: s.kelas_jft || '',
+        nik_ktp: s.nik_ktp || '',
+        no_kk: s.no_kk || s.nomor_kk || '',
+        tempat_tgl_lahir: tempatTgl,
+        tgl_lahir_id: s.tgl_lahir_id || '',
+        jenis_kelamin: s.gender_id || '',
+        alamat_ktp: alamat,
+        nama_ayah: s.ayah_nama || '',
+        nama_ibu: s.ibu_nama || '',
+        kontak_darurat: s.ibu_no_wa_darurat || s.ayah_no_wa || '',
+        no_wa: s.no_wa || '',
+        tinggi_badan: s.tinggi_cm || '',
+        berat_badan: s.berat_kg || '',
+        golongan_darah: s.gol_darah || '',
+        nama_perusahaan_jepang: info.perusahaan,
+        bidang_job_diterima: info.bidang,
+        penempatan_prefektur: info.prefektur,
+        tgl_lolos_job_id: s.tgl_lolos_job_id || '',
+        status_ttd_kontrak: s.status_ttd_kontrak || '',
+        tgl_ttd_kontrak: s.tgl_ttd_kontrak || '',
+        status_paspor: s.status_paspor || '',
+        no_paspor: noPaspor,
+        no_paspor_progres: noPaspor,
+        tgl_expired_paspor: s.paspor_berakhir_id || '',
+        link_berkas_ktp_kk_ijazah: [s.file_ktp_url, s.file_kk_url, s.file_ijazah_url].filter(Boolean).join(' | '),
+        status_mcu: statusMcu,
+        klinik_mcu: s.klinik_mcu || '',
+        status_dan_klinik_mcu: [statusMcu, s.klinik_mcu || ''].filter(Boolean).join(' - '),
+        status_coe: s.status_coe || '',
+        no_coe: noCoe,
+        tgl_coe: tglCoe,
+        no_coe_dan_tgl: [noCoe, tglCoe].filter(Boolean).join(' / '),
+        link_sertifikat_jft_ssw: [s.file_jft_url, s.file_ssw1_url, s.file_ssw2_url, s.file_ssw3_url].filter(Boolean).join(' | '),
+        status_epmi_visa: statusEpmi,
+        tgl_epmi_visa: tglEpmi,
+        status_epmi_dan_visa: [statusEpmi, tglEpmi].filter(Boolean).join(' / '),
+        status_terbang: s.status_terbang || '',
+        tgl_terbang: s.tgl_terbang || '',
+        maskapai_rute: maskapai,
+        maskapai_dan_rute: maskapai
+      };
+    }
+
+    const DEP_EXPORT_PRESETS = {
+      paspor: {
+        tag: 'Paspor',
+        sheet: 'DATA_PASPOR',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'nik_ktp', 'tempat_tgl_lahir', 'jenis_kelamin', 'alamat_ktp', 'nama_ayah', 'nama_ibu', 'no_wa', 'status_paspor', 'no_paspor', 'tgl_expired_paspor', 'link_berkas_ktp_kk_ijazah']
+      },
+      mcu: {
+        tag: 'MCU',
+        sheet: 'DATA_MCU',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'nik_ktp', 'tempat_tgl_lahir', 'jenis_kelamin', 'no_wa', 'tinggi_badan', 'berat_badan', 'golongan_darah', 'nama_perusahaan_jepang', 'bidang_job_diterima', 'status_dan_klinik_mcu']
+      },
+      coe: {
+        tag: 'COE',
+        sheet: 'DATA_COE',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'nama_katakana', 'tgl_lahir_id', 'jenis_kelamin', 'no_paspor', 'tgl_expired_paspor', 'nama_perusahaan_jepang', 'bidang_job_diterima', 'penempatan_prefektur', 'status_ttd_kontrak', 'status_mcu', 'link_sertifikat_jft_ssw', 'status_coe', 'no_coe_dan_tgl']
+      },
+      epmi: {
+        tag: 'EPMI_Visa',
+        sheet: 'DATA_EPMI_VISA',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'nik_ktp', 'no_kk', 'tempat_tgl_lahir', 'alamat_ktp', 'nama_ayah', 'nama_ibu', 'kontak_darurat', 'no_paspor', 'no_coe', 'nama_perusahaan_jepang', 'penempatan_prefektur', 'status_epmi_dan_visa']
+      },
+      terbang: {
+        tag: 'Manifest_Terbang',
+        sheet: 'DATA_TERBANG',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'nama_katakana', 'no_wa', 'no_paspor', 'nama_perusahaan_jepang', 'penempatan_prefektur', 'status_terbang', 'tgl_terbang', 'maskapai_dan_rute']
+      },
+      full: {
+        tag: 'Rekap_Lengkap',
+        sheet: 'REKAP_KEBERANGKATAN',
+        headers: ['urutan_lolos', 'student_id', 'nama_lengkap', 'kelas_jft', 'nik_ktp', 'no_wa', 'nama_katakana', 'tgl_lolos_job_id', 'nama_perusahaan_jepang', 'bidang_job_diterima', 'penempatan_prefektur', 'status_ttd_kontrak', 'tgl_ttd_kontrak', 'status_paspor', 'no_paspor_progres', 'status_mcu', 'klinik_mcu', 'status_coe', 'no_coe', 'tgl_coe', 'status_epmi_visa', 'tgl_epmi_visa', 'status_terbang', 'tgl_terbang', 'maskapai_rute']
+      }
+    };
+
+    function buildDepPresetRows(students, presetKey) {
+      const preset = DEP_EXPORT_PRESETS[presetKey] || DEP_EXPORT_PRESETS.paspor;
+      return students.map(function(s) {
+        const rec = depExportRecord(s);
+        const obj = {};
+        preset.headers.forEach(function(h) {
+          obj[h] = String(rec[h] === undefined || rec[h] === null ? '' : rec[h]);
+        });
+        return obj;
+      });
+    }
+
+    function downloadDepExcel(students, presetKey, filenamePrefix) {
+      const preset = DEP_EXPORT_PRESETS[presetKey] || DEP_EXPORT_PRESETS.paspor;
+      if (!students.length) { showToast('Tidak ada data keberangkatan untuk diunduh.'); return; }
+      const rows = buildDepPresetRows(students, presetKey);
+      const filename = students.length === 1
+        ? `${filenamePrefix}_${preset.tag}.xlsx`
+        : `${filenamePrefix}_${preset.tag}_${students.length}siswa.xlsx`;
+      downloadExcel(rows, filename, preset.sheet);
+    }
+
+    const DEP_KPIS = [
+      { key: 'ALL', label: 'Total Lolos Job', sub: 'Semua siswa di tab LOLOS_JOB', icon: 'award', tone: 'text-emerald-700 bg-emerald-100' },
+      { key: 'BELUM_TTD_KONTRAK', label: 'Belum TTD Kontrak', sub: 'Tahap 1 — kontrak belum selesai', icon: 'file-signature', tone: 'text-amber-700 bg-amber-100' },
+      { key: 'PROSES_PASPOR_MCU', label: 'Proses Paspor & MCU', sub: 'Tahap 2 — paspor & MCU', icon: 'id-card', tone: 'text-blue-700 bg-blue-100' },
+      { key: 'PROSES_COE', label: 'Pengajuan / Tunggu COE', sub: 'Tahap 3 — pengajuan COE', icon: 'file-check-2', tone: 'text-indigo-700 bg-indigo-100' },
+      { key: 'PROSES_EPMI_VISA', label: 'EPMI / KTKLN & Visa', sub: 'Tahap 4 — EPMI/KTKLN & visa', icon: 'stamp', tone: 'text-purple-700 bg-purple-100' },
+      { key: 'SIAP_SUDAH_TERBANG', label: 'Siap / Sudah Terbang', sub: 'Tahap 5 — jadwal terbang', icon: 'plane', tone: 'text-red-700 bg-red-100' }
+    ];
+
+    function syncLayerPills() {
+      const isDep = state.dashLayer === 'departure';
+      const cvBtn = document.getElementById('layerCvBtn');
+      const depBtn = document.getElementById('layerDepartureBtn');
+      const badge = document.getElementById('layerDepartureBadge');
+      if (cvBtn) {
+        cvBtn.className = !isDep
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-600 text-white shadow-sm inline-flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900 inline-flex items-center gap-1.5';
+      }
+      if (depBtn) {
+        depBtn.className = isDep
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold transition bg-red-600 text-white shadow-sm inline-flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-full text-xs font-bold transition text-stone-600 hover:text-stone-900 inline-flex items-center gap-1.5';
+      }
+      if (badge) {
+        badge.className = isDep
+          ? 'px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 text-white font-extrabold'
+          : 'px-1.5 py-0.5 rounded-full text-[10px] bg-stone-200 text-stone-700 font-extrabold';
+        badge.textContent = String(getDepartureStudents().length);
+      }
+    }
+
+    function setDashLayer(layer) {
+      state.dashLayer = layer === 'departure' ? 'departure' : 'cv';
+      const isDep = state.dashLayer === 'departure';
+      const cvLayer = document.getElementById('cvLayer');
+      const depLayer = document.getElementById('departureLayer');
+      if (cvLayer) cvLayer.classList.toggle('hidden', isDep);
+      if (depLayer) depLayer.classList.toggle('hidden', !isDep);
+      syncLayerPills();
+      if (isDep) renderDepartureLayer();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function refreshDepFilterOptions(students) {
+      const selCompany = document.getElementById('depFilterCompany');
+      const selPref = document.getElementById('depFilterPrefektur');
+      const selKelas = document.getElementById('depFilterKelas');
+      if (!selCompany || !selPref || !selKelas) return;
+
+      const companies = Array.from(new Set(students.map(function(s) { return depInfoOf(s).perusahaan; }).filter(Boolean))).sort();
+      const prefs = Array.from(new Set(students.map(function(s) { return depInfoOf(s).prefektur; }).filter(Boolean))).sort();
+      const classes = Array.from(new Set(students.map(function(s) { return normName(s.kelas_jft); }).filter(Boolean))).sort();
+
+      const fill = function(sel, list, placeholder, current) {
+        sel.innerHTML = `<option value="">${placeholder}</option>` + list.map(function(v) {
+          return `<option value="${escHtml(v)}">${escHtml(v)}</option>`;
+        }).join('');
+        sel.value = list.indexOf(current) !== -1 ? current : '';
+      };
+      fill(selCompany, companies, 'Semua Perusahaan Jepang', state.depFilters.company);
+      fill(selPref, prefs, 'Semua Penempatan / Prefektur', state.depFilters.prefektur);
+      fill(selKelas, classes, 'Semua Kelas', state.depFilters.kelas);
+
+      if (companies.indexOf(state.depFilters.company) === -1) state.depFilters.company = '';
+      if (prefs.indexOf(state.depFilters.prefektur) === -1) state.depFilters.prefektur = '';
+      if (classes.indexOf(state.depFilters.kelas) === -1) state.depFilters.kelas = '';
+    }
+
+    function renderDepKpis(allStudents) {
+      const grid = document.getElementById('depKpiGrid');
+      if (!grid) return;
+      const counts = {};
+      DEP_KPIS.forEach(function(k) {
+        counts[k.key] = k.key === 'ALL'
+          ? allStudents.length
+          : allStudents.filter(function(s) { return depStageMatches(s, k.key); }).length;
+      });
+      grid.innerHTML = DEP_KPIS.map(function(k) {
+        const active = state.depActiveKpi === k.key;
+        return `<button type="button" data-dep-kpi="${k.key}" class="kpi-card p-4 text-left flex flex-col justify-between gap-2.5 ${active ? 'active-kpi' : ''}">
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div class="w-9 h-9 rounded-xl ${k.tone} flex items-center justify-center shrink-0">
+              <i data-lucide="${k.icon}" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold text-stone-900 leading-none">${counts[k.key]}</div>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-stone-800">${k.label}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${k.sub}</div>
+          </div>
+        </button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-dep-kpi]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const key = btn.getAttribute('data-dep-kpi');
+          state.depActiveKpi = key;
+          state.depFilters = { search: '', stage: key === 'ALL' ? '' : key, company: '', prefektur: '', kelas: '' };
+          const setVal = function(id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+          setVal('depSearch', '');
+          setVal('depFilterStage', state.depFilters.stage);
+          setVal('depFilterCompany', '');
+          setVal('depFilterPrefektur', '');
+          setVal('depFilterKelas', '');
+          renderDepartureLayer();
+        });
+      });
+    }
+
+    function depStatusPill(label, value) {
+      const v = String(value || 'BELUM').toUpperCase();
+      const cls = v === 'SELESAI'
+        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+        : (v === 'PROSES' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-stone-100 text-stone-600 border-stone-200');
+      return `<span class="px-1.5 py-0.5 rounded-full border text-[10px] font-extrabold whitespace-nowrap ${cls}">${escHtml(label)}: ${escHtml(v)}</span>`;
+    }
+
+    function depSixPillsHtml(s) {
+      return [
+        depStatusPill('Kontrak', depStatusOf(s, 'kontrak')),
+        depStatusPill('Paspor', depStatusOf(s, 'paspor')),
+        depStatusPill('MCU', depStatusOf(s, 'mcu')),
+        depStatusPill('COE', depStatusOf(s, 'coe')),
+        depStatusPill('EPMI/Visa', depStatusOf(s, 'epmi')),
+        depStatusPill('Terbang', depStatusOf(s, 'terbang'))
+      ].join(' ');
+    }
+
+    function renderDepartureLayer() {
+      const all = getDepartureStudents();
+      refreshDepFilterOptions(all);
+      renderDepKpis(all);
+
+      const rows = getFilteredDepartureStudents();
+      const f = state.depFilters;
+      const hasFilter = Boolean(f.search || f.stage || f.company || f.prefektur || f.kelas);
+      const countEl = document.getElementById('depResultCountText');
+      if (countEl) countEl.textContent = `Menampilkan ${rows.length} siswa (urutan kronologis #1 → #${all.length})`;
+      const resetBtn = document.getElementById('depResetFiltersBtn');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilter);
+      const dlLabel = document.getElementById('depDownloadExcelLabel');
+      if (dlLabel) dlLabel.textContent = `Download Excel Terfilter (${rows.length})`;
+
+      const tbody = document.getElementById('depDesktopTableBody');
+      const mobile = document.getElementById('depMobileCardList');
+      if (!tbody || !mobile) return;
+
+      if (!rows.length) {
+        const emptyHtml = `<div class="p-10 text-center text-stone-400 text-sm font-medium">Belum ada siswa LOLOS_JOB yang cocok dengan filter ini.</div>`;
+        tbody.innerHTML = `<tr><td colspan="5">${emptyHtml}</td></tr>`;
+        mobile.innerHTML = `<div class="panel-card">${emptyHtml}</div>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(s) {
+        const info = depInfoOf(s);
+        return `<tr class="hover:bg-stone-50/80 transition">
+          <td class="px-4 py-3.5 align-top">
+            <span class="inline-flex items-center justify-center min-w-[2.2rem] px-2 py-1 rounded-full bg-stone-900 text-white text-[11px] font-extrabold">#${escHtml(info.urutan)}</span>
+          </td>
+          <td class="px-3 py-3.5 align-top">
+            <div class="font-extrabold text-stone-900">${escHtml(s.nama_lengkap || '(TANPA NAMA)')}</div>
+            <div class="text-[11px] text-stone-500 font-mono mt-0.5">${escHtml(s.student_id)} &middot; Kelas ${escHtml(s.kelas_jft || '-')}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">Tgl Lolos: ${escHtml(info.tglLolos || '-')}</div>
+          </td>
+          <td class="px-3 py-3.5 align-top">
+            <div class="font-bold text-stone-800">${escHtml(info.perusahaan || '-')}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${escHtml(info.bidang || '-')}</div>
+            <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-red-50 text-red-800 border border-red-200 text-[10px] font-bold">
+              <i data-lucide="map-pin" class="w-3 h-3"></i> ${escHtml(info.prefektur || 'Belum ada prefektur')}
+            </span>
+          </td>
+          <td class="px-3 py-3.5 align-top">
+            <div class="flex flex-wrap gap-1 max-w-xs">${depSixPillsHtml(s)}</div>
+          </td>
+          <td class="px-4 py-3.5 align-top text-right">
+            <div class="inline-flex items-center justify-end gap-1.5">
+              <button type="button" data-dep-update="${escHtml(s.student_id)}" class="btn-3d-primary px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1">
+                <i data-lucide="plane" class="w-3.5 h-3.5"></i> Update
+              </button>
+              <button type="button" data-dep-excel="${escHtml(s.student_id)}" class="p-1.5 rounded-full btn-3d-light text-emerald-700" title="Download Excel siswa ini">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      mobile.innerHTML = rows.map(function(s) {
+        const info = depInfoOf(s);
+        return `<div class="panel-card p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-stone-900 text-white text-[10px] font-extrabold">#${escHtml(info.urutan)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-stone-100 font-mono text-[10px] font-bold text-stone-800">${escHtml(s.kelas_jft || '-')}</span>
+                <span class="font-extrabold text-sm text-stone-900">${escHtml(s.nama_lengkap || '(TANPA NAMA)')}</span>
+              </div>
+              <div class="text-[11px] text-stone-500 font-mono mt-0.5">${escHtml(s.student_id)} &middot; Lolos ${escHtml(info.tglLolos || '-')}</div>
+            </div>
+          </div>
+          <div class="text-xs text-stone-700">
+            <div class="font-bold">${escHtml(info.perusahaan || '-')}</div>
+            <div class="text-[11px] text-stone-500">${escHtml(info.bidang || '-')} &middot; ${escHtml(info.prefektur || 'Belum ada prefektur')}</div>
+          </div>
+          <div class="flex flex-wrap gap-1">${depSixPillsHtml(s)}</div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-200/70">
+            <button type="button" data-dep-update="${escHtml(s.student_id)}" class="btn-3d-primary px-4 py-1.5 rounded-full text-xs font-bold flex-1 inline-flex items-center justify-center gap-1">
+              <i data-lucide="plane" class="w-3.5 h-3.5"></i> Update
+            </button>
+            <button type="button" data-dep-excel="${escHtml(s.student_id)}" class="p-2 rounded-full btn-3d-light text-emerald-700" title="Download Excel siswa ini">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-dep-update]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          openDepProgressModal(b.getAttribute('data-dep-update'));
+        });
+      });
+      document.querySelectorAll('[data-dep-excel]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          const st = state.students.find(function(x) { return x.student_id === b.getAttribute('data-dep-excel'); });
+          if (!st) return;
+          const presetKeyEl = document.getElementById('depExportPreset');
+          const presetKey = (presetKeyEl && presetKeyEl.value) || 'paspor';
+          const ord = parseInt(String(st._dep_order || ''), 10) || 0;
+          const prefix = `Keberangkatan_${ord ? String(ord).padStart(2, '0') + '_' : ''}${(st.kelas_jft || 'UMUM')}_${(st.nama_lengkap || st.student_id).replace(/\s+/g, '_')}`;
+          downloadDepExcel([st], presetKey, prefix);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    const DEP_STAGE_FORMS = [
+      { key: 'kontrak', label: '1. Tanda Tangan Kontrak', statusCol: 'status_ttd_kontrak', dateCol: 'tgl_ttd_kontrak' },
+      { key: 'paspor', label: '2. Paspor', statusCol: 'status_paspor', extra: { col: 'no_paspor_progres', label: 'No. Paspor' } },
+      { key: 'mcu', label: '3. MCU / Medical Check Up', statusCol: 'status_mcu', extra: { col: 'klinik_mcu', label: 'Klinik MCU' } },
+      { key: 'coe', label: '4. COE', statusCol: 'status_coe', dateCol: 'tgl_coe', extra: { col: 'no_coe', label: 'No. COE' } },
+      { key: 'epmi', label: '5. EPMI / KTKLN & Visa', statusCol: 'status_epmi_visa', dateCol: 'tgl_epmi_visa' },
+      { key: 'terbang', label: '6. Jadwal Terbang', statusCol: 'status_terbang', dateCol: 'tgl_terbang', extra: { col: 'maskapai_rute', label: 'Maskapai & Rute' } }
+    ];
+
+    function openDepProgressModal(studentId) {
+      const s = state.students.find(function(x) { return x.student_id === studentId; });
+      if (!s) return;
+      getDepartureStudents(); // pastikan _dep_order terisi untuk badge #urutan
+      state.depEditingId = studentId;
+      const info = depInfoOf(s);
+      document.getElementById('depmStudentId').textContent = s.student_id || '-';
+      document.getElementById('depmOrderBadge').textContent = `#${info.urutan || '-'}`;
+      document.getElementById('depmStudentName').textContent = s.nama_lengkap || '(TANPA NAMA)';
+      document.getElementById('depmCompanyLine').textContent = [
+        info.perusahaan || 'Perusahaan belum diisi', info.bidang, info.prefektur
+      ].filter(Boolean).join(' · ');
+      document.getElementById('depmPrefektur').value = s.penempatan_prefektur || '';
+
+      const opts = ['BELUM', 'PROSES', 'SELESAI'];
+      const box = document.getElementById('depmStages');
+      box.innerHTML = DEP_STAGE_FORMS.map(function(f) {
+        const curStatus = String(depStatusOf(s, f.key) || 'BELUM').toUpperCase();
+        const dateHtml = f.dateCol
+          ? `<div>
+               <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">Tanggal</label>
+               <input type="date" data-dep-date="${f.dateCol}" value="${escHtml(s[f.dateCol] || '')}" class="soft-input text-xs" />
+             </div>`
+          : '';
+        const extraHtml = f.extra
+          ? `<div>
+               <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">${escHtml(f.extra.label)}</label>
+               <input type="text" data-dep-extra="${f.extra.col}" value="${escHtml(s[f.extra.col] || '')}" class="soft-input text-xs uppercase" />
+             </div>`
+          : '';
+        const hasDetails = Boolean(dateHtml || extraHtml);
+        return `<div class="p-3 rounded-xl bg-white border border-stone-200 space-y-2.5">
+          <div class="text-[11px] font-extrabold text-stone-700">${f.label}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="${hasDetails ? '' : 'sm:col-span-3'}">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1">Status</label>
+              <select data-dep-status="${f.statusCol}" class="soft-input text-xs">
+                ${opts.map(function(o) { return `<option value="${o}" ${curStatus === o ? 'selected' : ''}>${o}</option>`; }).join('')}
+              </select>
+            </div>
+            ${dateHtml}
+            ${extraHtml}
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('depProgressModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDepProgressModal() {
+      const m = document.getElementById('depProgressModal');
+      if (m) m.classList.add('hidden');
+      state.depEditingId = null;
+    }
+
+    function collectDepProgressPayload() {
+      const p = { penempatan_prefektur: normName(document.getElementById('depmPrefektur').value) };
+      document.querySelectorAll('#depProgressModal [data-dep-status]').forEach(function(el) {
+        p[el.getAttribute('data-dep-status')] = el.value;
+      });
+      document.querySelectorAll('#depProgressModal [data-dep-date]').forEach(function(el) {
+        p[el.getAttribute('data-dep-date')] = el.value || '';
+      });
+      document.querySelectorAll('#depProgressModal [data-dep-extra]').forEach(function(el) {
+        p[el.getAttribute('data-dep-extra')] = String(el.value || '').trim();
+      });
+      // Status gabungan legacy agar tampilan 5 tahap di layer Kelola CV tetap sinkron
+      const paspor = String(p.status_paspor || '').toUpperCase();
+      const mcu = String(p.status_mcu || '').toUpperCase();
+      p.status_paspor_mcu = (paspor === 'SELESAI' && mcu === 'SELESAI')
+        ? 'SELESAI'
+        : (((paspor && paspor !== 'BELUM') || (mcu && mcu !== 'BELUM')) ? 'PROSES' : 'BELUM');
+      return p;
+    }
+
+    async function saveDepProgress() {
+      const s = state.students.find(function(x) { return x.student_id === state.depEditingId; });
+      if (!s) return;
+      const btn = document.getElementById('depSaveProgressBtn');
+      btn.disabled = true;
+      const progress = collectDepProgressPayload();
+      try {
+        const res = await apiFetch('/api/editor/progress', {
+          method: 'POST',
+          body: JSON.stringify({ student_id: s.student_id, progress: progress })
+        });
+        if (res.ok) {
+          const dp = (res.data && res.data.departure_progress) || progress;
+          Object.assign(s, dp, { in_lolos_job: 'TRUE' });
+          renderAll();
+          closeDepProgressModal();
+          showToast(`Progres keberangkatan ${s.nama_lengkap || s.student_id} tersimpan.`);
+        } else {
+          showToast(res.error || 'Gagal menyimpan progres keberangkatan.');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server API. Periksa koneksi internet.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==================== ANTREAN TERJEMAHAN & CEK BAHASA (TAB 2) ====================
+    let tqPairsCache = [];
+    let tqInitialProblems = [];
+    let tqShowAll = false;
+
+    function getTranslationPairs() {
+      if (tqPairsCache.length) return tqPairsCache;
+      const pairs = [];
+      EDITOR_SECTIONS.forEach(function(sec) {
+        sec.fields.forEach(function(f) {
+          if (f.p) pairs.push({ idCol: f.p[0], jpCol: f.p[1], label: f.label, long: !!f.long });
+        });
+      });
+      tqPairsCache = pairs;
+      return pairs;
+    }
+
+    function tqPairState(idCol, jpCol) {
+      const idEl = document.getElementById('bio_' + idCol);
+      const jpEl = document.getElementById('bio_' + jpCol);
+      const idVal = String(idEl ? idEl.value : '').trim();
+      const jpVal = String(jpEl ? jpEl.value : '').trim();
+      if (idVal && !jpVal) return 'missing_jp';   // merah: belum diterjemahkan
+      if (jpVal && !idVal) return 'jp_only';      // kuning: diisi JP oleh siswa
+      if (idVal || jpVal) return 'ok';            // hijau: terisi
+      return 'empty';
+    }
+
+    function tqBadgeMeta(stateKey) {
+      if (stateKey === 'missing_jp') {
+        return { text: '⚠ Belum diterjemahkan', cls: 'bg-red-100 text-red-800 border-red-300', border: ['border-red-300', 'bg-red-50/40'] };
+      }
+      if (stateKey === 'jp_only') {
+        return { text: '⚠ Diisi JP oleh siswa — mohon cek', cls: 'bg-amber-100 text-amber-900 border-amber-300', border: ['border-amber-300', 'bg-amber-50/50'] };
+      }
+      if (stateKey === 'ok') {
+        return { text: '✓ Terisi', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200', border: ['border-stone-200', 'bg-white'] };
+      }
+      return { text: 'Kosong', cls: 'bg-stone-100 text-stone-500 border-stone-200', border: ['border-stone-200', 'bg-white'] };
+    }
+
+    function tqProblemCount(pairs) {
+      return pairs.filter(function(p) {
+        const st = tqPairState(p.idCol, p.jpCol);
+        return st === 'missing_jp' || st === 'jp_only';
+      }).length;
+    }
+
+    // Dipanggil otomatis setiap kali modal detail dibuka (tanpa klik dulu).
+    function initTranslationQueue() {
+      tqShowAll = false;
+      const pairs = getTranslationPairs();
+      tqInitialProblems = pairs.filter(function(p) {
+        const st = tqPairState(p.idCol, p.jpCol);
+        return st === 'missing_jp' || st === 'jp_only';
+      }).map(function(p) { return p.idCol; });
+      renderTranslationQueueRows();
+    }
+
+    function renderTranslationQueueRows() {
+      const body = document.getElementById('translationQueueBody');
+      const clearBanner = document.getElementById('translationQueueAllClear');
+      const countBadge = document.getElementById('translationQueueCount');
+      const toggleLabel = document.getElementById('toggleTranslationQueueLabel');
+      if (!body) return;
+
+      const pairs = getTranslationPairs();
+      const problemCount = tqProblemCount(pairs);
+
+      if (countBadge) {
+        countBadge.textContent = String(problemCount);
+        countBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold border ' +
+          (problemCount > 0 ? 'bg-red-100 text-red-700 border-red-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+      }
+      if (toggleLabel) {
+        toggleLabel.textContent = tqShowAll ? 'Hanya yang belum beres' : 'Tampilkan semua pasangan';
+      }
+
+      const visible = tqShowAll
+        ? pairs
+        : pairs.filter(function(p) { return tqInitialProblems.indexOf(p.idCol) !== -1; });
+
+      if (!visible.length) {
+        body.classList.add('hidden');
+        body.innerHTML = '';
+        if (clearBanner) { clearBanner.classList.remove('hidden'); clearBanner.classList.add('flex'); }
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      if (clearBanner) { clearBanner.classList.add('hidden'); clearBanner.classList.remove('flex'); }
+      body.classList.remove('hidden');
+
+      body.innerHTML = visible.map(function(pair) {
+        const st = tqPairState(pair.idCol, pair.jpCol);
+        const meta = tqBadgeMeta(st);
+        const idEl = document.getElementById('bio_' + pair.idCol);
+        const jpEl = document.getElementById('bio_' + pair.jpCol);
+        const idVal = idEl ? idEl.value : '';
+        const jpVal = jpEl ? jpEl.value : '';
+        const fieldHtml = function(col, val, placeholder) {
+          if (pair.long) {
+            return `<textarea id="tq_${col}" data-tq-col="${col}" rows="2" class="soft-input tq-input uppercase" placeholder="${placeholder}">${escHtml(val)}</textarea>`;
+          }
+          return `<input type="text" id="tq_${col}" data-tq-col="${col}" value="${escHtml(val)}" class="soft-input tq-input uppercase" placeholder="${placeholder}" />`;
+        };
+        return `<div data-tq-row="${pair.idCol}" class="rounded-xl border ${meta.border.join(' ')} p-2.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-stone-800">${escHtml(pair.label)}</span>
+            <span data-tq-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${meta.cls}">${meta.text}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-0.5">Indonesia (ID)</label>
+              ${fieldHtml(pair.idCol, idVal, 'Belum diisi')}
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-0.5">Bahasa Jepang (JP)</label>
+              ${fieldHtml(pair.jpCol, jpVal, 'Belum diterjemahkan')}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Sinkron 2 arah Tab 2 <-> Tab 1 + update badge tanpa menghilangkan baris (selama modal terbuka).
+    function refreshTranslationQueueBadges() {
+      const pairs = getTranslationPairs();
+      let problemCount = 0;
+      const pairByCol = {};
+      pairs.forEach(function(p) {
+        pairByCol[p.idCol] = p;
+        const st = tqPairState(p.idCol, p.jpCol);
+        if (st === 'missing_jp' || st === 'jp_only') problemCount++;
+      });
+
+      // Salin nilai terbaru dari input Tab 1 (#bioAccordion) ke kotak Tab 2
+      document.querySelectorAll('[data-tq-col]').forEach(function(el) {
+        const col = el.getAttribute('data-tq-col');
+        const bioEl = document.getElementById('bio_' + col);
+        if (bioEl && document.activeElement !== el && el.value !== bioEl.value) {
+          el.value = bioEl.value;
+        }
+      });
+
+      // Ubah badge & border di tempat (baris TIDAK dihapus mendadak)
+      document.querySelectorAll('[data-tq-row]').forEach(function(row) {
+        const idCol = row.getAttribute('data-tq-row');
+        const p = pairByCol[idCol];
+        if (!p) return;
+        const st = tqPairState(p.idCol, p.jpCol);
+        const meta = tqBadgeMeta(st);
+        const badge = row.querySelector('[data-tq-badge]');
+        if (badge) {
+          badge.textContent = meta.text;
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-extrabold ' + meta.cls;
+        }
+        row.classList.remove('border-red-300', 'bg-red-50/40', 'border-amber-300', 'bg-amber-50/50', 'border-stone-200', 'bg-white', 'border-emerald-300', 'bg-emerald-50/40');
+        meta.border.forEach(function(c) { row.classList.add(c); });
+      });
+
+      const countBadge = document.getElementById('translationQueueCount');
+      if (countBadge) {
+        countBadge.textContent = String(problemCount);
+        countBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold border ' +
+          (problemCount > 0 ? 'bg-red-100 text-red-700 border-red-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200');
+      }
+    }
+
+    // Dipanggil saat Editor mengetik di blok Tab 1 -> sinkron ke Tab 2.
+    function syncTranslationQueueFromBio() {
+      if (!document.querySelector('[data-tq-row]')) return;
+      refreshTranslationQueueBadges();
+    }
+
+    // Dipanggil saat Editor mengetik di salah satu kotak Tab 2:
+    // tulis ke input Tab 1 yang sama agar "Simpan Perubahan" mengirim nilai terbaru.
+    function handleTqInput(el) {
+      const col = el.getAttribute('data-tq-col');
+      const bioEl = document.getElementById('bio_' + col);
+      if (bioEl) bioEl.value = el.value;
+      updateModalFieldWarnings();
+      refreshTranslationQueueBadges();
+    }
+
+    function toggleTranslationQueueView() {
+      tqShowAll = !tqShowAll;
+      renderTranslationQueueRows();
+    }
 
     // ==================== UTILITIES ====================
     function normName(v) {
@@ -1308,7 +2369,10 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-0.5">
               <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">${f.label} (JP)</label>
-              <span data-warn-for="bio_${jpCol}" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              <span class="flex items-center gap-1 flex-wrap justify-end">
+                <span data-kanji-badge="bio_${jpCol}" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">Diisi JP oleh siswa — mohon cek</span>
+                <span data-warn-for="bio_${jpCol}" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+              </span>
             </div>
             ${inputHtml(jpCol, { long, checkJp: true, pairId: `bio_${idCol}` })}
           </div>
@@ -1425,6 +2489,7 @@
       state.client = null;
       state.students = [];
       state.masterList = [];
+      state.dashLayer = 'cv';
       clearSession();
       document.getElementById('utilityBar').classList.add('hidden');
       document.getElementById('dashboardView').classList.add('hidden');
@@ -1437,13 +2502,17 @@
     async function loadDashboardData() {
       document.getElementById('loadingBanner').classList.remove('hidden');
       try {
-        const res = await apiFetch('/api/editor/students');
+        const [res, ivRes] = await Promise.all([
+          apiFetch('/api/editor/students'),
+          apiFetch('/api/editor/interviews').catch(() => ({ ok: false, data: [] }))
+        ]);
         if (!res.ok) {
           showToast(res.error || 'Gagal memuat data siswa.');
           return;
         }
         state.students = Array.isArray(res.data) ? res.data : [];
         state.masterList = Array.isArray(res.master_students) ? res.master_students : [];
+        state.interviews = (ivRes && ivRes.ok && Array.isArray(ivRes.data)) ? ivRes.data : [];
         state.aiEnabled = Boolean(res.ai_enabled);
         syncTopAiBadge();
         renderAll();
@@ -1470,7 +2539,7 @@
 
     // ==================== FILTERING & SORTING ====================
     function getFilteredStudents() {
-      const { search, kelas, status, cert } = state.filters;
+      const { search, kelas, status, cert, progress } = state.filters;
       const q = search.trim().toLowerCase();
       const list = state.students.filter(s => {
         if (kelas && normName(s.kelas_jft) !== kelas) return false;
@@ -1478,6 +2547,10 @@
         if (status === 'QUARANTINE' && !isQuarantine(s)) return false;
         if (status === 'PERLU_DITERJEMAHKAN' && !needsTranslation(s)) return false;
         if (status && status !== 'QUARANTINE' && status !== 'PERLU_DITERJEMAHKAN' && s.status_form !== status) return false;
+        if (progress) {
+          if (!isLolosStudent(s)) return false;
+          if (progress !== 'SEMUA_LOLOS' && progressStageOf(s) !== progress) return false;
+        }
         if (q) {
           const hay = `${s.student_id} ${s.nama_lengkap} ${s.nama_katakana} ${s.kelas_jft} ${s.nik_ktp}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1493,7 +2566,7 @@
     }
 
     // ==================== REAL EXCEL EXPORT (PLAIN TEXT @) ====================
-    function downloadExcel(rows, filename) {
+    function downloadExcel(rows, filename, sheetName) {
       if (typeof XLSX === 'undefined') { showToast('Library Excel belum siap.'); return; }
       if (!rows.length) { showToast('Tidak ada data untuk diunduh.'); return; }
       const headers = Object.keys(rows[0]);
@@ -1511,7 +2584,7 @@
         }
       }
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'DATA_SISWA');
+      XLSX.utils.book_append_sheet(wb, ws, sheetName || 'DATA_SISWA');
       XLSX.writeFile(wb, filename);
       showToast(`File ${filename} berhasil diunduh (${rows.length} siswa).`);
     }
@@ -1693,12 +2766,21 @@
           <div>
             <div class="text-xs sm:text-sm font-bold text-stone-800">${c.label}</div>
             <div class="text-[11px] text-stone-500 mt-0.5">${c.sub}</div>
+            ${c.key === 'LOLOS_JOB' ? `
+              <span data-jump-departure class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-[10px] font-extrabold hover:bg-red-100">
+                <i data-lucide="plane" class="w-3 h-3"></i> Buka Layer Keberangkatan &rarr;
+              </span>
+            ` : ''}
           </div>
         </button>
       `).join('');
 
       grid.querySelectorAll('[data-kpi]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('[data-jump-departure]')) {
+            setDashLayer('departure');
+            return;
+          }
           const k = btn.getAttribute('data-kpi');
           state.activeKpi = k;
           state.subTab = 'submitted';
@@ -1730,7 +2812,7 @@
 
     function renderSubmittedTable() {
       const rows = getFilteredStudents();
-      const hasFilter = state.filters.search || state.filters.kelas || state.filters.status || state.filters.cert;
+      const hasFilter = state.filters.search || state.filters.kelas || state.filters.status || state.filters.cert || state.filters.progress;
       document.getElementById('resultCountText').textContent = `Menampilkan ${rows.length} siswa sesuai filter`;
       document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
       document.getElementById('downloadExcelBtnLabel').textContent = hasFilter ? `Download Excel Filter (${rows.length})` : `Download Excel Semua (${rows.length})`;
@@ -1761,6 +2843,10 @@
                 ` : ''}
               </div>
               <div class="text-[11px] text-stone-500 font-mono mt-0.5">${s.nama_katakana || 'Belum ada Katakana'} · ${s.student_id}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                ${interviewBadgeHtml(s.student_id)}
+                ${isLolosStudent(s) ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold whitespace-nowrap">${progressStageLabel(s)}</span>` : ''}
+              </div>
             </td>
             <td class="px-3 py-3.5">
               <span class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 font-mono font-bold text-xs text-stone-800">${s.kelas_jft || '-'}</span>
@@ -1815,6 +2901,8 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               ${qFlag ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">⚠ Di Luar Daftar</span>` : ''}
+              ${interviewBadgeHtml(s.student_id)}
+              ${isLolosStudent(s) ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold">${progressStageLabel(s)}</span>` : ''}
               ${jpBelum
                 ? `<span class="warn-pill">⚠ Belum JP</span>`
                 : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Sudah JP</span>`
@@ -1916,6 +3004,8 @@
       renderSubTabVisibility();
       renderSubmittedTable();
       renderMissingList();
+      renderDepartureLayer();
+      syncLayerPills();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2015,6 +3105,24 @@
       } else {
         strip.classList.add('hidden');
       }
+
+      updateKanjiBadges();
+    }
+
+    // Tanda khusus Auto-Route Kanji: kolom *_jp terisi sementara pasangan *_id kosong
+    // -> teks Jepang itu diketik langsung oleh siswa, mohon Editor cek kewajaran bahasanya.
+    function updateKanjiBadges() {
+      document.querySelectorAll('[data-kanji-badge]').forEach(function(badge) {
+        const jpId = badge.getAttribute('data-kanji-badge');
+        const jpEl = document.getElementById(jpId);
+        if (!jpEl) { badge.classList.add('hidden'); return; }
+        const pairId = jpEl.getAttribute('data-pair-id');
+        const idEl = pairId ? document.getElementById(pairId) : null;
+        const jpVal = String(jpEl.value || '').trim();
+        const idVal = idEl ? String(idEl.value || '').trim() : '';
+        const show = Boolean(jpVal) && !idVal;
+        badge.classList.toggle('hidden', !show);
+      });
     }
 
     // ==================== DETAIL MODAL + SMART AUTO-TAB + LOCKED AI ====================
@@ -2077,6 +3185,8 @@
       const rev = parseRevisionNotes(s.revision_notes_json);
 
       renderBiodataAccordion(s);
+      // Pindai otomatis pasangan *_id / *_jp -> tampilkan hanya yang bermasalah di Tab 2.
+      initTranslationQueue();
 
       document.getElementById('fKomentarId').value = s.editor_komentar_sensei_id || '';
       document.getElementById('fKomentarJp').value = s.editor_komentar_sensei_jp || '';
@@ -2087,6 +3197,15 @@
       document.getElementById('lblEditorExtra').textContent = s.editor_berkas_tambahan_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file...';
 
       renderCertUploadStatus(s);
+
+      // Badge jumlah wawancara & form progres keberangkatan (5 tahap)
+      const ivCount = interviewCountOf(s.student_id);
+      const ivBadge = document.getElementById('mInterviewBadge');
+      if (ivBadge) {
+        ivBadge.textContent = `Wawancara: ${ivCount}x`;
+        ivBadge.classList.toggle('hidden', ivCount === 0);
+      }
+      renderProgressStagesEditor(s);
 
       document.getElementById('fStatusForm').value = s.status_form || 'DRAFT';
       document.getElementById('fStatusCert').value = s.status_sertifikat || 'BELUM_KEDUANYA';
@@ -2145,6 +3264,65 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function renderProgressStagesEditor(s) {
+      const box = document.getElementById('mProgressStages');
+      if (!box) return;
+      const prefInput = document.getElementById('fPenempatanPrefektur');
+      if (prefInput) prefInput.value = String(s.penempatan_prefektur || '');
+      const opts = ['BELUM', 'PROSES', 'SELESAI'];
+      const esc = (v) => String(v || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      box.innerHTML = PROGRESS_STAGES.map(function(st) {
+        const cur = String(s[st.statusCol] || '').toUpperCase() || 'BELUM';
+        const dateVal = String(s[st.dateCol] || '');
+        return `
+          <div class="p-3 rounded-xl bg-white border border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="sm:col-span-2 text-[11px] font-bold text-stone-700">${st.label}</div>
+            <select data-editor-prog-status="${st.statusCol}" class="soft-input text-xs">
+              ${opts.map(o => `<option value="${o}" ${cur === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+            <input type="date" data-editor-prog-date="${st.dateCol}" value="${esc(dateVal)}" class="soft-input text-xs" />
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function saveProgressEditor() {
+      const s = state.students.find(x => x.student_id === state.editingId);
+      if (!s) return;
+      const btn = document.getElementById('saveProgressBtn');
+      const progress = {
+        penempatan_prefektur: String(document.getElementById('fPenempatanPrefektur').value || '').trim().toUpperCase()
+      };
+      document.querySelectorAll('[data-editor-prog-status]').forEach(function(el) {
+        progress[el.getAttribute('data-editor-prog-status')] = el.value;
+      });
+      document.querySelectorAll('[data-editor-prog-date]').forEach(function(el) {
+        progress[el.getAttribute('data-editor-prog-date')] = el.value || '';
+      });
+      btn.disabled = true;
+      try {
+        const res = await apiFetch('/api/editor/progress', {
+          method: 'POST',
+          body: JSON.stringify({ student_id: s.student_id, progress: progress })
+        });
+        if (res.ok) {
+          const dp = (res.data && res.data.departure_progress) || progress;
+          Object.assign(s, dp, {
+            penempatan_prefektur: dp.penempatan_prefektur !== undefined ? dp.penempatan_prefektur : progress.penempatan_prefektur,
+            in_lolos_job: 'TRUE'
+          });
+          renderAll();
+          renderProgressStagesEditor(s);
+          showToast('Progres keberangkatan siswa tersimpan di tab LOLOS_JOB.');
+        } else {
+          showToast(res.error || 'Gagal menyimpan progres keberangkatan.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     function closeDetailModal() {
       document.getElementById('detailModal').classList.add('hidden');
       state.editingId = null;
@@ -2201,6 +3379,7 @@
             student_id: s.student_id,
             nama_perusahaan_jepang: document.getElementById('fPerusahaanJp').value.trim(),
             bidang_job_diterima: document.getElementById('fBidangJob').value.trim(),
+            penempatan_prefektur: (document.getElementById('fPenempatanPrefektur') || {}).value || '',
             dikonfirmasi_oleh: state.username || 'EDITOR'
           })
         });
@@ -2308,6 +3487,11 @@
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('utilityBar').classList.remove('hidden');
       setMainView('dashboard');
+      // Halaman default setelah login selalu layer Kelola CV
+      state.dashLayer = 'cv';
+      state.depActiveKpi = 'ALL';
+      state.depFilters = { search: '', stage: '', company: '', prefektur: '', kelas: '' };
+      setDashLayer('cv');
       syncTopAiBadge();
       loadDashboardData();
     }
@@ -2338,9 +3522,9 @@
       renderAll();
     });
 
-    ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert'].forEach(id => {
+    ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert', 'filterProgress'].forEach(id => {
       document.getElementById(id).addEventListener('input', e => {
-        const key = { filterSearch: 'search', filterKelas: 'kelas', filterStatus: 'status', filterCert: 'cert' }[id];
+        const key = { filterSearch: 'search', filterKelas: 'kelas', filterStatus: 'status', filterCert: 'cert', filterProgress: 'progress' }[id];
         state.filters[key] = e.target.value;
         if (id === 'filterStatus') state.activeKpi = e.target.value || 'ALL';
         renderAll();
@@ -2348,9 +3532,9 @@
     });
 
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      state.filters = { search: '', kelas: '', status: '', cert: '' };
+      state.filters = { search: '', kelas: '', status: '', cert: '', progress: '' };
       state.activeKpi = 'ALL';
-      ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert'].forEach(id => document.getElementById(id).value = '');
+      ['filterSearch', 'filterKelas', 'filterStatus', 'filterCert', 'filterProgress'].forEach(id => document.getElementById(id).value = '');
       renderAll();
     });
 
@@ -2361,7 +3545,18 @@
 
     document.getElementById('downloadFilteredExcelBtn').addEventListener('click', () => {
       const rows = getFilteredStudents();
-      const suffix = state.filters.kelas ? `Kelas_${state.filters.kelas}` : 'Semua';
+      let suffix = state.filters.kelas ? `Kelas_${state.filters.kelas}` : 'Semua';
+      if (state.filters.progress) {
+        const mapProg = {
+          SEMUA_LOLOS: 'Semua_Lolos',
+          BELUM_TTD_KONTRAK: 'Belum_TTD_Kontrak',
+          SIAP_PASPOR_MCU: 'Siap_Paspor_MCU',
+          SIAP_AJUKAN_COE: 'Siap_Ajukan_COE',
+          SIAP_EPMI_VISA: 'Siap_EPMI_Visa',
+          SIAP_TERBANG: 'Siap_Terbang'
+        };
+        suffix += '_' + (mapProg[state.filters.progress] || 'Progres');
+      }
       downloadExcel(rows, `Data_CV_LPK_Hanil_${suffix}.xlsx`);
     });
     document.getElementById('exportBatchDriveBtn').addEventListener('click', () => runDriveExport(getFilteredStudents()));
@@ -2375,8 +3570,8 @@
     });
     const bioAcc = document.getElementById('bioAccordion');
     if (bioAcc) {
-      bioAcc.addEventListener('input', updateModalFieldWarnings);
-      bioAcc.addEventListener('change', updateModalFieldWarnings);
+      bioAcc.addEventListener('input', () => { updateModalFieldWarnings(); syncTranslationQueueFromBio(); });
+      bioAcc.addEventListener('change', () => { updateModalFieldWarnings(); syncTranslationQueueFromBio(); });
       bioAcc.addEventListener('click', (e) => {
         const toggle = e.target.closest('[data-acc-toggle]');
         if (!toggle) return;
@@ -2393,6 +3588,7 @@
     document.getElementById('quickRevisionBtn').addEventListener('click', () => saveDetailChanges('NEED_REVISION'));
     document.getElementById('quickApproveBtn').addEventListener('click', () => saveDetailChanges('APPROVED'));
     document.getElementById('confirmLolosJobBtn').addEventListener('click', confirmLolosJobLive);
+    document.getElementById('saveProgressBtn').addEventListener('click', saveProgressEditor);
     document.getElementById('mApproveQuarantineBtn').addEventListener('click', () => acceptQuarantine(state.editingId));
     document.getElementById('mRejectQuarantineBtn').addEventListener('click', () => rejectQuarantine(state.editingId));
 
@@ -2435,6 +3631,7 @@
           if (res.data.mokuteki_jp) setEditorField('mokuteki_jp', res.data.mokuteki_jp);
           if (res.data.editor_komentar_sensei_jp) document.getElementById('fKomentarJp').value = res.data.editor_komentar_sensei_jp;
           updateModalFieldWarnings();
+          syncTranslationQueueFromBio();
           showToast('Terjemahan AI selesai! Periksa hasilnya lalu klik Simpan Perubahan.');
         } else {
           showToast(res.error || 'Gagal menjalankan AI.');
@@ -2571,6 +3768,57 @@
 
     document.getElementById('closeDriveModalBtn').addEventListener('click', () => document.getElementById('driveModal').classList.add('hidden'));
     document.getElementById('doneDriveModalBtn').addEventListener('click', () => document.getElementById('driveModal').classList.add('hidden'));
+
+    // ==================== EVENT LISTENER: LAYER KEBERANGKATAN & ANTREAN TERJEMAHAN ====================
+    document.getElementById('layerCvBtn').addEventListener('click', () => setDashLayer('cv'));
+    document.getElementById('layerDepartureBtn').addEventListener('click', () => setDashLayer('departure'));
+
+    document.getElementById('depSearch').addEventListener('input', (e) => {
+      state.depFilters.search = e.target.value;
+      renderDepartureLayer();
+    });
+    ['depFilterStage', 'depFilterCompany', 'depFilterPrefektur', 'depFilterKelas'].forEach(function(id) {
+      document.getElementById(id).addEventListener('change', function(e) {
+        const key = {
+          depFilterStage: 'stage', depFilterCompany: 'company',
+          depFilterPrefektur: 'prefektur', depFilterKelas: 'kelas'
+        }[id];
+        state.depFilters[key] = e.target.value;
+        if (id === 'depFilterStage') state.depActiveKpi = e.target.value || 'ALL';
+        renderDepartureLayer();
+      });
+    });
+    document.getElementById('depResetFiltersBtn').addEventListener('click', function() {
+      state.depFilters = { search: '', stage: '', company: '', prefektur: '', kelas: '' };
+      state.depActiveKpi = 'ALL';
+      ['depSearch', 'depFilterStage', 'depFilterCompany', 'depFilterPrefektur', 'depFilterKelas'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      renderDepartureLayer();
+    });
+    document.getElementById('depDownloadExcelBtn').addEventListener('click', function() {
+      const rows = getFilteredDepartureStudents();
+      const presetKey = (document.getElementById('depExportPreset') || {}).value || 'paspor';
+      downloadDepExcel(rows, presetKey, 'Keberangkatan_Filter');
+    });
+    document.getElementById('closeDepModalBtn').addEventListener('click', closeDepProgressModal);
+    document.getElementById('cancelDepModalBtn').addEventListener('click', closeDepProgressModal);
+    document.getElementById('depSaveProgressBtn').addEventListener('click', saveDepProgress);
+
+    // Antrean Terjemahan & Cek Bahasa (Tab 2) - toggle & input dua arah
+    document.querySelectorAll('[data-tq-toggle]').forEach(function(btn) {
+      btn.addEventListener('click', toggleTranslationQueueView);
+    });
+    const tqBody = document.getElementById('translationQueueBody');
+    if (tqBody) {
+      const onTqEdit = function(e) {
+        const el = (e.target && e.target.closest) ? e.target.closest('[data-tq-col]') : null;
+        if (el) handleTqInput(el);
+      };
+      tqBody.addEventListener('input', onTqEdit);
+      tqBody.addEventListener('change', onTqEdit);
+    }
 
     // ==================== BOOTSTRAP (URL SLUG + SAVED SESSION) ====================
     (function init() {
