@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Formulir CV Kerja Jepang — LPK HANIL JAPANESE &amp; KOREAN CENTER</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -13,13 +16,126 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
       -webkit-tap-highlight-color: transparent;
     }
     body {
       font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
       background-color: #f9f3f1;
       color: #1c1917;
+    }
+
+    /* ====== OPTIMASI SAFARI / IPHONE (iOS) ====== */
+    button, a, input, select, textarea, .chip, .card-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, .btn, .chip {
+      min-height: 44px;
+    }
+    input, select, textarea {
+      -webkit-appearance: none;
+      appearance: none;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      -webkit-appearance: checkbox;
+      appearance: auto;
+    }
+    input[type="date"] {
+      min-width: 100%;
+      width: 100%;
+      min-height: 44px;
+    }
+    /* Panah indikator dropdown tetap terlihat meski appearance: none (iOS) */
+    select.gate-input, select.hanil-input, select.soft-input {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.6rem center;
+      background-size: 1rem 1rem;
+      padding-right: 2rem;
+    }
+    @media (max-width: 768px) {
+      /* Mencegah auto-zoom Safari iPhone saat fokus input */
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    .sticky-bar, .modal-footer, footer {
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .modal-body, .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    @media print {
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print, header, nav, .btn-print-hide { display: none !important; }
+    }
+
+    /* ====== MULTI-SELECT CHIPS ====== */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 9999px;
+      border: 1.5px solid #e7e5e4;
+      background: #ffffff;
+      color: #44403c;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .chip:active { transform: scale(0.98); }
+    .chip-active {
+      background: #c81e1e;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+    .chip-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      max-width: 100%;
+    }
+    .essay-note {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #78716c;
+    }
+    .essay-hint {
+      display: none;
+      margin-top: 0.35rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .essay-hint.show { display: block; }
+    .essay-hint.kanji { background: #ecfeff; border: 1px solid #a5f3fc; color: #0e7490; }
+    .essay-hint.kana { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+
+    /* ====== MODE CETAK NASKAH WAWANCARA ====== */
+    @media print {
+      body.printing-script #gateView,
+      body.printing-script #formView,
+      body.printing-script #submittedView,
+      body.printing-script #homeHero,
+      body.printing-script #homeCards,
+      body.printing-script #panelInterview,
+      body.printing-script #panelProgress,
+      body.printing-script #utilityNavBar,
+      body.printing-script footer { display: none !important; }
+      body.printing-script #panelScript { display: block !important; }
     }
     .font-large { font-size: 1.08rem; }
     .font-large input, .font-large select, .font-large textarea { font-size: 1.06rem; }
@@ -236,18 +352,22 @@
         </span>
       </div>
 
-      <!-- Tombol Utilitas: Perbesar/Perkecil, Ganti ID, Lolos Job -->
+      <!-- Tombol Utilitas: Perbesar/Perkecil, Beranda, Ganti ID, Lolos Job -->
       <div class="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
         <button id="btnFontToggle" type="button" class="min-h-[34px] px-2.5 py-1 text-xs font-bold rounded-full btn-3d-light" title="Perbesar / perkecil teks">
           A+
         </button>
+        <button id="btnBackToHome" type="button" class="hidden min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full btn-3d-light">
+          <i data-lucide="home" class="w-3.5 h-3.5 text-stone-600"></i>
+          <span>Beranda</span>
+        </button>
         <button id="btnBackToGate" type="button" class="hidden min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full btn-3d-light">
           <i data-lucide="log-out" class="w-3.5 h-3.5 text-stone-600"></i>
-          <span>Ganti ID</span>
+          <span>Keluar</span>
         </button>
         <button id="btnLolosJob" type="button" class="hidden min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1 text-xs font-bold rounded-full btn-3d-emerald">
           <i data-lucide="award" class="w-3.5 h-3.5"></i>
-          <span id="btnLolosJobLabel">Lolos Job</span>
+          <span id="btnLolosJobLabel">Lapor Lolos Job</span>
         </button>
       </div>
     </div>
@@ -289,28 +409,72 @@
             Buat ID &amp; PIN terlebih dahulu agar data tersimpan aman dan bisa dilanjutkan atau direvisi kapan saja.
           </p>
 
-          <!-- 2 KARTU AKSI 3D BERDAMPINGAN -->
-          <div class="grid grid-cols-2 gap-3 mt-4">
-            <button id="gateTabNew" type="button" class="text-left p-3.5 rounded-2xl card-3d-red">
-              <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center mb-2">
-                <i data-lucide="user-plus" class="w-4 h-4 text-white"></i>
-              </div>
-              <div class="text-xs sm:text-sm font-extrabold leading-tight">Mulai Isi Baru</div>
-              <div class="text-[10.5px] text-red-100 mt-0.5 leading-snug">Buat ID &amp; PIN instan</div>
-            </button>
-
-            <button id="gateTabResume" type="button" class="text-left p-3.5 rounded-2xl card-3d-light">
-              <div class="w-9 h-9 rounded-xl bg-stone-100 flex items-center justify-center mb-2">
-                <i data-lucide="key-round" class="w-4 h-4 text-stone-700"></i>
-              </div>
-              <div class="text-xs sm:text-sm font-extrabold leading-tight">Lanjut / Revisi</div>
-              <div class="text-[10.5px] text-stone-500 mt-0.5 leading-snug">Masuk pakai ID &amp; PIN</div>
-            </button>
-          </div>
         </div>
 
-        <!-- PANEL: MULAI ISI BARU -->
-        <div id="gatePanelNew" class="p-4 sm:p-6 space-y-4">
+        <!-- =================================================================== -->
+        <!-- HALAMAN DEPAN: HANYA 2 TOMBOL BESAR (RAMAH SENTUHAN JARI DI HP)     -->
+        <!-- =================================================================== -->
+        <div id="gateLanding" class="p-4 sm:p-6 space-y-3">
+          <button id="btnGateLogin" type="button" class="w-full min-h-[60px] px-5 py-4 rounded-2xl card-3d-red flex items-center justify-between gap-3 text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="key-round" class="w-5 h-5 text-white"></i>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm sm:text-base font-extrabold leading-tight">Masuk (Sudah Punya ID)</span>
+                <span class="block text-[11px] text-red-100 mt-0.5 leading-snug">Lanjut isi CV, revisi, lapor wawancara</span>
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-white shrink-0"></i>
+          </button>
+
+          <button id="btnGateRegister" type="button" class="w-full min-h-[60px] px-5 py-4 rounded-2xl card-3d-light flex items-center justify-between gap-3 text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
+                <i data-lucide="user-plus" class="w-5 h-5 text-[#c81e1e]"></i>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm sm:text-base font-extrabold leading-tight text-stone-900">Daftar Baru (Belum Punya ID)</span>
+                <span class="block text-[11px] text-stone-500 mt-0.5 leading-snug">Isi formulir CV baru &amp; dapatkan ID + PIN</span>
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400 shrink-0"></i>
+          </button>
+        </div>
+
+        <!-- PANEL: FORM LOGIN (ID SISWA + PIN 6 DIGIT) -->
+        <div id="gatePanelLogin" class="hidden p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-stone-900">Masuk ke Portal Siswa</h3>
+            <button type="button" data-gate-back class="text-xs font-bold text-stone-500 hover:text-[#c81e1e]">← Kembali</button>
+          </div>
+          <div class="p-4 rounded-[22px] bg-[#fdf7f5] border border-[#f2e4df] space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="flat-label mb-1">ID Siswa <span class="text-[#c81e1e]">*</span></label>
+                <input id="resumeStudentId" type="text" placeholder="Contoh: SIS-202612-0001" class="gate-input font-mono uppercase" autocomplete="off" autocapitalize="characters" />
+              </div>
+              <div>
+                <label class="flat-label mb-1">PIN Akses (6 Digit) <span class="text-[#c81e1e]">*</span></label>
+                <input id="resumePin" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit angka" class="gate-input font-mono" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <p id="gateResumeError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+          <button id="btnResumeSubmit" type="button" class="w-full py-3 pl-5 pr-3 rounded-full btn-3d-dark font-bold text-sm flex items-center justify-between gap-2">
+            <span id="btnResumeLabel">Masuk &amp; Buka Beranda Siswa</span>
+            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="unlock" class="w-4 h-4"></i>
+            </span>
+          </button>
+        </div>
+
+        <!-- PANEL: DAFTAR BARU (FORMULIR PENDAFTARAN) -->
+        <div id="gatePanelNew" class="hidden p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-stone-900">Daftar Baru — Data Awal</h3>
+            <button type="button" data-gate-back class="text-xs font-bold text-stone-500 hover:text-[#c81e1e]">← Kembali</button>
+          </div>
           <div class="p-4 rounded-[22px] bg-[#fdf7f5] border border-[#f2e4df] space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
@@ -393,35 +557,13 @@
           </div>
 
           <button id="btnProceedToForm" type="button" class="w-full py-2.5 pl-5 pr-2.5 rounded-full btn-3d-red font-bold text-sm flex items-center justify-between gap-2">
-            <span>Sudah Saya Simpan — Lanjut Langkah 1</span>
+            <span>Sudah Saya Simpan — Buka Beranda Siswa</span>
             <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </span>
           </button>
         </div>
 
-        <!-- PANEL: LANJUT / REVISI -->
-        <div id="gatePanelResume" class="hidden p-4 sm:p-6 space-y-4">
-          <div class="p-4 rounded-[22px] bg-[#fdf7f5] border border-[#f2e4df] space-y-3.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="flat-label mb-1">ID Siswa <span class="text-[#c81e1e]">*</span></label>
-                <input id="resumeStudentId" type="text" placeholder="Contoh: SIS-202612-0001" class="gate-input font-mono uppercase" autocomplete="off" />
-              </div>
-              <div>
-                <label class="flat-label mb-1">PIN Akses (6 Digit) <span class="text-[#c81e1e]">*</span></label>
-                <input id="resumePin" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit angka" class="gate-input font-mono" autocomplete="off" />
-              </div>
-            </div>
-          </div>
-          <p id="gateResumeError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
-          <button id="btnResumeSubmit" type="button" class="w-full py-2.5 pl-5 pr-2.5 rounded-full btn-3d-dark font-bold text-sm flex items-center justify-between gap-2">
-            <span id="btnResumeLabel">Masuk &amp; Lanjutkan Pengisian</span>
-            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-              <i data-lucide="unlock" class="w-4 h-4"></i>
-            </span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -488,6 +630,198 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- SCREEN 1B: BERANDA SISWA (TAMPIL SETELAH LOGIN PAKAI ID + PIN)       -->
+    <!-- =================================================================== -->
+    <section id="homeView" class="hidden max-w-2xl mx-auto space-y-4">
+
+      <!-- RINGKASAN STATUS SISWA -->
+      <div id="homeHero" class="bg-white rounded-[28px] border border-[#f0e4e0] p-5 shadow-[0_12px_36px_rgba(24,24,27,0.06)]">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ec] text-[#c81e1e] text-[10px] font-extrabold">
+              <i data-lucide="layout-dashboard" class="w-3 h-3"></i>
+              BERANDA SISWA
+            </span>
+            <h2 id="homeName" class="text-lg sm:text-xl font-extrabold text-stone-900 mt-2 break-words">NAMA SISWA</h2>
+            <p class="text-[11px] sm:text-xs text-stone-500 font-mono mt-1 break-words">
+              <span id="homeId">-</span> · Kelas <span id="homeKelas">-</span>
+            </p>
+          </div>
+          <span id="homeStatusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300 shrink-0">DRAFT</span>
+        </div>
+        <p id="homeHint" class="text-[11px] sm:text-xs text-stone-500 mt-3 leading-relaxed">
+          Pilih menu di bawah ini. Semua data kamu tersimpan aman dan bisa dibuka kembali kapan saja.
+        </p>
+      </div>
+
+      <!-- KARTU MENU -->
+      <div id="homeCards" class="grid grid-cols-1 gap-3">
+
+        <button id="btnHomeCv" type="button" class="w-full p-4 rounded-2xl card-3d-red flex items-center justify-between gap-3 text-left">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+              <i data-lucide="file-pen-line" class="w-5 h-5 text-white"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-extrabold leading-tight">Isi / Perbaiki CV</span>
+              <span class="block text-[11px] text-red-100 mt-0.5 leading-snug">Lengkapi atau perbaiki biodata CV 9 langkah</span>
+            </span>
+          </span>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-white shrink-0"></i>
+        </button>
+
+        <button id="btnHomeInterview" type="button" class="w-full p-4 rounded-2xl card-3d-light flex items-center justify-between gap-3 text-left">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center shrink-0">
+              <i data-lucide="messages-square" class="w-5 h-5 text-emerald-700"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-extrabold leading-tight text-stone-900">Lapor Hasil Wawancara</span>
+              <span class="block text-[11px] text-stone-500 mt-0.5 leading-snug">Lolos Job atau Belum Lolos + riwayat wawancara</span>
+            </span>
+          </span>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400 shrink-0"></i>
+        </button>
+
+        <button id="btnHomeProgress" type="button" class="w-full p-4 rounded-2xl card-3d-light flex items-center justify-between gap-3 text-left">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0">
+              <i data-lucide="plane" class="w-5 h-5 text-indigo-700"></i>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-sm font-extrabold leading-tight text-stone-900">Progres Keberangkatan</span>
+              <span id="homeProgressSub" class="block text-[11px] text-stone-500 mt-0.5 leading-snug">Kontrak, Paspor/MCU, COE, EPMI/Visa, Jadwal Terbang</span>
+            </span>
+          </span>
+          <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400 shrink-0"></i>
+        </button>
+
+        <!-- KARTU 4 (Naskah Latihan Wawancara) HANYA DIBUAT DI DOM JIKA state.aiEnabled === true -->
+      </div>
+
+      <!-- PANEL: LAPOR HASIL WAWANCARA -->
+      <div id="panelInterview" class="hidden bg-white rounded-[26px] border border-[#f0e4e0] p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-stone-900">Lapor Hasil Wawancara</h3>
+          <button type="button" data-home-close class="text-xs font-bold text-stone-500 hover:text-[#c81e1e]">Tutup</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnModeLolos" type="button" class="chip justify-center text-center font-extrabold">Lolos Job</button>
+          <button id="btnModeBelum" type="button" class="chip justify-center text-center font-extrabold">Belum Lolos</button>
+        </div>
+
+        <!-- FORM LOLOS JOB -->
+        <div id="formLolosJob" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="flat-label mb-1">Nama Perusahaan Jepang</label>
+              <input id="lolosCompany" type="text" placeholder="Contoh: K.K. SAKURA FOODS" class="gate-input uppercase" autocomplete="off" />
+            </div>
+            <div>
+              <label class="flat-label mb-1">Bidang Job Diterima</label>
+              <input id="lolosField" type="text" placeholder="Contoh: PENGOLAHAN MAKANAN" class="gate-input uppercase" autocomplete="off" />
+            </div>
+            <div>
+              <label class="flat-label mb-1">Penempatan / Prefektur</label>
+              <input id="lolosPrefektur" type="text" placeholder="Contoh: AICHI" class="gate-input uppercase" autocomplete="off" />
+            </div>
+            <div>
+              <label class="flat-label mb-1">Tanggal Lolos</label>
+              <input id="lolosTanggal" type="date" class="gate-input" />
+            </div>
+          </div>
+          <p id="lolosError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+          <button id="btnConfirmLolos" type="button" class="w-full py-3 rounded-full btn-3d-emerald text-sm font-bold">
+            Simpan Status Lolos Job
+          </button>
+        </div>
+
+        <!-- FORM BELUM LOLOS -->
+        <div id="formBelumLolos" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="flat-label mb-1">Tanggal Wawancara</label>
+              <input id="belumTanggal" type="date" class="gate-input" />
+            </div>
+            <div>
+              <label class="flat-label mb-1">Bidang / Perusahaan</label>
+              <input id="belumPerusahaan" type="text" placeholder="Contoh: K.K. SAKURA FOODS" class="gate-input uppercase" autocomplete="off" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="flat-label mb-1">Catatan Singkat</label>
+              <textarea id="belumCatatan" rows="2" placeholder="Contoh: bahasa Jepang masih perlu ditingkatkan" class="hanil-input uppercase mt-1"></textarea>
+            </div>
+          </div>
+          <p id="belumError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+          <button id="btnConfirmBelum" type="button" class="w-full py-3 rounded-full btn-3d-dark text-sm font-bold">
+            Simpan Riwayat Wawancara
+          </button>
+        </div>
+
+        <!-- RIWAYAT WAWANCARA -->
+        <div class="pt-2 border-t border-stone-100">
+          <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 mb-2">Riwayat Wawancara Kamu</h4>
+          <div id="interviewHistoryList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- PANEL: PROGRES KEBERANGKATAN -->
+      <div id="panelProgress" class="hidden bg-white rounded-[26px] border border-[#f0e4e0] p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-stone-900">Progres Keberangkatan</h3>
+          <button type="button" data-home-close class="text-xs font-bold text-stone-500 hover:text-[#c81e1e]">Tutup</button>
+        </div>
+
+        <div id="progressLockedNote" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 flex items-start gap-2">
+          <i data-lucide="lock" class="w-4 h-4 mt-0.5 shrink-0"></i>
+          <span>Aktif setelah kamu dinyatakan Lolos Job.</span>
+        </div>
+
+        <div id="progressForm" class="space-y-3">
+          <div>
+            <label class="flat-label mb-1">Penempatan / Prefektur</label>
+            <input id="progPrefektur" type="text" placeholder="Contoh: AICHI" class="gate-input uppercase" autocomplete="off" />
+          </div>
+          <div id="progressStages" class="space-y-3"></div>
+          <p id="progressError" class="hidden text-xs font-semibold text-[#c81e1e] bg-red-50 border border-red-200 rounded-2xl px-3.5 py-2.5"></p>
+          <button id="btnSaveProgress" type="button" class="w-full py-3 rounded-full btn-3d-red text-sm font-bold">
+            Simpan Progres
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL: NASKAH LATIHAN WAWANCARA (hanya bila AI ON) -->
+      <div id="panelScript" class="hidden bg-white rounded-[26px] border border-[#f0e4e0] p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-stone-900">Naskah Latihan Wawancara</h3>
+            <p class="text-[11px] text-stone-500 mt-0.5">Level N5 / N4 / JFT-Basic A2 — tanpa perkenalan diri (Jikoushokai).</p>
+          </div>
+          <button type="button" data-home-close class="text-xs font-bold text-stone-500 hover:text-[#c81e1e] shrink-0">Tutup</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer">
+            <input id="chkShowRomaji" type="checkbox" checked class="w-4 h-4 rounded accent-[#c81e1e]" />
+            Tampilkan Romaji
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer">
+            <input id="chkShowArti" type="checkbox" checked class="w-4 h-4 rounded accent-[#c81e1e]" />
+            Tampilkan Arti Indonesia
+          </label>
+        </div>
+
+        <div id="scriptContent" class="space-y-3"></div>
+
+        <button id="btnPrintScript" type="button" class="w-full py-3 rounded-full btn-3d-dark text-sm font-bold inline-flex items-center justify-center gap-2 no-print">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="mt-8 pt-4 border-t border-[#ebd9d3]/70 text-center">
       <p class="text-[11px] font-semibold text-stone-500 tracking-wide">
@@ -514,40 +848,6 @@
         <button id="btnNext" type="button" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-full btn-3d-red text-xs sm:text-sm font-bold">
           <span id="btnNextLabel">Berikutnya</span>
           <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: LAPOR LOLOS JOB -->
-  <div id="lolosModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-[26px] max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-stone-200">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-            <i data-lucide="award" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-extrabold text-stone-900 text-base">Konfirmasi Lolos Job</h3>
-        </div>
-        <button id="closeLolosModal" type="button" class="p-1.5 rounded-full hover:bg-stone-100 text-stone-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-xs text-stone-600 mb-4 leading-relaxed">
-        Selamat! Jika belum tahu nama perusahaan atau belum tanda tangan kontrak, <strong>boleh dikosongkan dulu</strong>—kamu bisa masuk lagi kapan saja pakai ID &amp; PIN untuk melengkapi atau mengubahnya.
-      </p>
-      <div class="space-y-4">
-        <div>
-          <label class="flat-label">Nama Perusahaan Jepang <span class="text-stone-400 font-normal">(Opsional — bisa diisi nanti)</span></label>
-          <input id="lolosCompany" type="text" placeholder="Contoh: K.K. SAKURA FOODS" class="hanil-input uppercase" />
-        </div>
-        <div>
-          <label class="flat-label">Bidang Job Diterima <span class="text-stone-400 font-normal">(Opsional — bisa diisi nanti)</span></label>
-          <input id="lolosField" type="text" placeholder="Contoh: PENGOLAHAN MAKANAN" class="hanil-input uppercase" />
-        </div>
-        <p id="lolosError" class="hidden text-xs font-semibold text-[#c81e1e]"></p>
-        <button id="btnConfirmLolos" type="button" class="w-full py-3 rounded-full btn-3d-emerald text-sm font-bold">
-          Simpan Status Lolos Job
         </button>
       </div>
     </div>
@@ -792,6 +1092,143 @@
       ]
     };
 
+    // =========================================================================
+    // 2B. 4 DROPDOWN MULTI-PILIH (HOBI, MAPEL FAVORIT, MAKANAN DISUKAI, ALERGI)
+    // =========================================================================
+    const MULTI_SELECT_DICTS = {
+      hobi: {
+        idCol: 'hobi_id', jpCol: 'hobi_jp',
+        items: [
+          { id: 'BERMAIN SEPAK BOLA', jp: 'サッカー' },
+          { id: 'BERMAIN FUTSAL', jp: 'フットサル' },
+          { id: 'BERMAIN BASKET', jp: 'バスケットボール' },
+          { id: 'BERMAIN VOLI', jp: 'バレーボール' },
+          { id: 'BERMAIN BADMINTON', jp: 'バドミントン' },
+          { id: 'JOGING', jp: 'ジョギング' },
+          { id: 'BERSEPEDA', jp: 'サイクリング' },
+          { id: 'BEROLAHRAGA UMUM', jp: 'スポーツ全般' },
+          { id: 'MENONTON FILM', jp: '映画鑑賞' },
+          { id: 'MENDENGARKAN MUSIK', jp: '音楽鑑賞' },
+          { id: 'MEMBACA BUKU', jp: '読書' },
+          { id: 'BERMAIN ALAT MUSIK', jp: '楽器演奏' },
+          { id: 'BERMAIN GITAR', jp: 'ギターを弾く' },
+          { id: 'BERNYANYI', jp: '歌うこと' },
+          { id: 'BERMAIN GAME', jp: 'ゲーム' },
+          { id: 'FOTOGRAFI', jp: '写真撮影' },
+          { id: 'TRAVELING / JALAN-JALAN', jp: '旅行' },
+          { id: 'MEMASAK', jp: '料理' },
+          { id: 'KEGIATAN KOMUNITAS / ORGANISASI', jp: 'サークル活動' },
+          { id: 'MEMANCING', jp: '釣り' },
+          { id: 'BELAJAR BAHASA JEPANG', jp: '日本語の勉強' },
+          { id: 'MENGOTAK-ATIK MESIN / OTOMOTIF', jp: '機械いじり / 整備' }
+        ]
+      },
+      mapel: {
+        idCol: 'mapel_favorit_id', jpCol: 'mapel_favorit_jp',
+        items: [
+          { id: 'MATEMATIKA', jp: '数学' },
+          { id: 'BAHASA JEPANG', jp: '日本語' },
+          { id: 'BAHASA INGGRIS', jp: '英語' },
+          { id: 'BAHASA INDONESIA', jp: 'インドネシア語' },
+          { id: 'OLAHRAGA / PENJAS', jp: '体育' },
+          { id: 'IPA / SAINS', jp: '理科' },
+          { id: 'FISIKA', jp: '物理' },
+          { id: 'KIMIA', jp: '化学' },
+          { id: 'BIOLOGI', jp: '生物' },
+          { id: 'IPS / ILMU SOSIAL', jp: '社会' },
+          { id: 'SEJARAH', jp: '歴史' },
+          { id: 'GEOGRAFI', jp: '地理' },
+          { id: 'EKONOMI / AKUNTANSI', jp: '経済・会計' },
+          { id: 'KOMPUTER / TIK', jp: '情報・コンピュータ' },
+          { id: 'TEKNIK MESIN / OTOMOTIF', jp: '機械・自動車整備' },
+          { id: 'TEKNIK LISTRIK / ELEKTRONIKA', jp: '電気・電子工学' },
+          { id: 'TATA BOGA / MEMASAK', jp: '調理・家庭科' },
+          { id: 'PERTANIAN / PETERNAKAN', jp: '農業・畜産' },
+          { id: 'SENI BUDAYA / MUSIK', jp: '美術・音楽' }
+        ]
+      },
+      makanan: {
+        idCol: 'makanan_disukai_id', jpCol: 'makanan_disukai_jp',
+        items: [
+          { id: 'NASI GORENG', jp: 'ナシゴレン' },
+          { id: 'MIE GORENG / MIE AYAM', jp: 'ミーゴレン・ミーアヤム' },
+          { id: 'SATE AYAM', jp: 'サテ（焼き鳥）' },
+          { id: 'BAKSO', jp: 'バクソ（肉団子スープ）' },
+          { id: 'RENDANG', jp: 'ルンダン' },
+          { id: 'AYAM GORENG', jp: 'フライドチキン' },
+          { id: 'SOTO', jp: 'ソト（インドネシア風スープ）' },
+          { id: 'MASAKAN IKAN / SEAFOOD', jp: '魚料理・シーフード' },
+          { id: 'SAYURAN / GADO-GADO', jp: '野菜料理・ガドガド' },
+          { id: 'RAMEN', jp: 'ラーメン' },
+          { id: 'SUSHI', jp: '寿司' },
+          { id: 'KARI JEPANG', jp: 'カレーライス' },
+          { id: 'UDON / SOBA', jp: 'うどん・そば' },
+          { id: 'TEMPURA', jp: '天ぷら' },
+          { id: 'TAKOYAKI', jp: 'たこ焼き' },
+          { id: 'DAGING SAPI / GYUDON', jp: '牛肉料理・牛丼' },
+          { id: 'ROTI / KUE', jp: 'パン・ケーキ' },
+          { id: 'BUAH-BUAHAN', jp: '果物' }
+        ]
+      },
+      alergi: {
+        idCol: 'makanan_alergi_id', jpCol: 'makanan_alergi_jp',
+        exclusiveId: 'TIDAK ADA ALERGI',
+        items: [
+          { id: 'TIDAK ADA ALERGI', jp: 'アレルギーなし' },
+          { id: 'UDANG', jp: 'エビ' },
+          { id: 'KEPITING', jp: 'カニ' },
+          { id: 'KERANG / SEAFOOD LAINNYA', jp: '貝類・魚介類' },
+          { id: 'IKAN', jp: '魚' },
+          { id: 'TELUR', jp: '卵' },
+          { id: 'SUSU SAPI / PRODUK SUSU', jp: '乳製品（牛乳）' },
+          { id: 'KACANG TANAH', jp: '落花生（ピーナッツ）' },
+          { id: 'KACANG KEDELAI / TAHU / TEMPE', jp: '大豆' },
+          { id: 'GANDUM / TERIGU', jp: '小麦' },
+          { id: 'SOBA (MIE SOBA)', jp: 'そば' },
+          { id: 'DAGING AYAM', jp: '鶏肉' },
+          { id: 'DAGING SAPI', jp: '牛肉' },
+          { id: 'MAKANAN PEDAS', jp: '辛い食べ物' }
+        ]
+      }
+    };
+
+    // Pasangan kolom esai (ID <-> JP) — sama persis dengan ESSAY_ID_JP_PAIRS_ di GAS
+    const ESSAY_PAIRS = [
+      ['kerja_1_deskripsi_id', 'kerja_1_deskripsi_jp'],
+      ['kerja_2_deskripsi_id', 'kerja_2_deskripsi_jp'],
+      ['kerja_3_deskripsi_id', 'kerja_3_deskripsi_jp'],
+      ['kerja_4_deskripsi_id', 'kerja_4_deskripsi_jp'],
+      ['kerja_5_deskripsi_id', 'kerja_5_deskripsi_jp'],
+      ['kerja_1_alasan_berhenti_id', 'kerja_1_alasan_berhenti_jp'],
+      ['kerja_2_alasan_berhenti_id', 'kerja_2_alasan_berhenti_jp'],
+      ['kerja_3_alasan_berhenti_id', 'kerja_3_alasan_berhenti_jp'],
+      ['kerja_4_alasan_berhenti_id', 'kerja_4_alasan_berhenti_jp'],
+      ['kerja_5_alasan_berhenti_id', 'kerja_5_alasan_berhenti_jp'],
+      ['gj_alasan_pulang_id', 'gj_alasan_pulang_jp'],
+      ['kelebihan_id', 'kelebihan_jp'],
+      ['kekurangan_id', 'kekurangan_jp'],
+      ['mokuteki_id', 'mokuteki_jp'],
+      ['alasan_selain_kerja_id', 'alasan_selain_kerja_jp'],
+      ['jiko_pr_id', 'jiko_pr_jp'],
+      ['keahlian_khusus_id', 'keahlian_khusus_jp'],
+      ['rencana_pulang_id', 'rencana_pulang_jp']
+    ];
+
+    const ESSAY_KEYS = ESSAY_PAIRS.map(p => p[0]);
+
+    function essayJpKeyOf(idKey) {
+      const found = ESSAY_PAIRS.find(p => p[0] === idKey);
+      return found ? found[1] : '';
+    }
+
+    function hasKanji(str) {
+      return /[\u4E00-\u9FFF]/.test(String(str || ''));
+    }
+    function hasKanaOnly(str) {
+      const s = String(str || '');
+      return /[\u3040-\u30FF]/.test(s) && !hasKanji(s);
+    }
+
     const STEPS = [
       { id: 1, short: 'Biodata', title: 'Identitas & Biodata', icon: 'user' },
       { id: 2, short: 'Alamat', title: 'Alamat KTP & Kontak', icon: 'map-pin' },
@@ -820,6 +1257,16 @@
       revision_notes: '',
       lolos_company: '',
       lolos_field: '',
+      lolos_prefektur: '',
+      lolos_tanggal: '',
+      // Portal Siswa V2
+      aiEnabled: false,
+      interviews: [],
+      departureProgress: {},
+      interviewScript: null,
+      interviewMode: 'lolos',
+      homePanel: '',
+      multiSel: { hobi: [], mapel: [], makanan: [], alergi: [] },
       wilayahManual: false,
       wilayahCache: { provinces: [], regencies: {}, districts: {}, villages: {} },
       wilayahIds: { prov: '', kab: '', kec: '' },
@@ -875,6 +1322,15 @@
       sswList: [{ bidang_id: '', bidang_other: '', tgl: '' }],
       familyList: [{ nama: '', hubungan_id: '', hubungan_other: '', usia: '', pekerjaan_id: '', pekerjaan_other: '', tinggal_id: 'TINGGAL BERSAMA' }]
     };
+
+    // Snapshot form kosong (untuk reset saat siswa keluar / ganti akun)
+    const INITIAL_FORM_SNAPSHOT = JSON.parse(JSON.stringify({
+      data: state.data,
+      jobs: state.jobs,
+      bahasaList: state.bahasaList,
+      sswList: state.sswList,
+      familyList: state.familyList
+    }));
 
     // =========================================================================
     // 4. HELPER NORMALISASI & UTILITAS
@@ -1121,38 +1577,116 @@
     // =========================================================================
     // 7. KOMPRESI & UPLOAD FILE KE GOOGLE DRIVE VIA WORKER
     // =========================================================================
+    // Fallback aman: baca file asli apa adanya via FileReader (untuk HEIC iPhone,
+    // screenshot Safari, atau saat canvas.toDataURL gagal/kosong).
+    function readOriginalFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.indexOf(',') !== -1 ? result.split(',')[1] : '';
+          if (!base64) {
+            reject(new Error('Berkas tidak dapat dibaca. Silakan pilih ulang file.'));
+            return;
+          }
+          let mime = String(file.type || '').trim();
+          if (!mime && result.indexOf('data:') === 0 && result.indexOf(';') !== -1) {
+            mime = result.slice(5, result.indexOf(';'));
+          }
+          const nameExt = (String(file.name || '').split('.').pop() || '').toLowerCase();
+          let ext = nameExt;
+          if (!ext) {
+            if (mime.indexOf('pdf') !== -1) ext = 'pdf';
+            else if (mime.indexOf('png') !== -1) ext = 'png';
+            else if (mime.indexOf('webp') !== -1) ext = 'webp';
+            else if (mime.indexOf('heic') !== -1 || mime.indexOf('heif') !== -1) ext = 'heic';
+            else ext = 'jpg';
+          }
+          resolve({ base64, mime: mime || 'application/octet-stream', ext });
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca berkas. Silakan pilih ulang file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
     function compressImageToBase64(file) {
       return new Promise((resolve, reject) => {
-        if (!file.type.startsWith('image/')) {
-          const reader = new FileReader();
-          reader.onload = () => resolve({
-            base64: String(reader.result).split(',')[1],
-            mime: file.type || 'application/pdf',
-            ext: (file.name.split('.').pop() || 'pdf').toLowerCase()
-          });
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
+        const isImage = String(file.type || '').toLowerCase().indexOf('image/') === 0;
+        if (!isImage) {
+          readOriginalFileAsBase64(file).then(resolve).catch(reject);
+          return;
+        }
+        // JANGAN PERNAH reject saat kompresi gagal: selalu fallback ke file asli
+        // agar upload foto asli, screenshot, maupun foto iPhone (HEIC) tetap jalan.
+        const fallbackToOriginal = () => {
+          readOriginalFileAsBase64(file).then(resolve).catch(reject);
+        };
+        let url = '';
+        try {
+          url = URL.createObjectURL(file);
+        } catch (_) {
+          fallbackToOriginal();
           return;
         }
         const img = new Image();
-        const url = URL.createObjectURL(file);
         img.onload = () => {
-          URL.revokeObjectURL(url);
-          const maxDim = 1400;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          try { URL.revokeObjectURL(url); } catch (_) {}
+          try {
+            const srcW = Number(img.naturalWidth || img.width || 0);
+            const srcH = Number(img.naturalHeight || img.height || 0);
+            if (!srcW || !srcH) { fallbackToOriginal(); return; }
+            const maxDim = 1400;
+            let w = srcW, h = srcH;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) { fallbackToOriginal(); return; }
+            ctx.drawImage(img, 0, 0, w, h);
+            let dataUrl = '';
+            try {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            } catch (_) {
+              dataUrl = '';
+            }
+            const base64 = (dataUrl && dataUrl.indexOf(',') !== -1) ? dataUrl.split(',')[1] : '';
+            if (!base64) { fallbackToOriginal(); return; }
+            resolve({ base64, mime: 'image/jpeg', ext: 'jpg' });
+          } catch (_) {
+            fallbackToOriginal();
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg', ext: 'jpg' });
         };
-        img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+        img.onerror = () => {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+          fallbackToOriginal(); // file asli tetap diupload, jangan gagal
+        };
         img.src = url;
       });
+    }
+
+    // Auto-Save Draft sebelum upload: pastikan siswa punya student_id & access_pin resmi dari GAS.
+    async function ensureStudentCredentialsForUpload() {
+      if (state.student_id && state.access_pin) return true;
+      const nama = up(state.data.nama_lengkap);
+      if (!nama) return false;
+      const res = await apiFetch('/api/student/save', {
+        method: 'POST',
+        body: JSON.stringify({
+          client_slug: CLIENT_SLUG,
+          payload: buildFullPayload('DRAFT')
+        })
+      });
+      if (!res.ok || !res.data || !res.data.student_id) {
+        throw new Error(res.error || 'Gagal menyimpan draf otomatis sebelum unggah berkas.');
+      }
+      state.student_id = res.data.student_id;
+      state.access_pin = res.data.access_pin;
+      state.status_form = res.data.status_form || 'DRAFT';
+      saveLocalBackup();
+      return true;
     }
 
     async function handleFileUpload(inputEl) {
@@ -1163,8 +1697,18 @@
       const statusEl = document.getElementById(`fstatus_${key}`);
       const noteEl = document.getElementById(`fnote_${key}`);
 
+      // 1) Cek kredensial di awal: bila belum punya ID & PIN, wajib isi Nama Lengkap dulu.
+      if (!state.student_id || !state.access_pin) {
+        if (!up(state.data.nama_lengkap)) {
+          showToast('Isi Nama Lengkap dulu di Langkah 1 sebelum mengunggah berkas.');
+          inputEl.value = '';
+          return;
+        }
+      }
+
       if (file.size > 8 * 1024 * 1024) {
         showToast('Ukuran file maksimal 8 MB.');
+        inputEl.value = '';
         return;
       }
       if (statusEl) {
@@ -1172,6 +1716,20 @@
         statusEl.className = 'text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full';
       }
       try {
+        // 2) Auto-save draft (status DRAFT) di belakang layar untuk memperoleh ID & PIN resmi
+        if (!state.student_id || !state.access_pin) {
+          if (noteEl) noteEl.textContent = 'Menyiapkan ID & PIN siswa (draf otomatis)...';
+          const ready = await ensureStudentCredentialsForUpload();
+          if (!ready) {
+            showToast('Isi Nama Lengkap dulu di Langkah 1 sebelum mengunggah berkas.');
+            if (statusEl) {
+              statusEl.textContent = 'BELUM';
+              statusEl.className = 'text-[10px] font-bold text-stone-400 bg-stone-100 px-2 py-0.5 rounded-full';
+            }
+            inputEl.value = '';
+            return;
+          }
+        }
         const prepared = await compressImageToBase64(file);
         const res = await apiFetch('/api/student/upload', {
           method: 'POST',
@@ -1201,11 +1759,16 @@
           throw new Error(res.error || 'Gagal mengunggah berkas.');
         }
       } catch (err) {
+        // 3) Tampilkan pesan error ASLI ke toast & noteEl, lalu reset input agar bisa coba lagi.
+        const errMsg = (err && err.message) ? err.message : 'Gagal mengunggah file. Coba lagi.';
         if (statusEl) {
           statusEl.textContent = 'GAGAL';
           statusEl.className = 'text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-full';
         }
-        showToast(err.message || 'Gagal mengunggah file. Coba lagi.');
+        if (noteEl) noteEl.textContent = errMsg;
+        showToast(errMsg);
+      } finally {
+        inputEl.value = '';
       }
     }
 
@@ -1412,7 +1975,18 @@
       putPair('persetujuan_keluarga', 'yaTidak', d.persetujuan_keluarga_id);
 
       // Profil Diri, Motivasi, Kesiapan & Hijab
-      p.hobi_id = up(d.hobi_id); p.kelebihan_id = up(d.kelebihan_id); p.kekurangan_id = up(d.kekurangan_id);
+      // 4 dropdown multi-pilih: gabung ", " untuk *_id dan "、" untuk *_jp
+      const putMulti = function(dictKey) {
+        const cfg = MULTI_SELECT_DICTS[dictKey];
+        const res = multiJoinedPayload(dictKey);
+        p[cfg.idCol] = res.id;
+        if (res.jp) p[cfg.jpCol] = res.jp;
+      };
+      putMulti('hobi');
+      putMulti('mapel');
+      putMulti('makanan');
+      putMulti('alergi');
+      p.kelebihan_id = up(d.kelebihan_id); p.kekurangan_id = up(d.kekurangan_id);
       p.mokuteki_id = up(d.mokuteki_id); p.alasan_selain_kerja_id = up(d.alasan_selain_kerja_id);
       p.jiko_pr_id = up(d.jiko_pr_id); p.keahlian_khusus_id = up(d.keahlian_khusus_id);
       p.hari_libur_id = up(d.hari_libur_id); p.keinginan_diterima_id = up(d.keinginan_diterima_id);
@@ -1420,9 +1994,6 @@
       p.harapan_gaji_bulanan = String(d.harapan_gaji_bulanan || '');
       p.harapan_tabungan_1thn = String(d.harapan_tabungan_1thn || '');
       p.rencana_pulang_id = up(d.rencana_pulang_id);
-      p.mapel_favorit_id = up(d.mapel_favorit_id);
-      p.makanan_disukai_id = up(d.makanan_disukai_id);
-      p.makanan_alergi_id = up(d.makanan_alergi_id);
       putPair('siap_shift_malam', 'kesiapan', d.siap_shift_malam_id);
       putPair('siap_lembur', 'kesiapan', d.siap_lembur_id);
       putPair('siap_babi_alkohol', 'kesiapan', d.siap_babi_alkohol_id);
@@ -1455,6 +2026,8 @@
         if (parsedNote && typeof parsedNote === 'object') {
           if (parsedNote.lapor_lolos_perusahaan) state.lolos_company = String(parsedNote.lapor_lolos_perusahaan);
           if (parsedNote.lapor_lolos_bidang) state.lolos_field = String(parsedNote.lapor_lolos_bidang);
+          if (parsedNote.lapor_lolos_prefektur) state.lolos_prefektur = String(parsedNote.lapor_lolos_prefektur);
+          if (parsedNote.lapor_lolos_tanggal) state.lolos_tanggal = String(parsedNote.lapor_lolos_tanggal);
         }
       } catch (_) {}
       if (row.nama_perusahaan_jepang) state.lolos_company = String(row.nama_perusahaan_jepang);
@@ -1483,6 +2056,19 @@
         'file_pasfoto_url','file_ktp_url','file_kk_url','file_ijazah_url','file_paspor_url','file_sim_url','file_senmonkyu_url'
       ];
       directKeys.forEach(k => { if (row[k] !== undefined && row[k] !== '') d[k] = String(row[k]); });
+
+      // Auto-route Kanji: bila kolom *_id kosong tapi *_jp terisi (pernah diketik siswa),
+      // tampilkan teks Kanji tersebut di kotak esai agar tetap terlihat saat revisi.
+      ESSAY_PAIRS.forEach(function(pair) {
+        const idKey = pair[0], jpKey = pair[1];
+        if (!String(d[idKey] || '').trim() && String(row[jpKey] || '').trim()) {
+          d[idKey] = String(row[jpKey]);
+        }
+      });
+
+      // 4 dropdown multi-pilih
+      hydrateMultiFromRow(row);
+
       if (row.tgl_lahir_thn && row.tgl_lahir_bln && row.tgl_lahir_tgl) {
         d.tgl_lahir_iso = `${row.tgl_lahir_thn}-${String(row.tgl_lahir_bln).padStart(2,'0')}-${String(row.tgl_lahir_tgl).padStart(2,'0')}`;
       }
@@ -1496,7 +2082,7 @@
             perusahaan: row[`kerja_${i}_perusahaan`] || '',
             bidang_id: row[`kerja_${i}_bidang_id`] || '', bidang_other: '',
             posisi_id: row[`kerja_${i}_posisi_id`] || '', posisi_other: '',
-            deskripsi_id: row[`kerja_${i}_deskripsi_id`] || '',
+            deskripsi_id: row[`kerja_${i}_deskripsi_id`] || row[`kerja_${i}_deskripsi_jp`] || '',
             gaji: row[`kerja_${i}_gaji`] || '',
             alasan_id: row[`kerja_${i}_alasan_berhenti_id`] || '', alasan_other: '',
             alamat: row[`kerja_${i}_alamat`] || ''
@@ -1751,6 +2337,129 @@
       `;
     }
 
+    // ---- Kotak ESAI TUNGGAL (Bahasa Indonesia) + deteksi Kanji / Hiragana ----
+    function fieldEssay(label, key, opts = {}) {
+      const val = state.data[key] ?? '';
+      const rows = opts.rows || 0;
+      const ctrl = rows > 1
+        ? `<textarea data-bind="${key}" data-essay="1" rows="${rows}" placeholder="${safeVal(opts.placeholder || '')}" class="hanil-input uppercase mt-1">${safeVal(val)}</textarea>`
+        : `<input type="text" data-bind="${key}" data-essay="1" value="${safeVal(val)}" placeholder="${safeVal(opts.placeholder || '')}" class="hanil-input uppercase" />`;
+      return `
+        <div class="${opts.span || 'sm:col-span-2'}" ${opts.condAttr ? `data-cond="${opts.condAttr}"` : ''}>
+          <label class="flat-label">${label}</label>
+          ${ctrl}
+          <p class="essay-note mt-1">Isi dengan Bahasa Indonesia (bagian Bahasa Jepang akan diterjemahkan Sensei/Editor).</p>
+          <div class="essay-hint" data-essay-hint="${key}"></div>
+        </div>
+      `;
+    }
+
+    function updateEssayHint(el) {
+      const key = el.dataset.bind;
+      const hint = document.querySelector(`[data-essay-hint="${key}"]`);
+      if (!hint) return;
+      const v = String(el.value || '');
+      if (hasKanji(v)) {
+        hint.className = 'essay-hint show kanji';
+        hint.textContent = 'Terdeteksi Bahasa Jepang (Kanji) — akan otomatis diarahkan ke kolom Bahasa Jepang untuk diperiksa Sensei.';
+      } else if (hasKanaOnly(v)) {
+        hint.className = 'essay-hint show kana';
+        hint.textContent = 'Mohon isi dengan Bahasa Indonesia saja agar terjemahan CV akurat.';
+      } else {
+        hint.className = 'essay-hint';
+        hint.textContent = '';
+      }
+    }
+
+    // ---- 4 DROPDOWN MULTI-PILIH (chips) + kotak LAINNYA manual ----
+    function fieldMultiSelect(dictKey, label, opts = {}) {
+      const cfg = MULTI_SELECT_DICTS[dictKey];
+      const selected = state.multiSel[dictKey] || [];
+      const otherVal = state.custom[cfg.idCol] || '';
+      const chips = cfg.items.map(it => `
+        <button type="button" data-chip="${dictKey}" data-chip-id="${safeVal(it.id)}"
+          class="chip ${selected.indexOf(it.id) !== -1 ? 'chip-active' : ''}">
+          <span>${it.id}</span>
+        </button>
+      `).join('');
+      return `
+        <div class="${opts.span || 'sm:col-span-2'}">
+          <label class="flat-label">${label}</label>
+          <div class="chip-box mt-1.5" data-chip-box="${dictKey}">${chips}</div>
+          <div class="mt-2">
+            <label class="text-[10.5px] font-bold uppercase tracking-wider text-stone-400">LAINNYA (ketik manual, pisahkan dengan koma)</label>
+            <input type="text" data-multi-other="${dictKey}" value="${safeVal(otherVal)}"
+              placeholder="Contoh: BERMAIN LAYANG-LAYANG" autocomplete="off"
+              class="hanil-input border-amber-500 bg-amber-50/70 px-2 rounded-t-lg uppercase mt-1" />
+          </div>
+          <p class="text-[11px] text-stone-400 mt-1">Boleh pilih lebih dari satu.</p>
+        </div>
+      `;
+    }
+
+    function getMultiSelection(dictKey) {
+      const cfg = MULTI_SELECT_DICTS[dictKey];
+      const ids = (state.multiSel[dictKey] || []).slice();
+      const otherRaw = String(state.custom[cfg.idCol] || '').trim();
+      const otherParts = otherRaw
+        ? otherRaw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean)
+        : [];
+      return { cfg: cfg, ids: ids, otherParts: otherParts, allIds: ids.concat(otherParts) };
+    }
+
+    function multiJoinedPayload(dictKey) {
+      const sel = getMultiSelection(dictKey);
+      const jpParts = [];
+      sel.ids.forEach(function(id) {
+        const found = sel.cfg.items.find(x => x.id === id);
+        if (found && found.jp) jpParts.push(found.jp);
+      });
+      return { id: sel.allIds.join(', '), jp: jpParts.join('、') };
+    }
+
+    function toggleChip(dictKey, chipId) {
+      const cfg = MULTI_SELECT_DICTS[dictKey];
+      let arr = (state.multiSel[dictKey] || []).slice();
+      const idx = arr.indexOf(chipId);
+      if (idx === -1) {
+        arr.push(chipId);
+        // Auto-eksklusif untuk alergi: pilih alergi lain -> lepas TIDAK ADA ALERGI
+        if (cfg.exclusiveId && chipId !== cfg.exclusiveId) {
+          arr = arr.filter(x => x !== cfg.exclusiveId);
+        }
+        // Pilih TIDAK ADA ALERGI -> kosongkan alergi lain
+        if (cfg.exclusiveId && chipId === cfg.exclusiveId) {
+          arr = [cfg.exclusiveId];
+        }
+      } else {
+        arr.splice(idx, 1);
+      }
+      state.multiSel[dictKey] = arr;
+      // sinkronkan tampilan chip
+      document.querySelectorAll(`[data-chip="${dictKey}"]`).forEach(btn => {
+        const on = arr.indexOf(btn.dataset.chipId) !== -1;
+        btn.classList.toggle('chip-active', on);
+      });
+      state.data[cfg.idCol] = multiJoinedPayload(dictKey).id;
+    }
+
+    function hydrateMultiFromRow(row) {
+      Object.keys(MULTI_SELECT_DICTS).forEach(function(dictKey) {
+        const cfg = MULTI_SELECT_DICTS[dictKey];
+        const raw = String(row[cfg.idCol] || '').trim();
+        const parts = raw ? raw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean) : [];
+        const matched = [];
+        const others = [];
+        parts.forEach(function(p) {
+          const found = cfg.items.find(x => x.id === p);
+          if (found) matched.push(found.id);
+          else others.push(p);
+        });
+        state.multiSel[dictKey] = matched;
+        state.custom[cfg.idCol] = others.join(', ');
+      });
+    }
+
     function fileUploadCard(label, key, accept = 'image/*,.pdf', note = 'JPG, PNG, atau PDF') {
       const uploaded = state.data[key];
       return `
@@ -1908,7 +2617,9 @@
             </div>
             <div class="sm:col-span-2">
               <label class="flat-label">Deskripsi Tugas Pekerjaan</label>
-              <textarea data-job="${idx}" data-jf="deskripsi_id" rows="2" placeholder="Jelaskan tugas harian singkat..." class="hanil-input uppercase mt-1">${safeVal(job.deskripsi_id)}</textarea>
+              <textarea data-job="${idx}" data-jf="deskripsi_id" data-essay-job="${idx}" rows="2" placeholder="Jelaskan tugas harian singkat..." class="hanil-input uppercase mt-1">${safeVal(job.deskripsi_id)}</textarea>
+              <p class="essay-note mt-1">Isi dengan Bahasa Indonesia (bagian Bahasa Jepang akan diterjemahkan Sensei/Editor).</p>
+              <div class="essay-hint" data-essay-job-hint="${idx}"></div>
             </div>
             <div>
               <label class="flat-label">Alasan Berhenti</label>
@@ -1947,8 +2658,27 @@
             const w = document.getElementById(el.dataset.jobOtherTarget);
             if (w) w.classList.toggle('hidden', el.value !== 'LAINNYA');
           }
+          if (el.dataset.essayJob !== undefined) updateJobEssayHint(el);
         });
       });
+      box.querySelectorAll('[data-essay-job]').forEach(el => updateJobEssayHint(el));
+    }
+
+    function updateJobEssayHint(el) {
+      const idx = el.dataset.essayJob;
+      const hint = document.querySelector(`[data-essay-job-hint="${idx}"]`);
+      if (!hint) return;
+      const v = String(el.value || '');
+      if (hasKanji(v)) {
+        hint.className = 'essay-hint show kanji';
+        hint.textContent = 'Terdeteksi Bahasa Jepang (Kanji) — akan otomatis diarahkan ke kolom Bahasa Jepang untuk diperiksa Sensei.';
+      } else if (hasKanaOnly(v)) {
+        hint.className = 'essay-hint show kana';
+        hint.textContent = 'Mohon isi dengan Bahasa Indonesia saja agar terjemahan CV akurat.';
+      } else {
+        hint.className = 'essay-hint';
+        hint.textContent = '';
+      }
     }
 
     function renderCertLists() {
@@ -2096,6 +2826,8 @@
           // Toggle input manual LAINNYA secara in-place
           const otherWrap = root.querySelector(`[data-other-for="${key}"]`);
           if (otherWrap) otherWrap.classList.toggle('hidden', el.value !== 'LAINNYA');
+          // Deteksi Kanji / Hiragana pada kotak esai
+          if (el.dataset.essay) updateEssayHint(el);
           // Update conditional in-place
           syncConditionals();
           // Update kalkulasi otomatis tanpa re-render
@@ -2122,6 +2854,21 @@
       root.querySelectorAll('[data-filekey]').forEach(el => {
         el.addEventListener('change', () => handleFileUpload(el));
       });
+      // 4 dropdown multi-pilih: klik chip untuk memilih / melepas
+      root.querySelectorAll('[data-chip]').forEach(btn => {
+        btn.addEventListener('click', () => toggleChip(btn.dataset.chip, btn.dataset.chipId));
+      });
+      // kotak LAINNYA manual untuk multi-pilih
+      root.querySelectorAll('[data-multi-other]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const dictKey = inp.dataset.multiOther;
+          const cfg = MULTI_SELECT_DICTS[dictKey];
+          state.custom[cfg.idCol] = inp.value;
+          state.data[cfg.idCol] = multiJoinedPayload(dictKey).id;
+        });
+      });
+      // tampilkan hint Kanji/Hiragana dari nilai yang sudah terisi (mis. saat revisi)
+      root.querySelectorAll('[data-essay]').forEach(el => updateEssayHint(el));
     }
 
     // =========================================================================
@@ -2156,16 +2903,20 @@
 
     function renderScreen() {
       const isGate = state.screen === 'gate';
+      const isHome = state.screen === 'home';
       const isForm = state.screen === 'form';
       const isDone = state.screen === 'submitted';
+      const loggedIn = Boolean(state.student_id);
 
       document.getElementById('gateView').classList.toggle('hidden', !isGate);
+      document.getElementById('homeView').classList.toggle('hidden', !isHome);
       document.getElementById('formView').classList.toggle('hidden', !isForm);
       document.getElementById('submittedView').classList.toggle('hidden', !isDone);
-      document.getElementById('formSubBar').classList.toggle('hidden', !isForm);
+      document.getElementById('formSubBar').classList.toggle('hidden', !(isForm || isHome));
       document.getElementById('bottomNav').classList.toggle('hidden', !isForm);
-      document.getElementById('btnBackToGate').classList.toggle('hidden', isGate);
-      document.getElementById('btnLolosJob').classList.toggle('hidden', isGate);
+      document.getElementById('btnBackToGate').classList.toggle('hidden', isGate || !loggedIn);
+      document.getElementById('btnBackToHome').classList.toggle('hidden', !(loggedIn && !isGate && !isHome));
+      document.getElementById('btnLolosJob').classList.toggle('hidden', isGate || !loggedIn);
       document.getElementById('statusBadge').classList.toggle('hidden', isGate);
 
       if (!isGate) {
@@ -2175,8 +2926,258 @@
         document.getElementById('donePinText').textContent = state.access_pin || '-';
         updateStatusBadge();
       }
+      if (isHome) renderHome();
       if (isForm) renderStep();
       lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 11B. BERANDA SISWA V2 (LAPOR WAWANCARA, PROGRES KEBERANGKATAN, NASKAH)
+    // =========================================================================
+    const PROGRESS_STAGES = [
+      { key: 'ttd_kontrak', label: 'Tanda Tangan Kontrak', statusCol: 'status_ttd_kontrak', dateCol: 'tgl_ttd_kontrak' },
+      { key: 'paspor_mcu', label: 'Persiapan & Pembuatan Paspor + MCU', statusCol: 'status_paspor_mcu', dateCol: 'tgl_paspor_mcu' },
+      { key: 'coe', label: 'Pengajuan & Turunnya COE', statusCol: 'status_coe', dateCol: 'tgl_coe' },
+      { key: 'epmi_visa', label: 'Penyiapan Data EPMI/KTKLN & Visa', statusCol: 'status_epmi_visa', dateCol: 'tgl_epmi_visa' },
+      { key: 'terbang', label: 'Jadwal Terbang ke Jepang', statusCol: 'status_terbang', dateCol: 'tgl_terbang' }
+    ];
+
+    function statusBadgeClass(status) {
+      const map = {
+        DRAFT: 'bg-amber-100 text-amber-800 border-amber-300',
+        SUBMITTED: 'bg-sky-100 text-sky-800 border-sky-300',
+        NEED_REVISION: 'bg-red-100 text-red-800 border-red-300',
+        APPROVED: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+        MENUNGGU_KONFIRMASI_LOLOS: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        KONFIRMASI_LOLOS: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        LOLOS_JOB: 'bg-emerald-600 text-white border-emerald-700'
+      };
+      return map[status] || map.DRAFT;
+    }
+
+    function isHiredNow() {
+      const st = String(state.status_form || '').toUpperCase();
+      if (st === 'KONFIRMASI_LOLOS' || st === 'LOLOS_JOB') return true;
+      const p = state.departureProgress || {};
+      return Boolean(p.status_ttd_kontrak || p.status_paspor_mcu || p.status_coe || p.status_epmi_visa || p.status_terbang);
+    }
+
+    function ensureScriptCard() {
+      const cards = document.getElementById('homeCards');
+      if (!cards) return;
+      const existing = document.getElementById('btnHomeScript');
+      if (state.aiEnabled) {
+        if (!existing) {
+          const btn = document.createElement('button');
+          btn.id = 'btnHomeScript';
+          btn.type = 'button';
+          btn.className = 'w-full p-4 rounded-2xl card-3d-light flex items-center justify-between gap-3 text-left';
+          btn.innerHTML = `
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="w-11 h-11 rounded-xl bg-violet-50 flex items-center justify-center shrink-0">
+                <i data-lucide="scroll-text" class="w-5 h-5 text-violet-700"></i>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-extrabold leading-tight text-stone-900">Naskah Latihan Wawancara</span>
+                <span class="block text-[11px] text-stone-500 mt-0.5 leading-snug">Level N5/N4/JFT-Basic A2 — siap dicetak jadi PDF</span>
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400 shrink-0"></i>
+          `;
+          cards.appendChild(btn);
+          btn.addEventListener('click', () => toggleHomePanel('script'));
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    }
+
+    function toggleHomePanel(name) {
+      state.homePanel = (state.homePanel === name) ? '' : name;
+      syncHomePanels();
+      if (state.homePanel === 'script') {
+        if (!state.aiEnabled) {
+          state.homePanel = '';
+          syncHomePanels();
+          return;
+        }
+        const cur = state.interviewScript;
+        if (!cur || !Array.isArray(cur.items) || !cur.items.length) {
+          fetchInterviewScript();
+        } else {
+          renderScriptPanel();
+        }
+      }
+      const ids = { interview: 'panelInterview', progress: 'panelProgress', script: 'panelScript' };
+      const el = state.homePanel ? document.getElementById(ids[state.homePanel]) : null;
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function syncHomePanels() {
+      document.getElementById('panelInterview').classList.toggle('hidden', state.homePanel !== 'interview');
+      document.getElementById('panelProgress').classList.toggle('hidden', state.homePanel !== 'progress');
+      document.getElementById('panelScript').classList.toggle('hidden', state.homePanel !== 'script');
+    }
+
+    function renderHome() {
+      document.getElementById('homeName').textContent = up(state.data.nama_lengkap) || '(TANPA NAMA)';
+      document.getElementById('homeId').textContent = state.student_id || '-';
+      document.getElementById('homeKelas').textContent = up(state.data.kelas_jft) || '-';
+
+      const badge = document.getElementById('homeStatusBadge');
+      badge.className = `inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold border shrink-0 ${statusBadgeClass(state.status_form)}`;
+      badge.textContent = String(state.status_form || 'DRAFT').replace(/_/g, ' ');
+
+      const hint = document.getElementById('homeHint');
+      if (state.status_form === 'NEED_REVISION') {
+        hint.textContent = 'Ada catatan revisi dari Sensei/Editor. Silakan buka menu "Isi / Perbaiki CV" untuk memperbaikinya.';
+      } else if (isHiredNow()) {
+        hint.textContent = 'Selamat! Kamu sudah dinyatakan Lolos Job. Silakan lengkapi Progres Keberangkatan di menu di bawah.';
+      } else {
+        hint.textContent = 'Pilih menu di bawah ini. Semua data kamu tersimpan aman dan bisa dibuka kembali kapan saja.';
+      }
+
+      // Kartu 4 (Naskah Latihan Wawancara) hanya ada di DOM bila AI aktif.
+      ensureScriptCard();
+      if (!state.aiEnabled && state.homePanel === 'script') {
+        state.homePanel = '';
+      }
+      if (state.aiEnabled) renderScriptPanel();
+      renderInterviewHistory();
+      renderProgressStages();
+      syncHomePanels();
+
+      // tombol Lapor Lolos Job di bilah atas
+      const lolosLbl = document.getElementById('btnLolosJobLabel');
+      if (lolosLbl) {
+        const hired = state.status_form === 'LOLOS_JOB' || state.status_form === 'MENUNGGU_KONFIRMASI_LOLOS';
+        lolosLbl.textContent = hired ? 'Update Info Job' : 'Lapor Lolos Job';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---------- KARTU 3: PROGRES KEBERANGKATAN ----------
+    function renderProgressStages() {
+      const box = document.getElementById('progressStages');
+      const locked = document.getElementById('progressLockedNote');
+      const form = document.getElementById('progressForm');
+      if (!box || !locked || !form) return;
+
+      const unlocked = isHiredNow();
+      locked.classList.toggle('hidden', unlocked);
+      form.classList.toggle('hidden', !unlocked);
+      document.getElementById('progPrefektur').value = String(state.departureProgress.penempatan_prefektur || '');
+
+      if (!unlocked) {
+        box.innerHTML = '';
+        const sub = document.getElementById('homeProgressSub');
+        if (sub) sub.textContent = 'Terkunci — aktif setelah kamu dinyatakan Lolos Job';
+        return;
+      }
+
+      const p = state.departureProgress || {};
+      const opts = ['BELUM', 'PROSES', 'SELESAI'];
+      box.innerHTML = PROGRESS_STAGES.map(function(st, i) {
+        const cur = String(p[st.statusCol] || '').toUpperCase() || 'BELUM';
+        const dateVal = String(p[st.dateCol] || '');
+        return `
+          <div class="p-3.5 rounded-2xl border border-[#f0e4e0] bg-[#fdfaf9] space-y-2.5">
+            <div class="text-xs font-extrabold text-stone-800">${i + 1}. ${st.label}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <select data-prog-status="${st.statusCol}" class="gate-input">
+                ${opts.map(o => `<option value="${o}" ${cur === o ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+              <input type="date" data-prog-date="${st.dateCol}" value="${safeVal(dateVal)}" class="gate-input" />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const sub = document.getElementById('homeProgressSub');
+      if (sub) sub.textContent = 'Kontrak, Paspor/MCU, COE, EPMI/Visa, Jadwal Terbang';
+    }
+
+    // ---------- KARTU 4: NASKAH LATIHAN WAWANCARA ----------
+    function renderScriptPanel() {
+      const box = document.getElementById('scriptContent');
+      if (!box) return;
+      const script = state.interviewScript;
+      const items = script && Array.isArray(script.items) ? script.items : [];
+      if (!items.length) {
+        box.innerHTML = `<div class="p-3.5 rounded-2xl bg-[#fdf7f5] border border-[#f0e4e0] text-xs text-stone-600 leading-relaxed">
+          Naskah latihan sedang disiapkan oleh Sensei/Editor. Cek kembali setelah CV selesai diperiksa.
+        </div>`;
+        return;
+      }
+      const showRomaji = document.getElementById('chkShowRomaji').checked;
+      const showArti = document.getElementById('chkShowArti').checked;
+      box.innerHTML = items.map(function(it, i) {
+        return `
+          <div class="p-3.5 rounded-2xl border border-[#f0e4e0] bg-white space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full bg-[#fff1ec] text-[#c81e1e] text-[10px] font-extrabold">${safeVal(it.kategori || '')}</span>
+              <span class="text-xs font-extrabold text-stone-900">${safeVal(it.judul_id || ('Poin ' + (i + 1)))}</span>
+            </div>
+            <p class="text-sm font-bold text-stone-900 leading-relaxed break-words" style="font-family:'Noto Sans JP',sans-serif">${safeVal(it.jp_ucapan || '')}</p>
+            ${showRomaji && it.romaji ? `<p class="text-[11px] text-stone-500 italic break-words">${safeVal(it.romaji)}</p>` : ''}
+            ${showArti && it.arti_id ? `<p class="text-[11px] text-stone-600 leading-snug break-words">${safeVal(it.arti_id)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function fetchInterviewScript() {
+      if (!state.aiEnabled || !state.student_id) return;
+      try {
+        const res = await apiFetch('/api/student/interview-script', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin
+          })
+        });
+        if (res.ok && res.data) {
+          state.interviewScript = { available: res.data.available !== false, items: Array.isArray(res.data.items) ? res.data.items : [] };
+        }
+      } catch (_) {}
+      renderScriptPanel();
+    }
+
+    // ---------- KARTU 2: LAPOR HASIL WAWANCARA ----------
+    function setInterviewMode(mode) {
+      state.interviewMode = mode === 'belum' ? 'belum' : 'lolos';
+      const isLolos = state.interviewMode === 'lolos';
+      document.getElementById('formLolosJob').classList.toggle('hidden', !isLolos);
+      document.getElementById('formBelumLolos').classList.toggle('hidden', isLolos);
+      const bL = document.getElementById('btnModeLolos');
+      const bB = document.getElementById('btnModeBelum');
+      bL.className = `chip justify-center text-center font-extrabold ${isLolos ? 'chip-active' : ''}`;
+      bB.className = `chip justify-center text-center font-extrabold ${!isLolos ? 'chip-active' : ''}`;
+    }
+
+    function renderInterviewHistory() {
+      const box = document.getElementById('interviewHistoryList');
+      if (!box) return;
+      const list = Array.isArray(state.interviews) ? state.interviews : [];
+      if (!list.length) {
+        box.innerHTML = `<p class="text-[11px] text-stone-400 font-semibold py-2">Belum ada riwayat wawancara.</p>`;
+        return;
+      }
+      const sorted = list.slice().sort((a, b) => Number(a.wawancara_ke || 0) - Number(b.wawancara_ke || 0));
+      box.innerHTML = sorted.map(it => {
+        const lolos = String(it.hasil || '').toUpperCase() === 'LOLOS';
+        return `
+          <div class="p-3 rounded-2xl border ${lolos ? 'border-emerald-200 bg-emerald-50/60' : 'border-stone-200 bg-white'} flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-stone-900">Wawancara ke-${safeVal(it.wawancara_ke || '-')}</div>
+              <div class="text-[11px] text-stone-500 leading-snug break-words">${safeVal(it.tgl_wawancara || '-')} · ${safeVal(it.perusahaan_bidang || '-')}</div>
+              ${it.catatan ? `<div class="text-[11px] text-stone-500 mt-1 break-words">Catatan: ${safeVal(it.catatan)}</div>` : ''}
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${lolos ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300'}">${safeVal(it.hasil || '-')}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderStep() {
@@ -2413,7 +3414,7 @@
             ${fieldInput('Mulai Magang', 'gj_mulai', { type: 'month', condAttr: 'gj' })}
             ${fieldInput('Selesai Magang', 'gj_selesai', { type: 'month', condAttr: 'gj' })}
             ${fieldSelect('Punya Sertifikat Senmonkyu?', 'gj_senmonkyu_id', 'punyaTidak', { allowOther: false, condAttr: 'gj' })}
-            ${fieldInput('Alasan Pulang ke Indonesia', 'gj_alasan_pulang_id', { placeholder: 'KONTRAK SELESAI', condAttr: 'gj' })}
+            ${fieldEssay('Alasan Pulang ke Indonesia', 'gj_alasan_pulang_id', { placeholder: 'KONTRAK SELESAI', condAttr: 'gj' })}
             ${fieldSelect('Pernah Memiliki Catatan Kriminal?', 'catatan_kriminal_id', 'yaTidak', { allowOther: false })}
             ${fieldSelect('Ada Keluarga / Kerabat di Jepang?', 'keluarga_di_jepang_id', 'yaTidak', { allowOther: false })}
             ${fieldInput('Detail Keluarga di Jepang (Hubungan & Prefektur)', 'keluarga_di_jepang_detail_id', { span: 'sm:col-span-2', placeholder: 'KAKAK LAKI-LAKI DI OSAKA', condAttr: 'kel_jp' })}
@@ -2459,21 +3460,21 @@
       } else if (s === 9) {
         html += `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            ${fieldInput('Hobi', 'hobi_id', { placeholder: 'MEMASAK, OLAHRAGA' })}
-            ${fieldInput('Kelebihan Diri', 'kelebihan_id', { placeholder: 'DISIPLIN, PEKERJA KERAS' })}
-            ${fieldInput('Kekurangan Diri', 'kekurangan_id', { placeholder: 'TERLALU HATI-HATI' })}
-            ${fieldInput('Keahlian Khusus', 'keahlian_khusus_id', { placeholder: 'MENGEMUDI, MEMASAK' })}
-            ${fieldTextarea('Tujuan Bekerja ke Jepang (Mokuteki)', 'mokuteki_id', { rows: 2, placeholder: 'INGIN MEMBANTU EKONOMI KELUARGA DAN BELAJAR DISIPLIN KERJA JEPANG' })}
-            ${fieldTextarea('Alasan ke Jepang Selain Bekerja', 'alasan_selain_kerja_id', { rows: 2 })}
-            ${fieldTextarea('Promosi Diri (Jiko PR)', 'jiko_pr_id', { rows: 3, placeholder: 'Ceritakan singkat keunggulan dan semangat kerja kamu...' })}
+            ${fieldMultiSelect('hobi', 'Hobi (Boleh Pilih Lebih dari Satu)')}
+            ${fieldEssay('Kelebihan Diri', 'kelebihan_id', { placeholder: 'DISIPLIN, PEKERJA KERAS' })}
+            ${fieldEssay('Kekurangan Diri', 'kekurangan_id', { placeholder: 'TERLALU HATI-HATI' })}
+            ${fieldEssay('Keahlian Khusus', 'keahlian_khusus_id', { placeholder: 'MENGEMUDI, MEMASAK' })}
+            ${fieldEssay('Tujuan Bekerja ke Jepang (Mokuteki)', 'mokuteki_id', { rows: 2, placeholder: 'INGIN MEMBANTU EKONOMI KELUARGA DAN BELAJAR DISIPLIN KERJA JEPANG' })}
+            ${fieldEssay('Alasan ke Jepang Selain Bekerja', 'alasan_selain_kerja_id', { rows: 2 })}
+            ${fieldEssay('Promosi Diri (Jiko PR)', 'jiko_pr_id', { rows: 3, placeholder: 'Ceritakan singkat keunggulan dan semangat kerja kamu...' })}
             ${fieldInput('Aktivitas di Hari Libur', 'hari_libur_id', { placeholder: 'BELAJAR BAHASA JEPANG, ISTIRAHAT' })}
-            ${fieldInput('Pelajaran Favorit di Sekolah', 'mapel_favorit_id', { placeholder: 'MATEMATIKA, OLAHRAGA' })}
-            ${fieldInput('Makanan yang Disukai', 'makanan_disukai_id', { placeholder: 'RAMEN, NASI GORENG' })}
-            ${fieldInput('Alergi Makanan (Jika Ada)', 'makanan_alergi_id', { placeholder: 'TIDAK ADA' })}
+            ${fieldMultiSelect('mapel', 'Pelajaran Favorit di Sekolah')}
+            ${fieldMultiSelect('makanan', 'Makanan yang Disukai')}
+            ${fieldMultiSelect('alergi', 'Alergi Makanan (Jika Ada)')}
             ${fieldSelect('Lama Ingin Bekerja di Jepang', 'lama_ingin_kerja_id', 'lamaKerja')}
             ${fieldInput('Harapan Gaji Bulanan (Yen)', 'harapan_gaji_bulanan', { inputmode: 'numeric', placeholder: '180000' })}
             ${fieldInput('Target Tabungan 1 Tahun (Yen)', 'harapan_tabungan_1thn', { inputmode: 'numeric', placeholder: '1000000' })}
-            ${fieldInput('Rencana Setelah Pulang ke Indonesia', 'rencana_pulang_id', { span: 'sm:col-span-2', placeholder: 'MEMBUKA USAHA MANDIRI' })}
+            ${fieldEssay('Rencana Setelah Pulang ke Indonesia', 'rencana_pulang_id', { placeholder: 'MEMBUKA USAHA MANDIRI' })}
             ${fieldSelect('Target Bidang Pekerjaan', 'target_bidang_id', 'bidangSsw')}
             ${fieldSelect('Siap Shift Malam?', 'siap_shift_malam_id', 'kesiapan', { allowOther: false })}
             ${fieldSelect('Siap Kerja Lembur?', 'siap_lembur_id', 'kesiapan', { allowOther: false })}
@@ -2553,36 +3554,19 @@
     // =========================================================================
     // 12. EVENT HANDLER GERBANG & NAVIGASI
     // =========================================================================
-    function setGateTab(mode) {
+    function showGatePanel(mode) {
+      const isLogin = mode === 'login';
       const isNew = mode === 'new';
+      document.getElementById('gateLanding').classList.toggle('hidden', isLogin || isNew);
+      document.getElementById('gatePanelLogin').classList.toggle('hidden', !isLogin);
       document.getElementById('gatePanelNew').classList.toggle('hidden', !isNew);
-      document.getElementById('gatePanelResume').classList.toggle('hidden', isNew);
       document.getElementById('gatePanelCreated').classList.add('hidden');
-
-      const tabNew = document.getElementById('gateTabNew');
-      const tabRes = document.getElementById('gateTabResume');
-
-      tabNew.className = isNew ? 'text-left p-3.5 rounded-2xl card-3d-red' : 'text-left p-3.5 rounded-2xl card-3d-light';
-      tabNew.innerHTML = `
-        <div class="w-9 h-9 rounded-xl ${isNew ? 'bg-white/20' : 'bg-red-50'} flex items-center justify-center mb-2">
-          <i data-lucide="user-plus" class="w-4 h-4 ${isNew ? 'text-white' : 'text-[#c81e1e]'}"></i>
-        </div>
-        <div class="text-xs sm:text-sm font-extrabold leading-tight">Mulai Isi Baru</div>
-        <div class="text-[10.5px] ${isNew ? 'text-red-100' : 'text-stone-500'} mt-0.5 leading-snug">Buat ID &amp; PIN instan</div>
-      `;
-      tabRes.className = !isNew ? 'text-left p-3.5 rounded-2xl card-3d-dark' : 'text-left p-3.5 rounded-2xl card-3d-light';
-      tabRes.innerHTML = `
-        <div class="w-9 h-9 rounded-xl ${!isNew ? 'bg-white/15' : 'bg-stone-100'} flex items-center justify-center mb-2">
-          <i data-lucide="key-round" class="w-4 h-4 ${!isNew ? 'text-white' : 'text-stone-700'}"></i>
-        </div>
-        <div class="text-xs sm:text-sm font-extrabold leading-tight">Lanjut / Revisi</div>
-        <div class="text-[10.5px] ${!isNew ? 'text-stone-300' : 'text-stone-500'} mt-0.5 leading-snug">Masuk pakai ID &amp; PIN</div>
-      `;
       lucide.createIcons();
     }
 
-    document.getElementById('gateTabNew').addEventListener('click', () => setGateTab('new'));
-    document.getElementById('gateTabResume').addEventListener('click', () => setGateTab('resume'));
+    document.getElementById('btnGateLogin').addEventListener('click', () => showGatePanel('login'));
+    document.getElementById('btnGateRegister').addEventListener('click', () => showGatePanel('new'));
+    document.querySelectorAll('[data-gate-back]').forEach(b => b.addEventListener('click', () => showGatePanel('landing')));
 
     document.getElementById('btnCreateStudent').addEventListener('click', async () => {
       const kelas = up(document.getElementById('gateKelas').value);
@@ -2658,7 +3642,7 @@
 
     document.getElementById('btnProceedToForm').addEventListener('click', () => {
       state.currentStep = 1;
-      state.screen = 'form';
+      state.screen = 'home';
       renderScreen();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -2690,23 +3674,75 @@
         state.student_id = id;
         state.access_pin = pin;
         hydrateFromServerRow(res.data);
+
+        // Data Portal Siswa V2
+        state.aiEnabled = Boolean(res.ai_enabled);
+        state.interviews = Array.isArray(res.data.interviews) ? res.data.interviews : [];
+        state.departureProgress = (res.data.departure_progress && typeof res.data.departure_progress === 'object')
+          ? res.data.departure_progress
+          : {};
+        if (!state.lolos_company && state.departureProgress.nama_perusahaan_jepang) {
+          state.lolos_company = String(state.departureProgress.nama_perusahaan_jepang);
+        }
+        if (!state.lolos_field && state.departureProgress.bidang_job_diterima) {
+          state.lolos_field = String(state.departureProgress.bidang_job_diterima);
+        }
+        if (!state.lolos_prefektur && state.departureProgress.penempatan_prefektur) {
+          state.lolos_prefektur = String(state.departureProgress.penempatan_prefektur);
+        }
+        state.interviewScript = res.data.interview_script
+          ? { available: true, items: Array.isArray(res.data.interview_script) ? res.data.interview_script : [] }
+          : null;
+
         state.currentStep = 1;
-        state.screen = 'form';
+        state.homePanel = '';
+        state.screen = 'home';
         renderScreen();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('Data siswa berhasil dimuat!');
+        showToast('Berhasil masuk! Selamat datang di Beranda Siswa.');
       } catch (err) {
         errEl.textContent = err.message || 'Gagal memuat data siswa.';
         errEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        lbl.textContent = 'Masuk & Lanjutkan Pengisian';
+        lbl.textContent = 'Masuk & Buka Beranda Siswa';
       }
     });
 
-    document.getElementById('btnBackToGate').addEventListener('click', () => {
+    function logoutStudent() {
+      state.student_id = '';
+      state.access_pin = '';
+      state.status_form = 'DRAFT';
+      state.status_sertifikat = 'LOLOS_JFT_SSW';
+      state.revision_notes = '';
+      state.lolos_company = '';
+      state.lolos_field = '';
+      state.lolos_prefektur = '';
+      state.lolos_tanggal = '';
+      state.aiEnabled = false;
+      state.interviews = [];
+      state.departureProgress = {};
+      state.interviewScript = null;
+      state.homePanel = '';
+      state.custom = {};
+      state.multiSel = { hobi: [], mapel: [], makanan: [], alergi: [] };
+      state.data = JSON.parse(JSON.stringify(INITIAL_FORM_SNAPSHOT.data));
+      state.jobs = JSON.parse(JSON.stringify(INITIAL_FORM_SNAPSHOT.jobs));
+      state.bahasaList = JSON.parse(JSON.stringify(INITIAL_FORM_SNAPSHOT.bahasaList));
+      state.sswList = JSON.parse(JSON.stringify(INITIAL_FORM_SNAPSHOT.sswList));
+      state.familyList = JSON.parse(JSON.stringify(INITIAL_FORM_SNAPSHOT.familyList));
+      state.currentStep = 1;
       state.screen = 'gate';
-      setGateTab('new');
+      showGatePanel('landing');
+      renderScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Kamu sudah keluar dari Portal Siswa.');
+    }
+
+    document.getElementById('btnBackToGate').addEventListener('click', logoutStudent);
+    document.getElementById('btnBackToHome').addEventListener('click', () => {
+      state.homePanel = '';
+      state.screen = 'home';
       renderScreen();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -2748,20 +3784,56 @@
       document.getElementById('btnFontToggle').textContent = state.fontLarge ? 'A-' : 'A+';
     });
 
-    // Modal Lolos Job (Opsional & Bisa Diubah / Dilengkapi Kapan Saja)
-    const openLolos = () => {
+    // =========================================================================
+    // BERANDA SISWA: KARTU 1-4 & PANEL-PANELNYA
+    // =========================================================================
+    function openHomeInterview(mode) {
+      state.screen = 'home';
+      state.homePanel = 'interview';
+      renderScreen();
+      setInterviewMode(mode || 'lolos');
       document.getElementById('lolosError').classList.add('hidden');
+      document.getElementById('belumError').classList.add('hidden');
       document.getElementById('lolosCompany').value = state.lolos_company || '';
       document.getElementById('lolosField').value = state.lolos_field || '';
-      document.getElementById('lolosModal').classList.remove('hidden');
-    };
-    document.getElementById('btnLolosJob').addEventListener('click', openLolos);
-    document.getElementById('btnDoneLolos').addEventListener('click', openLolos);
-    document.getElementById('closeLolosModal').addEventListener('click', () => document.getElementById('lolosModal').classList.add('hidden'));
+      document.getElementById('lolosPrefektur').value = state.lolos_prefektur || '';
+      document.getElementById('lolosTanggal').value = state.lolos_tanggal || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
+    document.getElementById('btnHomeCv').addEventListener('click', () => {
+      state.currentStep = 1;
+      state.screen = 'form';
+      renderScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('btnHomeInterview').addEventListener('click', () => {
+      toggleHomePanel('interview');
+      if (state.homePanel === 'interview') {
+        setInterviewMode('lolos');
+        document.getElementById('lolosCompany').value = state.lolos_company || '';
+        document.getElementById('lolosField').value = state.lolos_field || '';
+        document.getElementById('lolosPrefektur').value = state.lolos_prefektur || '';
+        document.getElementById('lolosTanggal').value = state.lolos_tanggal || '';
+      }
+    });
+    document.getElementById('btnHomeProgress').addEventListener('click', () => toggleHomePanel('progress'));
+    document.querySelectorAll('[data-home-close]').forEach(b => b.addEventListener('click', () => {
+      state.homePanel = '';
+      syncHomePanels();
+    }));
+
+    document.getElementById('btnLolosJob').addEventListener('click', () => openHomeInterview('lolos'));
+    document.getElementById('btnDoneLolos').addEventListener('click', () => openHomeInterview('lolos'));
+    document.getElementById('btnModeLolos').addEventListener('click', () => setInterviewMode('lolos'));
+    document.getElementById('btnModeBelum').addEventListener('click', () => setInterviewMode('belum'));
+
+    // Kartu 2: Opsi LOLOS JOB
     document.getElementById('btnConfirmLolos').addEventListener('click', async () => {
       const comp = up(document.getElementById('lolosCompany').value);
       const fld = up(document.getElementById('lolosField').value);
+      const pref = up(document.getElementById('lolosPrefektur').value);
+      const tgl = document.getElementById('lolosTanggal').value;
       const errEl = document.getElementById('lolosError');
       errEl.classList.add('hidden');
       const btn = document.getElementById('btnConfirmLolos');
@@ -2775,15 +3847,19 @@
             student_id: state.student_id,
             access_pin: state.access_pin,
             nama_perusahaan_jepang: comp,
-            bidang_job_diterima: fld
+            bidang_job_diterima: fld,
+            penempatan_prefektur: pref,
+            tgl_lolos_job: tgl
           })
         });
         if (!res.ok) throw new Error(res.error || 'Gagal menyimpan status Lolos Job.');
         state.lolos_company = comp;
         state.lolos_field = fld;
+        state.lolos_prefektur = pref;
+        state.lolos_tanggal = tgl;
         state.status_form = res.mode === 'AUTO' ? 'LOLOS_JOB' : 'MENUNGGU_KONFIRMASI_LOLOS';
         updateStatusBadge();
-        document.getElementById('lolosModal').classList.add('hidden');
+        renderHome();
         showToast(comp || fld ? 'Info Lolos Job berhasil disimpan & bisa diubah kapan saja!' : 'Status Lolos Job disimpan! Nama perusahaan bisa dilengkapi nanti.');
       } catch (err) {
         errEl.textContent = err.message || 'Gagal menghubungi server.';
@@ -2793,6 +3869,92 @@
         btn.textContent = 'Simpan Status Lolos Job';
       }
     });
+
+    // Kartu 2: Opsi BELUM LOLOS -> simpan riwayat wawancara
+    document.getElementById('btnConfirmBelum').addEventListener('click', async () => {
+      const tgl = document.getElementById('belumTanggal').value;
+      const per = up(document.getElementById('belumPerusahaan').value);
+      const cat = up(document.getElementById('belumCatatan').value);
+      const errEl = document.getElementById('belumError');
+      errEl.classList.add('hidden');
+      const btn = document.getElementById('btnConfirmBelum');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiFetch('/api/student/interview-log', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin,
+            tgl_wawancara: tgl,
+            perusahaan_bidang: per,
+            hasil: 'BELUM LOLOS',
+            catatan: cat
+          })
+        });
+        if (!res.ok || !res.data) throw new Error(res.error || 'Gagal menyimpan riwayat wawancara.');
+        state.interviews = (state.interviews || []).concat([res.data]);
+        document.getElementById('belumTanggal').value = '';
+        document.getElementById('belumPerusahaan').value = '';
+        document.getElementById('belumCatatan').value = '';
+        renderInterviewHistory();
+        showToast(`Riwayat wawancara ke-${res.data.wawancara_ke} tersimpan. Semangat untuk wawancara berikutnya!`);
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal menghubungi server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Riwayat Wawancara';
+      }
+    });
+
+    // Kartu 3: Simpan progres keberangkatan
+    document.getElementById('btnSaveProgress').addEventListener('click', async () => {
+      const errEl = document.getElementById('progressError');
+      errEl.classList.add('hidden');
+      const progress = { penempatan_prefektur: up(document.getElementById('progPrefektur').value) };
+      document.querySelectorAll('[data-prog-status]').forEach(el => {
+        progress[el.dataset.progStatus] = el.value;
+      });
+      document.querySelectorAll('[data-prog-date]').forEach(el => {
+        progress[el.dataset.progDate] = el.value || '';
+      });
+      const btn = document.getElementById('btnSaveProgress');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiFetch('/api/student/progress', {
+          method: 'POST',
+          body: JSON.stringify({
+            client_slug: CLIENT_SLUG,
+            student_id: state.student_id,
+            access_pin: state.access_pin,
+            progress: progress
+          })
+        });
+        if (!res.ok) throw new Error(res.error || 'Gagal menyimpan progres keberangkatan.');
+        state.departureProgress = Object.assign({}, state.departureProgress, (res.data && res.data.departure_progress) || progress);
+        renderProgressStages();
+        showToast('Progres keberangkatan berhasil disimpan!');
+      } catch (err) {
+        errEl.textContent = err.message || 'Gagal menghubungi server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Progres';
+      }
+    });
+
+    // Kartu 4: Naskah latihan wawancara (hanya saat AI aktif)
+    document.getElementById('chkShowRomaji').addEventListener('change', renderScriptPanel);
+    document.getElementById('chkShowArti').addEventListener('change', renderScriptPanel);
+    document.getElementById('btnPrintScript').addEventListener('click', () => {
+      document.body.classList.add('printing-script');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-script'), 600);
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('printing-script'));
 
     // Init
     checkClientConnection();
