@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Super Admin Panel — NEEXA System CV Jepang SaaS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #eff4fc;
+      --blue-deep: #0b162c;
+      --blue-navy: #102a5c;
+      --blue-royal: #1d4ed8;
+      --blue-primary: #2563eb;
+      --blue-sky: #0284c7;
+      --border-soft: #dbeafe;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form inputs */
+    input, select, textarea {
+      font-size: 16px;
+    }
+    @media (min-width: 768px) {
+      input, select, textarea {
+        font-size: 14px;
+      }
+    }
+
+    .header-executive {
+      background: linear-gradient(135deg, #0b162c 0%, #102a5c 52%, #1d4ed8 100%);
+    }
+
+    .btn-3d-blue {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #1e40af, 0 6px 14px rgba(37, 99, 235, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-3d-blue:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-3d-blue:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1e40af, 0 2px 6px rgba(37, 99, 235, 0.22);
+    }
+    .btn-3d-blue:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-3d-sky {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #075985, 0 5px 12px rgba(2, 132, 199, 0.24);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-3d-sky:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-3d-sky:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #075985;
+    }
+
+    .btn-3d-white {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 2px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .btn-3d-white:hover:not(:disabled) {
+      background: #f0f7ff;
+    }
+    .btn-3d-white:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 4px 16px rgba(15, 42, 92, 0.06);
+      border-radius: 16px;
+    }
+
+    .card-panel {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 6px 20px rgba(15, 42, 92, 0.06);
+      border-radius: 18px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 46px;
+      height: 26px;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      border: none;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .toggle-switch[data-on="true"] {
+      background-color: #2563eb;
+    }
+    .toggle-switch.toggle-emerald[data-on="true"] {
+      background-color: #059669;
+    }
+    .toggle-switch.toggle-indigo[data-on="true"] {
+      background-color: #4f46e5;
+    }
+    .toggle-switch:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .toggle-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+      transform: translateX(0);
+    }
+    .toggle-switch[data-on="true"] .toggle-knob {
+      transform: translateX(20px);
+    }
+
+    .tab-pill {
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .tab-pill.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .tab-pill:not(.active) {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+    .tab-pill:not(.active):hover {
+      background: #eff6ff;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .accordion-content {
+      display: none;
+    }
+    .accordion-item.open .accordion-content {
+      display: block;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6 header-executive relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 20%, #60a5fa 0%, transparent 45%), radial-gradient(circle at 85% 80%, #38bdf8 0%, transparent 45%);"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border border-blue-200/70 p-6 sm:p-8">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center shadow-lg shadow-blue-600/30 mb-4">
+          <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-blue-50 text-blue-700 border border-blue-200 mb-2">
+          NEEXA System • Owner Access
+        </span>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Super Admin Panel</h1>
+        <p class="text-sm text-slate-500 mt-1">Kontrol Klien LPK, Kuota AI Gemini &amp; Panduan Operasional</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Password Super Admin
+          </label>
+          <div class="relative">
+            <input
+              id="adminPasswordInput"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Masukkan ADMIN_PASSWORD..."
+              class="w-full pl-4 pr-11 py-3 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 font-medium"
+              required
+            />
+            <button
+              type="button"
+              id="togglePwdBtn"
+              aria-label="Tampilkan atau sembunyikan password"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-blue-600 rounded-lg"
+            >
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible API URL Config -->
+        <div class="pt-1">
+          <button type="button" id="toggleApiConfigBtn" class="text-xs font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center gap-1">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+            <span>Pengaturan Server API</span>
+          </button>
+          <div id="apiConfigBox" class="hidden mt-2 p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <div>
+              <label for="apiBaseInput" class="block text-[11px] font-bold uppercase text-blue-900 mb-1">Cloudflare Worker API URL</label>
+              <input
+                id="apiBaseInput"
+                type="url"
+                value="https://api-cv.neexasystem.com"
+                class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-slate-800 text-xs font-mono"
+              />
+            </div>
+            <div>
+              <label for="portalBaseInput" class="block text-[11px] font-bold uppercase text-blue-900 mb-1">Domain Portal Klien (untuk tombol Copy Link)</label>
+              <input
+                id="portalBaseInput"
+                type="url"
+                value="https://hanil-japanese-cv.neexasystem.com"
+                class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-slate-800 text-xs font-mono"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span id="loginErrorMsg"></span>
+        </div>
+
+        <button type="submit" id="btnLoginSubmit" class="w-full py-3.5 rounded-xl font-bold text-sm btn-3d-blue flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Masuk ke Super Admin</span>
+        </button>
+      </form>
+
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <button
+          type="button"
+          id="btnDemoMode"
+          class="w-full py-2.5 rounded-xl text-xs font-bold btn-3d-white flex items-center justify-center gap-2"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4 text-blue-600"></i>
+          <span>Buka Mode Preview &amp; Baca Panduan (Tanpa Login)</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-400 mt-5">
+        Built by Hafidz Nur As-Syifa | NEEXA System
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="dashboardView" class="hidden flex-1 flex flex-col">
+
+    <!-- STICKY EXECUTIVE BLUE HEADER -->
+    <header class="header-executive text-white sticky top-0 z-40 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">NEEXA Super Admin</h1>
+              <span id="modeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+                LIVE API
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-blue-200 truncate">Kontrol Klien LPK • Gemini AI • Log Biaya • Panduan Owner</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="btnRefreshAll"
+            title="Muat ulang data dari server"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <button
+            type="button"
+            id="btnLogout"
+            class="px-3 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-300/30 text-red-100 text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DEMO BANNER (Only visible in preview/demo mode) -->
+    <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+        <div class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span><strong>Mode Preview / Demo Aktif:</strong> Data klien di bawah adalah simulasi lokal. Perubahan tidak dikirim ke server sampai Anda login live.</span>
+        </div>
+        <button type="button" id="btnExitDemoToLogin" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700">
+          Login Live Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Menu Utama Super Admin">
+        <button type="button" data-tab="clients" class="tab-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>Kelola Klien LPK</span>
+        </button>
+        <button type="button" data-tab="tokens" class="tab-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          <span>Log Token &amp; Biaya AI</span>
+        </button>
+        <button type="button" data-tab="guide" class="tab-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Panduan Owner</span>
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: KELOLA KLIEN LPK ==================== -->
+      <section id="tabClients" class="space-y-5">
+        <!-- 4 KPI CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="kpi-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Klien LPK Aktif</span>
+              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="kpiActiveClients">0 / 0</div>
+            <p class="text-[11px] text-slate-500 mt-1" id="kpiActiveSub">Memuat data klien...</p>
+          </div>
+
+          <div class="kpi-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">AI Gemini ON</span>
+              <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-blue-700" id="kpiAiClients">0 / 0</div>
+            <p class="text-[11px] text-slate-500 mt-1">Klien dengan akses AI aktif</p>
+          </div>
+
+          <div class="kpi-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Token Bulan Ini</span>
+              <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="gauge" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="kpiMonthTokens">0</div>
+            <p class="text-[11px] text-slate-500 mt-1" id="kpiMonthTokensSub">Bulan berjalan</p>
+          </div>
+
+          <div class="kpi-card p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Est. Biaya AI</span>
+              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="kpiMonthCostIdr">Rp 0</div>
+            <p class="text-[11px] text-slate-500 mt-1" id="kpiMonthCostUsd">$0.0000 USD</p>
+          </div>
+        </div>
+
+        <!-- UTILITY BAR -->
+        <div class="card-panel p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="clientSearchInput"
+                type="text"
+                placeholder="Cari nama LPK, slug, atau ID klien..."
+                class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+              />
+            </div>
+            <select
+              id="clientFilterSelect"
+              class="px-3.5 py-2.5 rounded-xl border border-blue-200 bg-white text-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="ALL">Semua Status</option>
+              <option value="ACTIVE">Sistem Aktif</option>
+              <option value="AI_ON">AI Gemini ON</option>
+              <option value="EXPIRING">Akan / Sudah Expired</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            id="btnOpenCreateClient"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold btn-3d-blue inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Tambah LPK Klien Baru</span>
+          </button>
+        </div>
+
+        <!-- CLIENTS LIST CONTAINER -->
+        <div id="clientsListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LOG TOKEN & BIAYA AI ==================== -->
+      <section id="tabTokens" class="hidden space-y-5">
+        <div class="card-panel p-4 flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+            <div>
+              <label for="tokenMonthInput" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Bulan (YYYY-MM)</label>
+              <input
+                id="tokenMonthInput"
+                type="month"
+                class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label for="tokenClientFilter" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filter Klien LPK</label>
+              <select
+                id="tokenClientFilter"
+                class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="ALL">Semua Klien</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="btnLoadTokens" class="w-full py-2.5 px-4 rounded-xl text-sm font-bold btn-3d-blue inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="filter" class="w-4 h-4"></i>
+                <span>Terapkan Filter</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="btnExportTokensCsv" class="px-4 py-2.5 rounded-xl text-sm font-bold btn-3d-sky inline-flex items-center justify-center gap-2 shrink-0">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <!-- TOKEN SUMMARY STRIP -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="kpi-card p-3.5">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Total Request AI</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1" id="sumLogCount">0</div>
+          </div>
+          <div class="kpi-card p-3.5">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Total Input Token</div>
+            <div class="text-xl font-extrabold text-blue-700 mt-1" id="sumInputTokens">0</div>
+          </div>
+          <div class="kpi-card p-3.5">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Total Output Token</div>
+            <div class="text-xl font-extrabold text-indigo-700 mt-1" id="sumOutputTokens">0</div>
+          </div>
+          <div class="kpi-card p-3.5">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Total Estimasi Biaya</div>
+            <div class="text-xl font-extrabold text-emerald-700 mt-1" id="sumCostIdr">Rp 0</div>
+            <div class="text-[11px] text-slate-500" id="sumCostUsd">$0.0000 USD</div>
+          </div>
+        </div>
+
+        <!-- TOKEN LOG TABLE -->
+        <div class="card-panel overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-blue-50/90 border-b border-blue-100 text-[11px] font-bold uppercase tracking-wider text-blue-900">
+                  <th class="py-3 px-4">Waktu</th>
+                  <th class="py-3 px-4">Klien</th>
+                  <th class="py-3 px-4">ID Siswa</th>
+                  <th class="py-3 px-4">Aksi AI</th>
+                  <th class="py-3 px-4">Model</th>
+                  <th class="py-3 px-4 text-right">In / Out</th>
+                  <th class="py-3 px-4 text-right">Total Token</th>
+                  <th class="py-3 px-4 text-right">Est. Biaya</th>
+                </tr>
+              </thead>
+              <tbody id="tokenLogTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PANDUAN OWNER ==================== -->
+      <section id="tabGuide" class="hidden space-y-5">
+        <div class="card-panel p-5 sm:p-6 bg-gradient-to-br from-blue-600 to-blue-900 text-white border-0">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="book-marked" class="w-3.5 h-3.5"></i> Buku Saku Owner NEEXA System
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold">Panduan Operasional Super Admin</h2>
+              <p class="text-xs sm:text-sm text-blue-100 mt-1 max-w-2xl">
+                Semua prosedur onboarding klien LPK baru, kontrol sakelar AI Gemini, pemasangan API Key di Cloudflare, hingga solusi cepat error teknis tersedia di sini kapan pun Anda membutuhkannya.
+              </p>
+            </div>
+            <div class="w-full md:w-72">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-blue-200 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="guideSearchInput"
+                  type="text"
+                  placeholder="Cari panduan (mis: API key, Drive, expired)..."
+                  class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white/15 border border-white/25 placeholder-blue-200 text-white text-sm focus:outline-none focus:bg-white/20"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK INFRASTRUCTURE REFERENCE -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="kpi-card p-4">
+            <div class="text-[11px] font-bold uppercase text-blue-600 mb-1">Worker API Endpoint</div>
+            <div class="font-mono text-xs text-slate-800 break-all" id="guideApiUrl">https://api-cv.neexasystem.com</div>
+            <button type="button" data-copy-target="guideApiUrl" class="mt-2 text-xs font-bold text-blue-600 hover:underline inline-flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin URL API
+            </button>
+          </div>
+          <div class="kpi-card p-4">
+            <div class="text-[11px] font-bold uppercase text-blue-600 mb-1">Format Link Portal Siswa</div>
+            <div class="font-mono text-xs text-slate-800 break-all">https://hanil-japanese-cv.neexasystem.com/?client=<span class="text-blue-600 font-bold">SLUG</span></div>
+            <p class="text-[11px] text-slate-500 mt-1">Ganti SLUG dengan <code>client_slug</code> klien.</p>
+          </div>
+          <div class="kpi-card p-4">
+            <div class="text-[11px] font-bold uppercase text-blue-600 mb-1">Format Link Dashboard Editor</div>
+            <div class="font-mono text-xs text-slate-800 break-all">https://hanil-japanese-cv.neexasystem.com/editor/?client=<span class="text-blue-600 font-bold">SLUG</span></div>
+            <p class="text-[11px] text-slate-500 mt-1">Login memakai username &amp; PIN editor klien.</p>
+          </div>
+        </div>
+
+        <!-- ACCORDION HANDBOOK -->
+        <div id="guideAccordionList" class="space-y-3">
+          <!-- Item 1 -->
+          <div class="accordion-item open card-panel overflow-hidden" data-guide-keywords="onboarding tambah klien lpk baru sheet drive share editor setup">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Cara Onboarding LPK Klien Baru (5 Langkah)</h3>
+                  <p class="text-xs text-slate-500">Dari membuat Google Sheet &amp; Drive sampai klien siap menerima siswa</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <ol class="list-decimal pl-5 space-y-2">
+                <li><strong>Buat Google Sheet &amp; Folder Drive Klien:</strong> Minta klien membuat 1 Google Spreadsheet kosong (misal <code>DB_CV_LPK_SAKURA</code>) dan 1 Folder Google Drive (misal <code>BERKAS_CV_LPK_SAKURA</code>).</li>
+                <li><strong>Share Akses Editor ke Akun GAS:</strong> Pastikan klien membagikan (<em>Share</em>) Spreadsheet dan Folder Drive tersebut dengan izin <strong>Editor</strong> ke akun Google pemilik script <code>GAS_CV_JEPANG_CORE</code>. Tanpa izin Editor, upload foto dan simpan data akan gagal.</li>
+                <li><strong>Ambil ID Sheet &amp; Folder:</strong>
+                  <ul class="list-disc pl-5 mt-1 text-xs text-slate-600 space-y-1">
+                    <li>Spreadsheet ID ada di URL: <code>docs.google.com/spreadsheets/d/<strong>[ID_DI_SINI]</strong>/edit</code></li>
+                    <li>Drive Folder ID ada di URL: <code>drive.google.com/drive/folders/<strong>[ID_DI_SINI]</strong></code></li>
+                  </ul>
+                </li>
+                <li><strong>Daftarkan di Super Admin:</strong> Buka tab <strong>Kelola Klien LPK</strong> → klik <strong>+ Tambah LPK Klien Baru</strong> → isi data klien (atau tambahkan baris langsung di sheet Master <code>CLIENTS_CONFIG</code> lalu jalankan fungsi <code>runSetupClientFromMaster</code> di Apps Script).</li>
+                <li><strong>Bagikan Link Portal:</strong> Klik tombol <strong>Copy Link Siswa</strong> dan <strong>Copy Link Editor</strong> pada kartu klien, lalu kirim ke admin LPK beserta username &amp; PIN editor mereka.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="accordion-item card-panel overflow-hidden" data-guide-keywords="switch on off sistem aktif ai gemini addon mapping cv expired kuota topup tagihan">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Fungsi 3 Sakelar (ON/OFF), Kuota Token &amp; Masa Aktif</h3>
+                  <p class="text-xs text-slate-500">Cara mengontrol akses klien sesuai paket langganan &amp; status pembayaran</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Sistem Aktif (<code>system_active</code>):</strong> Sakelar utama (<em>kill-switch</em>). Jika dimatikan (OFF), portal siswa dan dashboard editor klien langsung terkunci dan tidak bisa diakses. Cocok jika klien menunggak atau masa trial habis.</li>
+                <li><strong>AI Gemini (<code>ai_enabled</code>):</strong> Mengaktifkan tombol Proses AI di Editor dan menu <em>Naskah Latihan Wawancara</em> di Portal Siswa. Jika OFF, klien tetap bisa pakai sistem CV secara manual 100% tanpa biaya API Gemini.</li>
+                <li><strong>Addon Mapping CV (<code>addon_cv_mapping</code>):</strong> Disiapkan untuk fitur Pro Tahap 6 (AI Auto-Mapping template CV <code>.xlsx</code> / <code>.docx</code> khusus LPK). Biarkan OFF untuk klien paket standar.</li>
+                <li><strong>Kuota Token Bulanan (<code>ai_monthly_limit</code>):</strong> Batas pemakaian token AI per bulan. Patokan aman paket standar: <strong>1.000.000 token/bulan</strong> (cukup untuk ~250–350 siswa baru). Gunakan tombol cepat <strong>+500k</strong> jika klien membeli top-up kuota.</li>
+                <li><strong>Masa Aktif (<code>expired_at</code>):</strong> Format <code>YYYY-MM-DD</code>. Jika tanggal hari ini melewati <code>expired_at</code>, fitur AI otomatis berhenti sampai tanggal diperpanjang di menu <strong>Edit Detail</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="accordion-item card-panel overflow-hidden" data-guide-keywords="gemini api key cloudflare worker secret admin password pasang ganti">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Cara Pasang / Ganti GEMINI_API_KEY &amp; ADMIN_PASSWORD</h3>
+                  <p class="text-xs text-slate-500">Langkah aman menyimpan kunci rahasia di Cloudflare Workers</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <strong>Aturan Keamanan:</strong> Jangan pernah menulis <code>GEMINI_API_KEY</code> atau <code>ADMIN_PASSWORD</code> di dalam file HTML atau GitHub. Selalu simpan di Cloudflare Secrets!
+              </div>
+              <ol class="list-decimal pl-5 space-y-2">
+                <li>Buka <strong>dash.cloudflare.com</strong> → menu <strong>Workers &amp; Pages</strong>.</li>
+                <li>Klik Worker <strong><code>cv-jepang-api</code></strong>.</li>
+                <li>Buka tab <strong>Settings</strong> → pilih <strong>Variables and Secrets</strong>.</li>
+                <li>Klik <strong>+ Add</strong> → pilih tipe <strong>Secret</strong>:
+                  <ul class="list-disc pl-5 mt-1 text-xs text-slate-600 space-y-1">
+                    <li>Name: <code>GEMINI_API_KEY</code> → Value: tempel API Key Gemini Anda dari Google AI Studio.</li>
+                    <li>Name: <code>ADMIN_PASSWORD</code> → Value: password login untuk halaman Super Admin ini.</li>
+                    <li>Name: <code>GAS_SHARED_SECRET</code> → Value: harus sama persis dengan Script Property di GAS.</li>
+                  </ul>
+                </li>
+                <li>Klik <strong>Deploy / Save</strong>. Perubahan langsung aktif dalam beberapa detik tanpa perlu edit kode HTML.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="accordion-item card-panel overflow-hidden" data-guide-keywords="biaya harga token gemini flash usd idr kalkulasi margin saas">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Estimasi Biaya Gemini 2.5 Flash &amp; Strategi Harga SaaS</h3>
+                  <p class="text-xs text-slate-500">Cara membaca tab Log Token &amp; Biaya AI agar margin tetap sehat</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <p>Sistem menggunakan model <strong><code>gemini-2.5-flash</code></strong> dengan arsitektur hemat <strong>1x panggil API = 4 output sekaligus</strong> (perapian Indonesia, terjemahan Rirekisho Jepang, komentar sensei, dan Naskah Wawancara A2 yang disimpan di Sheet agar siswa cetak PDF = 0 token).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
+                  <div class="font-bold text-blue-900 mb-1">Rata-rata per 1 Siswa Baru</div>
+                  <p class="text-slate-700">~2.500 – 4.000 token total (± Rp 35 – Rp 65 per siswa).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                  <div class="font-bold text-emerald-900 mb-1">Rata-rata per 100 Siswa</div>
+                  <p class="text-slate-700">~350.000 token (± Rp 4.000 – Rp 7.000 per 100 siswa).</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500">Gunakan tombol <strong>Export CSV</strong> di tab <em>Log Token &amp; Biaya AI</em> setiap akhir bulan untuk pembukuan biaya operasional NEEXA System.</p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="accordion-item card-panel overflow-hidden" data-guide-keywords="github cloudflare pages deploy link domain url admin index">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 font-extrabold text-sm flex items-center justify-center shrink-0">5</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Struktur File GitHub &amp; Cara Update Website</h3>
+                  <p class="text-xs text-slate-500">Lokasi file di repository agar link Portal Siswa, Editor, dan Super Admin aktif otomatis</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <p>Repository GitHub (<code>cv-jepang</code>) yang terhubung ke Cloudflare Pages memiliki 3 folder/file utama:</p>
+              <div class="p-3 rounded-xl bg-slate-900 text-sky-200 font-mono text-xs space-y-1">
+                <div>/index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Portal Siswa</div>
+                <div>/editor/index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Dashboard Editor LPK</div>
+                <div>/admin/index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Super Admin Panel (Halaman Ini)</div>
+              </div>
+              <p>Setiap kali Anda mengunggah atau mengedit <code>admin/index.html</code> dan klik <strong>Commit changes</strong> di GitHub, Cloudflare Pages akan otomatis men-deploy ulang dalam ±30–60 detik dan langsung bisa dibuka di <code>https://hanil-japanese-cv.neexasystem.com/admin/</code>.</p>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="accordion-item card-panel overflow-hidden" data-guide-keywords="troubleshooting error 401 400 500 driveapp expired limit habis gagal">
+            <button type="button" class="accordion-trigger w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-blue-50/50 transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl bg-red-100 text-red-700 font-extrabold text-sm flex items-center justify-center shrink-0">6</span>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Troubleshooting Cepat (Solusi Error Umum)</h3>
+                  <p class="text-xs text-slate-500">Langkah perbaikan instan jika terjadi kendala di lapangan</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-blue-600 shrink-0"></i>
+            </button>
+            <div class="accordion-content px-5 pb-5 pt-1 border-t border-blue-50 text-sm text-slate-700 space-y-2.5 leading-relaxed">
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>Error 401 Unauthorized saat login Super Admin:</strong> Pastikan password sama persis dengan <code>ADMIN_PASSWORD</code> di Cloudflare Worker Secrets (cek spasi berlebih / huruf besar-kecil).</li>
+                <li><strong>Error <code>Access denied: DriveApp</code> saat siswa upload foto:</strong> Pastikan folder Drive klien sudah di-<em>Share</em> sebagai <strong>Editor</strong> ke akun GAS, dan kode <code>setSharing(...)</code> di GAS sudah dibungkus <code>try/catch</code>.</li>
+                <li><strong>Tombol AI menolak berjalan ("Kuota habis" / "Expired"):</strong> Buka tab <strong>Kelola Klien LPK</strong>, pastikan sakelar <strong>AI Gemini</strong> = ON, cek tanggal <code>expired_at</code>, atau klik <strong>+500k</strong> untuk menambah batas token bulanan.</li>
+                <li><strong>Tombol Tambah Klien Baru menampilkan 404:</strong> Artinya endpoint <code>POST /api/admin/client/create</code> belum di-deploy di <code>worker.js</code>. Anda tetap bisa menambahkan baris klien secara manual di Master Sheet tab <code>CLIENTS_CONFIG</code>, lalu klik <strong>Refresh</strong> di panel ini.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto py-4 px-4 text-center text-xs text-slate-500 border-t border-blue-100 bg-white/70">
+      Built by Hafidz Nur As-Syifa | NEEXA System — Super Admin Control Panel
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: EDIT CLIENT ==================== -->
+  <div id="editClientModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-blue-200 w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 header-executive text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-extrabold text-base">Edit Konfigurasi Klien LPK</h2>
+          <p class="text-xs text-blue-200" id="editModalSubtitle">-</p>
+        </div>
+        <button type="button" data-close-modal="editClientModal" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editClientForm" class="p-5 overflow-y-auto space-y-4">
+        <input type="hidden" id="editClientId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="editAiLimit" class="block text-xs font-bold text-slate-700 mb-1">Kuota Token AI / Bulan</label>
+            <input id="editAiLimit" type="number" min="0" step="50000" required class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" data-add-quota="500000" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-bold">+500k</button>
+              <button type="button" data-add-quota="1000000" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-bold">+1 Juta</button>
+              <button type="button" data-add-quota="2000000" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-bold">+2 Juta</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="editExpiredAt" class="block text-xs font-bold text-slate-700 mb-1">Masa Aktif (Expired At)</label>
+            <input id="editExpiredAt" type="date" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" data-add-months="1" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 text-[11px] font-bold">+1 Bln</button>
+              <button type="button" data-add-months="6" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 text-[11px] font-bold">+6 Bln</button>
+              <button type="button" data-add-months="12" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 text-[11px] font-bold">+1 Thn</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="editLolosMode" class="block text-xs font-bold text-slate-700 mb-1">Mode Lapor Lolos Job Siswa</label>
+          <select id="editLolosMode" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="KONFIRMASI">KONFIRMASI (Menunggu validasi Editor — Direkomendasikan)</option>
+            <option value="AUTO">AUTO (Langsung Lolos Job)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="editNotes" class="block text-xs font-bold text-slate-700 mb-1">Catatan Owner (Internal)</label>
+          <textarea id="editNotes" rows="3" placeholder="Mis: Paket Pro tahunan, jatuh tempo tiap tanggal 1..." class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="editClientModal" class="px-4 py-2.5 rounded-xl text-sm font-bold btn-3d-white">Batal</button>
+          <button type="submit" id="btnSaveEditClient" class="px-5 py-2.5 rounded-xl text-sm font-bold btn-3d-blue inline-flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CREATE NEW CLIENT ==================== -->
+  <div id="createClientModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-blue-200 w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 header-executive text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-extrabold text-base">Tambah LPK Klien Baru</h2>
+          <p class="text-xs text-blue-200">Pastikan Sheet &amp; Folder Drive klien sudah di-share Editor ke akun GAS</p>
+        </div>
+        <button type="button" data-close-modal="createClientModal" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="createClientForm" class="p-5 overflow-y-auto space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newNamaKlien" class="block text-xs font-bold text-slate-700 mb-1">Nama LPK Klien *</label>
+            <input id="newNamaKlien" type="text" required placeholder="Contoh: LPK Sakura Nusantara" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="newClientSlug" class="block text-xs font-bold text-slate-700 mb-1">Slug URL (unik, huruf kecil) *</label>
+            <input id="newClientSlug" type="text" required placeholder="lpk-sakura" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newSpreadsheetId" class="block text-xs font-bold text-slate-700 mb-1">Google Spreadsheet ID *</label>
+            <input id="newSpreadsheetId" type="text" required placeholder="1SxYe-GMgMACw..." class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs" />
+          </div>
+          <div>
+            <label for="newDriveFolderId" class="block text-xs font-bold text-slate-700 mb-1">Google Drive Folder ID *</label>
+            <input id="newDriveFolderId" type="text" required placeholder="1iRcR0reFbAi..." class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newEditorUser" class="block text-xs font-bold text-slate-700 mb-1">Username Editor *</label>
+            <input id="newEditorUser" type="text" required placeholder="admin-sakura" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="newEditorPin" class="block text-xs font-bold text-slate-700 mb-1">PIN Editor (6 Digit) *</label>
+            <input id="newEditorPin" type="text" required pattern="[0-9]{4,8}" placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newAiLimit" class="block text-xs font-bold text-slate-700 mb-1">Kuota Token AI / Bulan</label>
+            <input id="newAiLimit" type="number" value="1000000" min="0" step="50000" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="newExpiredAt" class="block text-xs font-bold text-slate-700 mb-1">Masa Aktif Hingga</label>
+            <input id="newExpiredAt" type="date" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs font-semibold text-slate-700">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="newSysActive" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+            <span>Sistem Aktif</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="newAiEnabled" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+            <span>AI Gemini ON</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="newAddonMapping" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
+            <span>Addon Mapping CV</span>
+          </label>
+        </div>
+
+        <div>
+          <label for="newNotes" class="block text-xs font-bold text-slate-700 mb-1">Catatan Internal</label>
+          <input id="newNotes" type="text" placeholder="Paket, PIC LPK, atau catatan pembayaran..." class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="createClientModal" class="px-4 py-2.5 rounded-xl text-sm font-bold btn-3d-white">Batal</button>
+          <button type="submit" id="btnSubmitCreateClient" class="px-5 py-2.5 rounded-xl text-sm font-bold btn-3d-blue inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Simpan &amp; Daftarkan Klien</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_API_BASE = 'https://api-cv.neexasystem.com';
+      const DEFAULT_PORTAL_BASE = 'https://hanil-japanese-cv.neexasystem.com';
+      const STORAGE_TOKEN_KEY = 'neexa_superadmin_token';
+      const STORAGE_API_KEY = 'neexa_superadmin_api_base';
+      const STORAGE_PORTAL_KEY = 'neexa_superadmin_portal_base';
+      const USD_TO_IDR = 16200;
+
+      // Application State
+      const state = {
+        token: '',
+        isDemo: false,
+        apiBase: DEFAULT_API_BASE,
+        portalBase: DEFAULT_PORTAL_BASE,
+        activeTab: 'clients',
+        clients: [],
+        tokenLogs: [],
+        selectedMonth: getCurrentMonthKey(),
+        searchQuery: '',
+        statusFilter: 'ALL',
+        tokenClientFilter: 'ALL',
+        loadingClients: false,
+        loadingTokens: false
+      };
+
+      // Realistic Demo Dataset for Instant Preview
+      function getDemoClients() {
+        return [
+          {
+            client_id: 'CLI-001',
+            client_slug: 'lpk-demo',
+            nama_klien: 'LPK HANIL JAPANESE & KOREAN CENTER',
+            spreadsheet_id: '1SxYe-GMgMACw_lMwBIuK1IpL-clWHtJuIueAHGwugts',
+            drive_folder_id: '1iRcR0reFbAiBiFDOgkCOjZyTU5acK-A6',
+            editor_username: 'admin-hanil',
+            system_active: 'TRUE',
+            ai_enabled: 'TRUE',
+            addon_cv_mapping: 'FALSE',
+            ai_monthly_limit: 1000000,
+            lolos_job_mode: 'KONFIRMASI',
+            expired_at: '2027-12-31',
+            notes: 'Klien utama percontohan • Paket Pro + Gemini AI'
+          },
+          {
+            client_id: 'CLI-002',
+            client_slug: 'lpk-sakura-solo',
+            nama_klien: 'LPK SAKURA MANDIRI SURAKARTA',
+            spreadsheet_id: '1AbCdEfGhIjKlMnOpQrStUvWxYz012345',
+            drive_folder_id: '1ZyXwVuTsRqPoNmLkJiHgFeDcBa987654',
+            editor_username: 'editor-sakura',
+            system_active: 'TRUE',
+            ai_enabled: 'FALSE',
+            addon_cv_mapping: 'FALSE',
+            ai_monthly_limit: 500000,
+            lolos_job_mode: 'KONFIRMASI',
+            expired_at: '2027-01-10',
+            notes: 'Paket Standar Non-AI • Jatuh tempo awal bulan'
+          }
+        ];
+      }
+
+      function getDemoTokenLogs(monthKey) {
+        return [
+          {
+            log_id: 'LOG-1001',
+            timestamp: monthKey + '-28T14:22:10+07:00',
+            month_key: monthKey,
+            client_id: 'CLI-001',
+            student_id: 'SIM-001',
+            action_type: 'ai_process_cv',
+            model_name: 'gemini-2.5-flash',
+            input_tokens: 2140,
+            output_tokens: 1480,
+            total_tokens: 3620,
+            est_cost_usd: 0.00434,
+            est_cost_idr: 70
+          },
+          {
+            log_id: 'LOG-1002',
+            timestamp: monthKey + '-28T15:05:41+07:00',
+            month_key: monthKey,
+            client_id: 'CLI-001',
+            student_id: 'SIM-002',
+            action_type: 'ai_process_cv',
+            model_name: 'gemini-2.5-flash',
+            input_tokens: 1980,
+            output_tokens: 1320,
+            total_tokens: 3300,
+            est_cost_usd: 0.00390,
+            est_cost_idr: 63
+          },
+          {
+            log_id: 'LOG-1003',
+            timestamp: monthKey + '-29T09:12:04+07:00',
+            month_key: monthKey,
+            client_id: 'CLI-001',
+            student_id: 'SIM-003',
+            action_type: 'ai_komentar_sensei',
+            model_name: 'gemini-2.5-flash',
+            input_tokens: 920,
+            output_tokens: 410,
+            total_tokens: 1330,
+            est_cost_usd: 0.00130,
+            est_cost_idr: 21
+          }
+        ];
+      }
+
+      // Safe Storage Helpers
+      function safeGetStorage(key, fallback) {
+        try {
+          const val = sessionStorage.getItem(key) || localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetSession(key, val) {
+        try {
+          sessionStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function safeRemoveSession(key) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function safeSetLocal(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // Formatting & Utility Helpers
+      function getCurrentMonthKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        return y + '-' + m;
+      }
+
+      function isTruthy(val) {
+        if (val === true || val === 1) return true;
+        if (val === false || val === 0 || val === null || val === undefined) return false;
+        const s = String(val).trim().toUpperCase();
+        return s === 'TRUE' || s === 'YES' || s === 'ON' || s === '1' || s === 'AKTIF';
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNumber(n) {
+        const num = Number(n) || 0;
+        return new Intl.NumberFormat('id-ID').format(Math.round(num));
+      }
+
+      function formatIdr(n) {
+        const num = Number(n) || 0;
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(num));
+      }
+
+      function getDaysUntil(dateStr) {
+        if (!dateStr) return null;
+        const clean = String(dateStr).trim().slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) return null;
+        const target = new Date(clean + 'T23:59:59');
+        const now = new Date();
+        return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      // Toast Notification
+      function showToast(message, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const styles = {
+          success: 'bg-emerald-600 text-white border-emerald-700',
+          error: 'bg-red-600 text-white border-red-700',
+          warning: 'bg-amber-500 text-white border-amber-600',
+          info: 'bg-blue-700 text-white border-blue-800'
+        };
+        el.className = 'pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-200 ' + (styles[type] || styles.info);
+        el.innerHTML = '<span>' + escapeHtml(message) + '</span>';
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 3400);
+      }
+
+      // Clipboard Copy with execCommand Fallback
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || 'Berhasil disalin!', 'success');
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Berhasil disalin!', 'success');
+        } catch (e) {
+          showToast('Gagal menyalin otomatis. Salin manual: ' + text, 'warning');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // API Fetch Helper
+      async function apiFetch(path, options) {
+        const opts = options || {};
+        const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        if (state.token) {
+          headers['Authorization'] = 'Bearer ' + state.token;
+        }
+        const url = state.apiBase.replace(/\/+$/, '') + path;
+        const res = await fetch(url, Object.assign({}, opts, { headers: headers }));
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (e) {
+          data = { ok: false, error: 'Respon server bukan JSON (HTTP ' + res.status + ')' };
+        }
+        if (res.status === 401 && path !== '/api/admin/login') {
+          handleLogout('Sesi Super Admin berakhir. Silakan login kembali.');
+          throw new Error('Unauthorized');
+        }
+        if (!res.ok || (data && data.ok === false)) {
+          const err = new Error((data && data.error) || ('HTTP Error ' + res.status));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      // Auth & Navigation
+      function showDashboard() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+
+        const modeBadge = document.getElementById('modeBadge');
+        const demoBanner = document.getElementById('demoBanner');
+        if (state.isDemo) {
+          modeBadge.textContent = 'MODE DEMO';
+          modeBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400/25 text-amber-200 border border-amber-300/40';
+          demoBanner.classList.remove('hidden');
+        } else {
+          modeBadge.textContent = 'LIVE API';
+          modeBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/30';
+          demoBanner.classList.add('hidden');
+        }
+
+        document.getElementById('guideApiUrl').textContent = state.apiBase;
+        document.getElementById('tokenMonthInput').value = state.selectedMonth;
+        switchTab(state.activeTab);
+        refreshIcons();
+      }
+
+      function handleLogout(reason) {
+        state.token = '';
+        state.isDemo = false;
+        safeRemoveSession(STORAGE_TOKEN_KEY);
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('adminPasswordInput').value = '';
+        if (reason) showToast(reason, 'info');
+        refreshIcons();
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        document.getElementById('tabClients').classList.toggle('hidden', tabName !== 'clients');
+        document.getElementById('tabTokens').classList.toggle('hidden', tabName !== 'tokens');
+        document.getElementById('tabGuide').classList.toggle('hidden', tabName !== 'guide');
+        refreshIcons();
+      }
+
+      // Data Loading
+      async function loadAllData() {
+        if (state.isDemo) {
+          state.clients = getDemoClients();
+          state.tokenLogs = getDemoTokenLogs(state.selectedMonth);
+          populateTokenClientFilter();
+          renderKpis();
+          renderClients();
+          renderTokenLogs();
+          return;
+        }
+
+        await Promise.all([loadClients(), loadTokenLogs()]);
+      }
+
+      async function loadClients() {
+        state.loadingClients = true;
+        renderClients();
+        try {
+          const res = await apiFetch('/api/admin/clients', { method: 'GET' });
+          state.clients = Array.isArray(res.data) ? res.data : (Array.isArray(res.clients) ? res.clients : []);
+          populateTokenClientFilter();
+          renderKpis();
+        } catch (err) {
+          if (err.message !== 'Unauthorized') {
+            showToast('Gagal memuat daftar klien: ' + err.message, 'error');
+          }
+        } finally {
+          state.loadingClients = false;
+          renderClients();
+        }
+      }
+
+      async function loadTokenLogs() {
+        state.loadingTokens = true;
+        renderTokenLogs();
+        try {
+          const month = state.selectedMonth || getCurrentMonthKey();
+          let query = '?month=' + encodeURIComponent(month);
+          if (state.tokenClientFilter && state.tokenClientFilter !== 'ALL') {
+            query += '&client_id=' + encodeURIComponent(state.tokenClientFilter);
+          }
+          const res = await apiFetch('/api/admin/tokens' + query, { method: 'GET' });
+          state.tokenLogs = Array.isArray(res.data) ? res.data : (Array.isArray(res.logs) ? res.logs : []);
+          renderKpis();
+        } catch (err) {
+          if (err.message !== 'Unauthorized') {
+            showToast('Gagal memuat log token AI: ' + err.message, 'error');
+          }
+        } finally {
+          state.loadingTokens = false;
+          renderTokenLogs();
+        }
+      }
+
+      // Token Usage Map per Client
+      function getClientTokenUsageMap() {
+        const map = {};
+        state.tokenLogs.forEach(function (log) {
+          const cid = String(log.client_id || '');
+          const tot = Number(log.total_tokens) || ((Number(log.input_tokens) || 0) + (Number(log.output_tokens) || 0));
+          map[cid] = (map[cid] || 0) + tot;
+        });
+        return map;
+      }
+
+      // Render KPIs
+      function renderKpis() {
+        const totalClients = state.clients.length;
+        const activeClients = state.clients.filter(function (c) { return isTruthy(c.system_active); }).length;
+        const aiClients = state.clients.filter(function (c) { return isTruthy(c.ai_enabled); }).length;
+
+        let totalTokens = 0;
+        let totalUsd = 0;
+        let totalIdr = 0;
+        state.tokenLogs.forEach(function (log) {
+          const tot = Number(log.total_tokens) || ((Number(log.input_tokens) || 0) + (Number(log.output_tokens) || 0));
+          totalTokens += tot;
+          const usd = Number(log.est_cost_usd) || 0;
+          const idr = Number(log.est_cost_idr) || (usd * USD_TO_IDR);
+          totalUsd += usd;
+          totalIdr += idr;
+        });
+
+        document.getElementById('kpiActiveClients').textContent = activeClients + ' / ' + totalClients;
+        document.getElementById('kpiActiveSub').textContent = (totalClients - activeClients) + ' klien nonaktif';
+        document.getElementById('kpiAiClients').textContent = aiClients + ' / ' + totalClients;
+        document.getElementById('kpiMonthTokens').textContent = formatNumber(totalTokens);
+        document.getElementById('kpiMonthTokensSub').textContent = 'Periode ' + state.selectedMonth;
+        document.getElementById('kpiMonthCostIdr').textContent = formatIdr(totalIdr);
+        document.getElementById('kpiMonthCostUsd').textContent = '$' + totalUsd.toFixed(4) + ' USD';
+      }
+
+      // Render Clients List
+      function renderClients() {
+        const container = document.getElementById('clientsListContainer');
+        if (state.loadingClients && state.clients.length === 0) {
+          container.innerHTML = '<div class="col-span-full card-panel p-10 text-center text-slate-500 text-sm font-medium">Memuat daftar klien LPK dari server...</div>';
+          return;
+        }
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const f = state.statusFilter;
+        const usageMap = getClientTokenUsageMap();
+
+        const filtered = state.clients.filter(function (c) {
+          const matchText = !q ||
+            String(c.nama_klien || '').toLowerCase().includes(q) ||
+            String(c.client_slug || '').toLowerCase().includes(q) ||
+            String(c.client_id || '').toLowerCase().includes(q);
+          if (!matchText) return false;
+
+          if (f === 'ACTIVE') return isTruthy(c.system_active);
+          if (f === 'AI_ON') return isTruthy(c.ai_enabled);
+          if (f === 'EXPIRING') {
+            const days = getDaysUntil(c.expired_at);
+            return days !== null && days <= 14;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="col-span-full card-panel p-10 text-center text-slate-500 text-sm">Tidak ada klien LPK yang cocok dengan filter pencarian.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (c) {
+          const cid = escapeHtml(c.client_id || '');
+          const slug = escapeHtml(c.client_slug || '');
+          const name = escapeHtml(c.nama_klien || 'Tanpa Nama');
+          const sysOn = isTruthy(c.system_active);
+          const aiOn = isTruthy(c.ai_enabled);
+          const addonOn = isTruthy(c.addon_cv_mapping);
+          const limit = Number(c.ai_monthly_limit) || 0;
+          const used = usageMap[c.client_id] || 0;
+          const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+          const barColor = pct >= 90 ? 'bg-red-500' : (pct >= 70 ? 'bg-amber-500' : 'bg-blue-600');
+
+          const daysLeft = getDaysUntil(c.expired_at);
+          let expBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Tanpa Batas</span>';
+          if (daysLeft !== null) {
+            if (daysLeft < 0) {
+              expBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">EXPIRED (' + escapeHtml(c.expired_at) + ')</span>';
+            } else if (daysLeft <= 14) {
+              expBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Sisa ' + daysLeft + ' hari (' + escapeHtml(c.expired_at) + ')</span>';
+            } else {
+              expBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">Aktif s/d ' + escapeHtml(c.expired_at) + '</span>';
+            }
+          }
+
+          const statusPill = sysOn
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">AKTIF</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">NONAKTIF</span>';
+
+          return '' +
+            '<article class="card-panel p-5 flex flex-col justify-between gap-4">' +
+              '<div class="space-y-3.5">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex items-center gap-2 flex-wrap">' +
+                      '<span class="font-mono text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">' + cid + '</span>' +
+                      statusPill +
+                      expBadge +
+                    '</div>' +
+                    '<h3 class="text-base font-extrabold text-slate-900 mt-1.5 leading-snug">' + name + '</h3>' +
+                    '<div class="text-xs text-slate-500 font-mono mt-0.5">slug: <strong>' + slug + '</strong> • editor: ' + escapeHtml(c.editor_username || '-') + '</div>' +
+                  '</div>' +
+                  '<button type="button" data-action="edit-client" data-client-id="' + cid + '" class="px-3 py-1.5 rounded-xl text-xs font-bold btn-3d-white inline-flex items-center gap-1 shrink-0">' +
+                    '<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Edit' +
+                  '</button>' +
+                '</div>' +
+
+                '<!-- 3 TOGGLE SWITCHES -->' +
+                '<div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-blue-50/60 border border-blue-100">' +
+                  '<div class="flex flex-col items-center text-center gap-1.5">' +
+                    '<span class="text-[10px] font-bold uppercase text-slate-600">Sistem</span>' +
+                    '<button type="button" role="switch" aria-checked="' + sysOn + '" data-toggle-field="system_active" data-client-id="' + cid + '" data-on="' + sysOn + '" class="toggle-switch toggle-emerald">' +
+                      '<span class="toggle-knob"></span>' +
+                    '</button>' +
+                    '<span class="text-[10px] font-bold ' + (sysOn ? 'text-emerald-700' : 'text-slate-400') + '">' + (sysOn ? 'ON' : 'OFF') + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-col items-center text-center gap-1.5 border-x border-blue-200/70 px-1">' +
+                    '<span class="text-[10px] font-bold uppercase text-slate-600">AI Gemini</span>' +
+                    '<button type="button" role="switch" aria-checked="' + aiOn + '" data-toggle-field="ai_enabled" data-client-id="' + cid + '" data-on="' + aiOn + '" class="toggle-switch">' +
+                      '<span class="toggle-knob"></span>' +
+                    '</button>' +
+                    '<span class="text-[10px] font-bold ' + (aiOn ? 'text-blue-700' : 'text-slate-400') + '">' + (aiOn ? 'ON' : 'OFF') + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-col items-center text-center gap-1.5">' +
+                    '<span class="text-[10px] font-bold uppercase text-slate-600">Mapping CV</span>' +
+                    '<button type="button" role="switch" aria-checked="' + addonOn + '" data-toggle-field="addon_cv_mapping" data-client-id="' + cid + '" data-on="' + addonOn + '" class="toggle-switch toggle-indigo">' +
+                      '<span class="toggle-knob"></span>' +
+                    '</button>' +
+                    '<span class="text-[10px] font-bold ' + (addonOn ? 'text-indigo-700' : 'text-slate-400') + '">' + (addonOn ? 'ON' : 'OFF') + '</span>' +
+                  '</div>' +
+                '</div>' +
+
+                '<!-- QUOTA PROGRESS -->' +
+                '<div class="space-y-1.5">' +
+                  '<div class="flex items-center justify-between text-xs">' +
+                    '<span class="font-semibold text-slate-600">Kuota Token AI (' + escapeHtml(state.selectedMonth) + ')</span>' +
+                    '<span class="font-bold text-slate-900">' + formatNumber(used) + ' / ' + formatNumber(limit) + ' (' + pct + '%)</span>' +
+                  '</div>' +
+                  '<div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">' +
+                    '<div class="h-full rounded-full ' + barColor + ' transition-all" style="width:' + pct + '%"></div>' +
+                  '</div>' +
+                '</div>' +
+
+                (c.notes ? '<p class="text-xs text-slate-600 bg-slate-50 rounded-lg px-3 py-2 border border-slate-100"><strong class="text-slate-700">Catatan:</strong> ' + escapeHtml(c.notes) + '</p>' : '') +
+              '</div>' +
+
+              '<!-- ACTION BAR -->' +
+              '<div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap gap-1.5">' +
+                  '<button type="button" data-action="copy-siswa" data-slug="' + slug + '" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold inline-flex items-center gap-1">' +
+                    '<i data-lucide="link" class="w-3.5 h-3.5"></i> Link Siswa' +
+                  '</button>' +
+                  '<button type="button" data-action="copy-editor" data-slug="' + slug + '" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold inline-flex items-center gap-1">' +
+                    '<i data-lucide="shield" class="w-3.5 h-3.5"></i> Link Editor' +
+                  '</button>' +
+                '</div>' +
+                '<button type="button" data-action="quick-topup" data-client-id="' + cid + '" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold inline-flex items-center gap-1">' +
+                  '<i data-lucide="zap" class="w-3.5 h-3.5"></i> +500k Token' +
+                '</button>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+
+        refreshIcons();
+      }
+
+      // Toggle Switch Handler
+      async function handleClientToggle(btn) {
+        const clientId = btn.getAttribute('data-client-id');
+        const field = btn.getAttribute('data-toggle-field');
+        const client = state.clients.find(function (c) { return String(c.client_id) === String(clientId); });
+        if (!client) return;
+
+        const prevVal = isTruthy(client[field]);
+        const nextVal = !prevVal;
+
+        btn.disabled = true;
+        client[field] = nextVal ? 'TRUE' : 'FALSE';
+        renderKpis();
+        renderClients();
+
+        if (state.isDemo) {
+          showToast('Mode Demo: ' + field + ' diubah ke ' + (nextVal ? 'ON' : 'OFF'), 'info');
+          return;
+        }
+
+        try {
+          const payload = { client_id: client.client_id };
+          payload[field] = nextVal;
+          await apiFetch('/api/admin/client/update', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          showToast(client.nama_klien + ': ' + field + ' → ' + (nextVal ? 'ON' : 'OFF'), 'success');
+        } catch (err) {
+          client[field] = prevVal ? 'TRUE' : 'FALSE';
+          renderKpis();
+          renderClients();
+          showToast('Gagal menyimpan perubahan: ' + err.message, 'error');
+        }
+      }
+
+      // Quick +500k Top-Up Handler
+      async function handleQuickTopUp(clientId) {
+        const client = state.clients.find(function (c) { return String(c.client_id) === String(clientId); });
+        if (!client) return;
+        const prevLimit = Number(client.ai_monthly_limit) || 0;
+        const nextLimit = prevLimit + 500000;
+        client.ai_monthly_limit = nextLimit;
+        renderClients();
+
+        if (state.isDemo) {
+          showToast('Mode Demo: Kuota ' + client.nama_klien + ' naik ke ' + formatNumber(nextLimit), 'success');
+          return;
+        }
+
+        try {
+          await apiFetch('/api/admin/client/update', {
+            method: 'POST',
+            body: JSON.stringify({
+              client_id: client.client_id,
+              ai_monthly_limit: nextLimit
+            })
+          });
+          showToast('Kuota ' + client.nama_klien + ' bertambah +500.000 token!', 'success');
+        } catch (err) {
+          client.ai_monthly_limit = prevLimit;
+          renderClients();
+          showToast('Gagal top-up kuota: ' + err.message, 'error');
+        }
+      }
+
+      // Edit Modal
+      function openEditModal(clientId) {
+        const client = state.clients.find(function (c) { return String(c.client_id) === String(clientId); });
+        if (!client) return;
+        document.getElementById('editClientId').value = client.client_id;
+        document.getElementById('editModalSubtitle').textContent = client.nama_klien + ' (' + client.client_slug + ')';
+        document.getElementById('editAiLimit').value = Number(client.ai_monthly_limit) || 0;
+        document.getElementById('editExpiredAt').value = client.expired_at ? String(client.expired_at).slice(0, 10) : '';
+        document.getElementById('editLolosMode').value = (client.lolos_job_mode || 'KONFIRMASI').toUpperCase();
+        document.getElementById('editNotes').value = client.notes || '';
+        document.getElementById('editClientModal').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      async function handleSaveEditClient(e) {
+        e.preventDefault();
+        const clientId = document.getElementById('editClientId').value;
+        const client = state.clients.find(function (c) { return String(c.client_id) === String(clientId); });
+        if (!client) return;
+
+        const payload = {
+          client_id: clientId,
+          ai_monthly_limit: Number(document.getElementById('editAiLimit').value) || 0,
+          expired_at: document.getElementById('editExpiredAt').value || '',
+          lolos_job_mode: document.getElementById('editLolosMode').value || 'KONFIRMASI',
+          notes: document.getElementById('editNotes').value.trim()
+        };
+
+        const btn = document.getElementById('btnSaveEditClient');
+        btn.disabled = true;
+
+        if (state.isDemo) {
+          Object.assign(client, payload);
+          btn.disabled = false;
+          closeModal('editClientModal');
+          renderClients();
+          showToast('Mode Demo: Konfigurasi klien diperbarui.', 'success');
+          return;
+        }
+
+        try {
+          await apiFetch('/api/admin/client/update', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          Object.assign(client, payload);
+          closeModal('editClientModal');
+          renderClients();
+          showToast('Konfigurasi ' + client.nama_klien + ' berhasil disimpan!', 'success');
+        } catch (err) {
+          showToast('Gagal menyimpan: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // Create Client Modal
+      function openCreateModal() {
+        document.getElementById('createClientForm').reset();
+        document.getElementById('newAiLimit').value = '1000000';
+        const nextYear = new Date();
+        nextYear.setFullYear(nextYear.getFullYear() + 1);
+        document.getElementById('newExpiredAt').value = nextYear.toISOString().slice(0, 10);
+        document.getElementById('createClientModal').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      async function handleCreateClient(e) {
+        e.preventDefault();
+        const payload = {
+          nama_klien: document.getElementById('newNamaKlien').value.trim(),
+          client_slug: slugify(document.getElementById('newClientSlug').value.trim()),
+          spreadsheet_id: document.getElementById('newSpreadsheetId').value.trim(),
+          drive_folder_id: document.getElementById('newDriveFolderId').value.trim(),
+          editor_username: document.getElementById('newEditorUser').value.trim(),
+          editor_pin: document.getElementById('newEditorPin').value.trim(),
+          ai_monthly_limit: Number(document.getElementById('newAiLimit').value) || 1000000,
+          expired_at: document.getElementById('newExpiredAt').value || '',
+          system_active: document.getElementById('newSysActive').checked,
+          ai_enabled: document.getElementById('newAiEnabled').checked,
+          addon_cv_mapping: document.getElementById('newAddonMapping').checked,
+          lolos_job_mode: 'KONFIRMASI',
+          notes: document.getElementById('newNotes').value.trim()
+        };
+
+        if (!payload.nama_klien || !payload.client_slug) {
+          showToast('Nama LPK dan Slug wajib diisi.', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitCreateClient');
+        btn.disabled = true;
+
+        if (state.isDemo) {
+          const newId = 'CLI-' + String(state.clients.length + 1).padStart(3, '0');
+          state.clients.push(Object.assign({ client_id: newId }, payload, {
+            system_active: payload.system_active ? 'TRUE' : 'FALSE',
+            ai_enabled: payload.ai_enabled ? 'TRUE' : 'FALSE',
+            addon_cv_mapping: payload.addon_cv_mapping ? 'TRUE' : 'FALSE'
+          }));
+          btn.disabled = false;
+          closeModal('createClientModal');
+          populateTokenClientFilter();
+          renderKpis();
+          renderClients();
+          showToast('Mode Demo: Klien ' + payload.nama_klien + ' ditambahkan.', 'success');
+          return;
+        }
+
+        try {
+          await apiFetch('/api/admin/client/create', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          });
+          closeModal('createClientModal');
+          showToast('Klien ' + payload.nama_klien + ' berhasil dibuat & diinisialisasi!', 'success');
+          await loadClients();
+        } catch (err) {
+          if (err.status === 404) {
+            showToast('Endpoint /api/admin/client/create belum di-deploy di Worker. Tambahkan dulu baris di Master Sheet CLIENTS_CONFIG atau deploy update Tahap 5 Worker.', 'warning');
+          } else {
+            showToast('Gagal menambah klien: ' + err.message, 'error');
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function closeModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.add('hidden');
+      }
+
+      // Render Token Logs
+      function populateTokenClientFilter() {
+        const sel = document.getElementById('tokenClientFilter');
+        const currentVal = sel.value || 'ALL';
+        const opts = ['<option value="ALL">Semua Klien</option>'];
+        state.clients.forEach(function (c) {
+          opts.push('<option value="' + escapeHtml(c.client_id) + '">' + escapeHtml(c.client_id + ' — ' + c.nama_klien) + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+        sel.value = currentVal;
+      }
+
+      function renderTokenLogs() {
+        const tbody = document.getElementById('tokenLogTableBody');
+        if (state.loadingTokens && state.tokenLogs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-500">Memuat log penggunaan AI...</td></tr>';
+          return;
+        }
+
+        const filterCid = state.tokenClientFilter;
+        const rows = state.tokenLogs.filter(function (log) {
+          return filterCid === 'ALL' || String(log.client_id) === String(filterCid);
+        });
+
+        let sumIn = 0;
+        let sumOut = 0;
+        let sumUsd = 0;
+        let sumIdr = 0;
+        rows.forEach(function (r) {
+          sumIn += Number(r.input_tokens) || 0;
+          sumOut += Number(r.output_tokens) || 0;
+          const usd = Number(r.est_cost_usd) || 0;
+          sumUsd += usd;
+          sumIdr += Number(r.est_cost_idr) || (usd * USD_TO_IDR);
+        });
+
+        document.getElementById('sumLogCount').textContent = formatNumber(rows.length);
+        document.getElementById('sumInputTokens').textContent = formatNumber(sumIn);
+        document.getElementById('sumOutputTokens').textContent = formatNumber(sumOut);
+        document.getElementById('sumCostIdr').textContent = formatIdr(sumIdr);
+        document.getElementById('sumCostUsd').textContent = '$' + sumUsd.toFixed(4) + ' USD';
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">Belum ada log pemakaian AI Gemini pada periode ini.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(function (r) {
+          const inTok = Number(r.input_tokens) || 0;
+          const outTok = Number(r.output_tokens) || 0;
+          const totTok = Number(r.total_tokens) || (inTok + outTok);
+          const usd = Number(r.est_cost_usd) || 0;
+          const idr = Number(r.est_cost_idr) || (usd * USD_TO_IDR);
+          const timeDisplay = String(r.timestamp || '-').replace('T', ' ').slice(0, 19);
+
+          return '' +
+            '<tr class="hover:bg-blue-50/40">' +
+              '<td class="py-3 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">' + escapeHtml(timeDisplay) + '</td>' +
+              '<td class="py-3 px-4 font-bold text-blue-800 whitespace-nowrap">' + escapeHtml(r.client_id || '-') + '</td>' +
+              '<td class="py-3 px-4 font-mono text-xs text-slate-700 whitespace-nowrap">' + escapeHtml(r.student_id || '-') + '</td>' +
+              '<td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold">' + escapeHtml(r.action_type || 'ai_process') + '</span></td>' +
+              '<td class="py-3 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">' + escapeHtml(r.model_name || 'gemini-2.5-flash') + '</td>' +
+              '<td class="py-3 px-4 text-right font-mono text-xs text-slate-600 whitespace-nowrap">' + formatNumber(inTok) + ' / ' + formatNumber(outTok) + '</td>' +
+              '<td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">' + formatNumber(totTok) + '</td>' +
+              '<td class="py-3 px-4 text-right whitespace-nowrap">' +
+                '<div class="font-bold text-emerald-700">' + formatIdr(idr) + '</div>' +
+                '<div class="text-[10px] text-slate-400">$' + usd.toFixed(4) + '</div>' +
+              '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      // Export CSV
+      function exportTokenLogsCsv() {
+        if (state.tokenLogs.length === 0) {
+          showToast('Tidak ada data log untuk diexport.', 'warning');
+          return;
+        }
+        const headers = ['log_id', 'timestamp', 'month_key', 'client_id', 'student_id', 'action_type', 'model_name', 'input_tokens', 'output_tokens', 'total_tokens', 'est_cost_usd', 'est_cost_idr'];
+        const csvLines = [headers.join(',')];
+        state.tokenLogs.forEach(function (row) {
+          const line = headers.map(function (h) {
+            const val = String(row[h] === null || row[h] === undefined ? '' : row[h]).replace(/"/g, '""');
+            return '"' + val + '"';
+          }).join(',');
+          csvLines.push(line);
+        });
+        const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AI_USAGE_LOG_' + state.selectedMonth + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV Log Token berhasil diunduh!', 'success');
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Toggle password visibility
+        document.getElementById('togglePwdBtn').addEventListener('click', function () {
+          const inp = document.getElementById('adminPasswordInput');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        // Toggle API config
+        document.getElementById('toggleApiConfigBtn').addEventListener('click', function () {
+          document.getElementById('apiConfigBox').classList.toggle('hidden');
+        });
+
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const pwd = document.getElementById('adminPasswordInput').value;
+          const apiBase = document.getElementById('apiBaseInput').value.trim() || DEFAULT_API_BASE;
+          const portalBase = document.getElementById('portalBaseInput').value.trim() || DEFAULT_PORTAL_BASE;
+          const errBox = document.getElementById('loginErrorBox');
+          const errMsg = document.getElementById('loginErrorMsg');
+          const btn = document.getElementById('btnLoginSubmit');
+
+          errBox.classList.add('hidden');
+          btn.disabled = true;
+          state.apiBase = apiBase;
+          state.portalBase = portalBase;
+          safeSetLocal(STORAGE_API_KEY, apiBase);
+          safeSetLocal(STORAGE_PORTAL_KEY, portalBase);
+
+          try {
+            const res = await apiFetch('/api/admin/login', {
+              method: 'POST',
+              body: JSON.stringify({ password: pwd })
+            });
+            state.token = res.token || (res.data && res.data.token) || '';
+            if (!state.token) throw new Error('Token tidak diterima dari server.');
+            state.isDemo = false;
+            safeSetSession(STORAGE_TOKEN_KEY, state.token);
+            showDashboard();
+            showToast('Login Super Admin berhasil!', 'success');
+            await loadAllData();
+          } catch (err) {
+            errMsg.textContent = err.message || 'Gagal login. Periksa password atau koneksi API.';
+            errBox.classList.remove('hidden');
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        // Demo Mode
+        document.getElementById('btnDemoMode').addEventListener('click', function () {
+          state.isDemo = true;
+          state.token = '';
+          showDashboard();
+          loadAllData();
+          showToast('Masuk Mode Preview / Demo.', 'info');
+        });
+
+        document.getElementById('btnExitDemoToLogin').addEventListener('click', function () {
+          handleLogout();
+        });
+
+        document.getElementById('btnLogout').addEventListener('click', function () {
+          handleLogout('Anda telah keluar dari Super Admin.');
+        });
+
+        document.getElementById('btnRefreshAll').addEventListener('click', function () {
+          loadAllData();
+          showToast('Data diperbarui.', 'info');
+        });
+
+        // Tab Switching
+        document.querySelectorAll('.tab-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        // Client search & filter
+        document.getElementById('clientSearchInput').addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          renderClients();
+        });
+
+        document.getElementById('clientFilterSelect').addEventListener('change', function (e) {
+          state.statusFilter = e.target.value;
+          renderClients();
+        });
+
+        // Delegated Client Card Actions
+        document.getElementById('clientsListContainer').addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('[data-toggle-field]');
+          if (toggleBtn) {
+            handleClientToggle(toggleBtn);
+            return;
+          }
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+          const action = actionBtn.getAttribute('data-action');
+          const cid = actionBtn.getAttribute('data-client-id');
+          const slug = actionBtn.getAttribute('data-slug');
+          const base = state.portalBase.replace(/\/+$/, '');
+
+          if (action === 'edit-client') {
+            openEditModal(cid);
+          } else if (action === 'quick-topup') {
+            handleQuickTopUp(cid);
+          } else if (action === 'copy-siswa') {
+            copyText(base + '/?client=' + encodeURIComponent(slug), 'Link Portal Siswa disalin!');
+          } else if (action === 'copy-editor') {
+            copyText(base + '/editor/?client=' + encodeURIComponent(slug), 'Link Dashboard Editor disalin!');
+          }
+        });
+
+        // Modals
+        document.getElementById('btnOpenCreateClient').addEventListener('click', openCreateModal);
+        document.getElementById('editClientForm').addEventListener('submit', handleSaveEditClient);
+        document.getElementById('createClientForm').addEventListener('submit', handleCreateClient);
+
+        // Auto-slugify new client name
+        document.getElementById('newNamaKlien').addEventListener('input', function (e) {
+          const slugInput = document.getElementById('newClientSlug');
+          if (!slugInput.dataset.manualEdited) {
+            slugInput.value = slugify(e.target.value);
+          }
+        });
+        document.getElementById('newClientSlug').addEventListener('input', function (e) {
+          e.target.dataset.manualEdited = 'true';
+        });
+
+        // Modal Close Buttons & Quick Helpers
+        document.addEventListener('click', function (e) {
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            closeModal(closeBtn.getAttribute('data-close-modal'));
+            return;
+          }
+
+          const addQuotaBtn = e.target.closest('[data-add-quota]');
+          if (addQuotaBtn) {
+            const inp = document.getElementById('editAiLimit');
+            const add = Number(addQuotaBtn.getAttribute('data-add-quota')) || 0;
+            inp.value = (Number(inp.value) || 0) + add;
+            return;
+          }
+
+          const addMonthsBtn = e.target.closest('[data-add-months]');
+          if (addMonthsBtn) {
+            const inp = document.getElementById('editExpiredAt');
+            const months = Number(addMonthsBtn.getAttribute('data-add-months')) || 1;
+            const baseDate = inp.value ? new Date(inp.value + 'T00:00:00') : new Date();
+            baseDate.setMonth(baseDate.getMonth() + months);
+            inp.value = baseDate.toISOString().slice(0, 10);
+            return;
+          }
+
+          const copyTargetBtn = e.target.closest('[data-copy-target]');
+          if (copyTargetBtn) {
+            const targetEl = document.getElementById(copyTargetBtn.getAttribute('data-copy-target'));
+            if (targetEl) copyText(targetEl.textContent.trim(), 'URL disalin!');
+            return;
+          }
+
+          const accTrigger = e.target.closest('.accordion-trigger');
+          if (accTrigger) {
+            const item = accTrigger.closest('.accordion-item');
+            if (item) item.classList.toggle('open');
+          }
+        });
+
+        // Token Logs Controls
+        document.getElementById('btnLoadTokens').addEventListener('click', function () {
+          state.selectedMonth = document.getElementById('tokenMonthInput').value || getCurrentMonthKey();
+          state.tokenClientFilter = document.getElementById('tokenClientFilter').value || 'ALL';
+          loadTokenLogs();
+        });
+        document.getElementById('btnExportTokensCsv').addEventListener('click', exportTokenLogsCsv);
+
+        // Guide Search
+        document.getElementById('guideSearchInput').addEventListener('input', function (e) {
+          const q = e.target.value.trim().toLowerCase();
+          document.querySelectorAll('#guideAccordionList .accordion-item').forEach(function (item) {
+            const text = (item.getAttribute('data-guide-keywords') + ' ' + item.textContent).toLowerCase();
+            const match = !q || text.includes(q);
+            item.classList.toggle('hidden', !match);
+            if (q && match) item.classList.add('open');
+          });
+        });
+      }
+
+      // Init
+      function init() {
+        state.apiBase = safeGetStorage(STORAGE_API_KEY, DEFAULT_API_BASE);
+        state.portalBase = safeGetStorage(STORAGE_PORTAL_KEY, DEFAULT_PORTAL_BASE);
+        document.getElementById('apiBaseInput').value = state.apiBase;
+        document.getElementById('portalBaseInput').value = state.portalBase;
+
+        bindEvents();
+
+        const savedToken = safeGetStorage(STORAGE_TOKEN_KEY, '');
+        if (savedToken) {
+          state.token = savedToken;
+          state.isDemo = false;
+          showDashboard();
+          loadAllData();
+        } else {
+          refreshIcons();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
