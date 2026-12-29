@@ -580,6 +580,22 @@
         </div>
       </div>
 
+      <!-- BANNER HIJAU: FORMULIR DIKUNCI (READ-ONLY) SAAT STATUS LOLOS_JOB -->
+      <div id="lolosLockBanner" class="hidden mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+        <i data-lucide="award" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed min-w-0">
+          <span class="font-bold block">Selamat! Kamu sudah dinyatakan Lolos Job. Formulir CV saat ini dikunci (mode lihat saja). Gunakan menu <strong>Progres Keberangkatan</strong> di Beranda untuk memperbarui tahap kontrak, paspor, MCU, COE, dan visa.</span>
+        </div>
+      </div>
+
+      <!-- BANNER KUNING LEMBUT: CV SUDAH DISETUJUI SENSEI (APPROVED) TAPI MASIH BOLEH DIEDIT -->
+      <div id="approvedEditBanner" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm text-amber-950 leading-relaxed min-w-0">
+          <span class="font-bold block">CV kamu sudah disetujui Sensei. Jika kamu mengubah teks esai (deskripsi kerja, kelebihan/kekurangan, dll.), bagian tersebut akan otomatis dikirim ulang ke Sensei untuk diterjemahkan.</span>
+        </div>
+      </div>
+
       <!-- PROGRESS & PIL LANGKAH (FREEZE / STICKY DI ATAS SAAT SCROLL) -->
       <div id="stepProgressSticky" class="sticky top-0 z-30 -mx-3 sm:mx-0 px-3.5 sm:px-4 py-3 mb-4 bg-white/95 backdrop-blur sm:rounded-2xl border-b sm:border border-[#f0e4e0] shadow-sm">
         <div class="flex items-center justify-between gap-2 text-xs font-bold text-stone-700 mb-2">
@@ -2108,6 +2124,11 @@
 
     async function saveToServer(targetStatus = 'DRAFT', silent = false) {
       if (!state.student_id) return false;
+      // Formulir CV dikunci saat LOLOS_JOB (mode lihat saja): batalkan semua penyimpanan.
+      if (isCvLockedByLolosJob()) {
+        if (!silent) showToast('Formulir CV dikunci karena kamu sudah Lolos Job. Perbarui progres lewat menu Progres Keberangkatan di Beranda.');
+        return false;
+      }
       setSyncStatus('Menyimpan...', 'bg-amber-400');
       saveLocalBackup();
       try {
@@ -2874,6 +2895,59 @@
     // =========================================================================
     // 11. RENDER SCREEN & STEP
     // =========================================================================
+
+    // ---- KUNCI FORMULIR CV SAAT SISWA LOLOS_JOB (MODE LIHAT SAJA) ----
+    function isCvLockedByLolosJob() {
+      return String(state.status_form || '').toUpperCase() === 'LOLOS_JOB';
+    }
+
+    // Kunci semua input/select/textarea/pilihan pada kontainer formulir CV.
+    // Elemen dengan data-allow-when-locked="1" tetap aktif (mis. tombol navigasi langkah).
+    function applyLolosJobReadOnly(isLocked) {
+      const formRoot = document.getElementById('formView') || document.getElementById('studentForm');
+      if (!formRoot) return;
+      const lockables = formRoot.querySelectorAll(
+        'input, select, textarea, button[data-multi-chip], button[data-chip], ' +
+        '#btnAddJob, #btnAddBahasa, #btnAddSsw, #btnAddFam, #btnToggleWilayahManual, ' +
+        '[data-certstatus], [data-del-job], [data-del-bh], [data-del-ssw], [data-del-fam]'
+      );
+      lockables.forEach(el => {
+        if (el.dataset.allowWhenLocked === '1') return;
+        if (isLocked) {
+          // Tandai hanya elemen yang dikunci oleh mode ini, supaya saat dibuka kembali
+          // field yang memang dikunci logika lain (mis. "masih kerja" / domisili sama KTP)
+          // tidak ikut aktif.
+          if (el.disabled) {
+            el.dataset.lockedByLolosJob = '0';
+          } else {
+            el.disabled = true;
+            el.dataset.lockedByLolosJob = '1';
+          }
+        } else if (el.dataset.lockedByLolosJob === '1') {
+          el.disabled = false;
+          delete el.dataset.lockedByLolosJob;
+        }
+      });
+      const saveBtns = formRoot.querySelectorAll('#btnSaveDraft, #btnSubmitForm, .btn-save-cv');
+      saveBtns.forEach(b => { b.style.display = isLocked ? 'none' : ''; });
+    }
+
+    // Tampilkan banner yang sesuai + terapkan kunci. Dipanggil ulang setiap render langkah.
+    function syncCvLockBanners() {
+      const locked = isCvLockedByLolosJob();
+      const approved = String(state.status_form || '').toUpperCase() === 'APPROVED';
+      const lockBanner = document.getElementById('lolosLockBanner');
+      const approvedBanner = document.getElementById('approvedEditBanner');
+      if (lockBanner) lockBanner.classList.toggle('hidden', !locked);
+      if (approvedBanner) approvedBanner.classList.toggle('hidden', !(approved && !locked));
+      applyLolosJobReadOnly(locked);
+
+      // Bilah bawah (di luar #formView): sembunyikan "Simpan Draf" saat terkunci.
+      const saveDraftBtn = document.getElementById('btnSaveDraft');
+      if (saveDraftBtn) saveDraftBtn.classList.toggle('hidden', locked);
+      return locked;
+    }
+
     function updateStatusBadge() {
       const b = document.getElementById('statusBadge');
       const map = {
@@ -2899,6 +2973,8 @@
         const isHired = state.status_form === 'LOLOS_JOB' || state.status_form === 'MENUNGGU_KONFIRMASI_LOLOS';
         lolosLbl.textContent = isHired ? 'Update Info Job' : 'Lolos Job';
       }
+      // Sinkronkan banner + kunci read-only formulir CV mengikuti status terbaru.
+      syncCvLockBanners();
     }
 
     function renderScreen() {
@@ -3548,6 +3624,13 @@
 
       document.getElementById('btnPrev').disabled = s === 1;
       document.getElementById('btnNextLabel').textContent = s === STEPS.length ? 'Kirim Data' : 'Berikutnya';
+      // Terapkan ulang kunci read-only setelah konten langkah dirender (termasuk wilayah/pilihan).
+      const cvLocked = syncCvLockBanners();
+      const nextBtn = document.getElementById('btnNext');
+      if (nextBtn) nextBtn.disabled = Boolean(cvLocked && s === STEPS.length);
+      if (cvLocked && s === STEPS.length) {
+        document.getElementById('btnNextLabel').textContent = 'Formulir Terkunci';
+      }
       lucide.createIcons();
     }
 
