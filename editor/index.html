@@ -628,65 +628,7 @@
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
         <!-- TAB 1: DATA & BERKAS -->
         <div id="tab1" class="modal-tab-pane space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Nama Lengkap (UPPERCASE)</label>
-                <span data-warn-for="fNama" class="warn-pill hidden">⚠ Perlu diisi</span>
-              </div>
-              <input id="fNama" data-check-req="flat" type="text" class="flat-input font-semibold uppercase" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Nama Katakana (JP)</label>
-                <span data-warn-for="fKatakana" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
-              </div>
-              <input id="fKatakana" data-check-jp="flat" type="text" class="flat-input" placeholder="Contoh: ブディ サントソ" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">NIK KTP (16 Digit)</label>
-                <span data-warn-for="fNik" class="warn-pill hidden">⚠ Perlu dicek</span>
-              </div>
-              <input id="fNik" data-check-req="flat" type="text" class="flat-input font-mono" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Kelas JFT</label>
-                <span data-warn-for="fKelas" class="warn-pill hidden">⚠ Perlu diisi</span>
-              </div>
-              <input id="fKelas" data-check-req="flat" type="text" class="flat-input uppercase font-mono" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">No. WhatsApp (08...)</label>
-                <span data-warn-for="fWa" class="warn-pill hidden">⚠ Perlu diisi</span>
-              </div>
-              <input id="fWa" data-check-req="flat" type="text" class="flat-input font-mono" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Email (lowercase)</label>
-                <span data-warn-for="fEmail" class="warn-pill hidden">⚠ Perlu diisi</span>
-              </div>
-              <input id="fEmail" data-check-req="flat" type="email" class="flat-input lowercase" />
-            </div>
-            <div class="sm:col-span-2">
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Alamat KTP Lengkap</label>
-                <span data-warn-for="fAlamatKtp" class="warn-pill hidden">⚠ Perlu diisi</span>
-              </div>
-              <input id="fAlamatKtp" data-check-req="flat" type="text" class="flat-input uppercase" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Sertifikat Bahasa (ID)</label>
-              <input id="fBahasaId" type="text" class="flat-input uppercase" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Bidang SSW 1 (ID)</label>
-              <input id="fSswId" type="text" class="flat-input uppercase" />
-            </div>
-          </div>
+          <div id="bioAccordion" class="space-y-3"></div>
 
           <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -696,7 +638,6 @@
             <div id="mFilesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
         </div>
-
         <!-- TAB 2: ZONA KHUSUS EDITOR & AI -->
         <div id="tab2" class="modal-tab-pane hidden space-y-5">
           <!-- AI CARD (Active when ON, Locked Upsell when OFF) -->
@@ -717,50 +658,25 @@
             </div>
           </div>
 
-          <!-- Translation Pairs with Red Warning Badges -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Pengalaman Kerja 1 — Posisi (ID)</label>
-              <input id="fKerjaId" type="text" class="flat-input uppercase" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Pengalaman Kerja 1 — Posisi (JP)</label>
-                <span data-warn-for="fKerjaJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
-              </div>
-              <input id="fKerjaJp" data-check-jp="flat" data-pair-id="fKerjaId" type="text" class="flat-input" placeholder="Contoh: 食品製造スタッフ" />
-            </div>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Motivasi / Mokuteki (ID)</label>
-              <input id="fMokutekiId" type="text" class="flat-input uppercase" />
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Motivasi / Mokuteki (JP)</label>
-                <span data-warn-for="fMokutekiJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
-              </div>
-              <input id="fMokutekiJp" data-check-jp="flat" data-pair-id="fMokutekiId" type="text" class="flat-input" placeholder="Terjemahan motivasi kerja..." />
-            </div>
-          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Komentar Sensei (Indonesia)</label>
-              <textarea id="fKomentarId" rows="3" class="soft-input" placeholder="Tulis penilaian sikap, kedisiplinan, &amp; kemampuan bahasa..."></textarea>
+              <textarea id="fKomentarId" data-editor-field="editor_komentar_sensei_id" rows="3" class="soft-input" placeholder="Tulis penilaian sikap, kedisiplinan, &amp; kemampuan bahasa..."></textarea>
             </div>
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Komentar Sensei (Bahasa Jepang)</label>
                 <span data-warn-for="fKomentarJp" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
               </div>
-              <textarea id="fKomentarJp" data-check-jp="soft" rows="3" class="soft-input" placeholder="Terjemahan bahasa Jepang (manual atau via AI)..."></textarea>
+              <textarea id="fKomentarJp" data-editor-field="editor_komentar_sensei_jp" data-check-jp="soft" rows="3" class="soft-input" placeholder="Terjemahan bahasa Jepang (manual atau via AI)..."></textarea>
             </div>
           </div>
 
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Catatan Internal Editor (Terisolasi dari Siswa)</label>
-            <input id="fCatatanInternal" type="text" class="soft-input" placeholder="Catatan internal tim LPK..." />
+            <input id="fCatatanInternal" data-editor-field="editor_catatan_internal" type="text" class="soft-input" placeholder="Catatan internal tim LPK..." />
           </div>
 
           <!-- Editor File Uploads -->
@@ -782,6 +698,54 @@
                 <span id="lblEditorExtra" class="text-[11px] text-stone-500 truncate">Pilih file...</span>
                 <input type="file" data-editor-upload="editor_berkas_tambahan_url" class="hidden" />
               </label>
+            </div>
+
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700 pt-2 border-t border-stone-200">Upload Sertifikat JFT / SSW (Khusus Editor)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-stone-200 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-bold text-stone-800">Sertifikat JFT / JLPT</span>
+                  <a id="lnkCertJft" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">Buka ↗</a>
+                </div>
+                <span id="lblCertJft" class="text-[11px] text-stone-500 truncate">Belum ada</span>
+                <label class="cursor-pointer">
+                  <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">Unggah / Ganti</span>
+                  <input type="file" data-editor-upload="file_jft_url" accept="image/*,.pdf" class="hidden" />
+                </label>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-bold text-stone-800">Sertifikat SSW 1</span>
+                  <a id="lnkCertSsw1" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">Buka ↗</a>
+                </div>
+                <span id="lblCertSsw1" class="text-[11px] text-stone-500 truncate">Belum ada</span>
+                <label class="cursor-pointer">
+                  <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">Unggah / Ganti</span>
+                  <input type="file" data-editor-upload="file_ssw1_url" accept="image/*,.pdf" class="hidden" />
+                </label>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-bold text-stone-800">Sertifikat SSW 2</span>
+                  <a id="lnkCertSsw2" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">Buka ↗</a>
+                </div>
+                <span id="lblCertSsw2" class="text-[11px] text-stone-500 truncate">Belum ada</span>
+                <label class="cursor-pointer">
+                  <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">Unggah / Ganti</span>
+                  <input type="file" data-editor-upload="file_ssw2_url" accept="image/*,.pdf" class="hidden" />
+                </label>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-stone-200 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-bold text-stone-800">Sertifikat SSW 3</span>
+                  <a id="lnkCertSsw3" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-full shrink-0">Buka ↗</a>
+                </div>
+                <span id="lblCertSsw3" class="text-[11px] text-stone-500 truncate">Belum ada</span>
+                <label class="cursor-pointer">
+                  <span class="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-[11px] font-bold text-stone-700">Unggah / Ganti</span>
+                  <input type="file" data-editor-upload="file_ssw3_url" accept="image/*,.pdf" class="hidden" />
+                </label>
+              </div>
             </div>
           </div>
         </div>
@@ -1069,6 +1033,358 @@
         BELUM_KEDUANYA: 'Belum Lulus Keduanya'
       }[c] || (c || 'Belum Lulus Keduanya');
     }
+    // ==================== 9-BAGIAN BIODATA ACCORDION (ID <-> JP) ====================
+    const EDITOR_SECTIONS = (function() {
+      function pair(id, jp, label, long) { return { p: [id, jp], label: label, long: !!long }; }
+      function single(k, label, opts) { return Object.assign({ k: k, label: label }, opts || {}); }
+
+      const kerjaFields = [];
+      for (let i = 1; i <= 4; i++) {
+        kerjaFields.push(
+          single('kerja_' + i + '_perusahaan', 'Kerja ' + i + ' — Perusahaan'),
+          pair('kerja_' + i + '_masuk_id', 'kerja_' + i + '_masuk_jp', 'Kerja ' + i + ' — Bulan Masuk'),
+          pair('kerja_' + i + '_keluar_id', 'kerja_' + i + '_keluar_jp', 'Kerja ' + i + ' — Bulan Keluar'),
+          pair('kerja_' + i + '_bidang_id', 'kerja_' + i + '_bidang_jp', 'Kerja ' + i + ' — Bidang'),
+          pair('kerja_' + i + '_posisi_id', 'kerja_' + i + '_posisi_jp', 'Kerja ' + i + ' — Posisi'),
+          pair('kerja_' + i + '_deskripsi_id', 'kerja_' + i + '_deskripsi_jp', 'Kerja ' + i + ' — Deskripsi', true),
+          single('kerja_' + i + '_gaji', 'Kerja ' + i + ' — Gaji'),
+          pair('kerja_' + i + '_alasan_berhenti_id', 'kerja_' + i + '_alasan_berhenti_jp', 'Kerja ' + i + ' — Alasan Berhenti'),
+          single('kerja_' + i + '_alamat', 'Kerja ' + i + ' — Alamat')
+        );
+      }
+      kerjaFields.push(single('kerja_tambahan', 'Pengalaman Kerja Tambahan (overflow)', { long: true }));
+
+      const keluargaFields = [];
+      for (let i = 1; i <= 4; i++) {
+        keluargaFields.push(
+          single('kel_' + i + '_nama', 'Anggota ' + i + ' — Nama'),
+          pair('kel_' + i + '_hubungan_id', 'kel_' + i + '_hubungan_jp', 'Anggota ' + i + ' — Hubungan'),
+          single('kel_' + i + '_usia', 'Anggota ' + i + ' — Usia'),
+          pair('kel_' + i + '_pekerjaan_id', 'kel_' + i + '_pekerjaan_jp', 'Anggota ' + i + ' — Pekerjaan'),
+          pair('kel_' + i + '_status_tinggal_id', 'kel_' + i + '_status_tinggal_jp', 'Anggota ' + i + ' — Status Tinggal')
+        );
+      }
+      keluargaFields.push(single('keluarga_tambahan', 'Anggota Keluarga Tambahan (overflow)', { long: true }));
+
+      const sswFields = [];
+      for (let i = 1; i <= 3; i++) {
+        sswFields.push(
+          pair('ssw_' + i + '_bidang_id', 'ssw_' + i + '_bidang_jp', 'SSW ' + i + ' — Bidang'),
+          pair('ssw_' + i + '_tgl_id', 'ssw_' + i + '_tgl_jp', 'SSW ' + i + ' — Tanggal Lulus')
+        );
+      }
+
+      const bahasaFields = [];
+      for (let i = 1; i <= 2; i++) {
+        bahasaFields.push(
+          pair('bahasa_' + i + '_sertifikat_id', 'bahasa_' + i + '_sertifikat_jp', 'Sertifikat Bahasa ' + i),
+          pair('bahasa_' + i + '_tgl_id', 'bahasa_' + i + '_tgl_jp', 'Sertifikat Bahasa ' + i + ' — Tanggal')
+        );
+      }
+
+      const simCFields = [
+        pair('sim_c_punya_id', 'sim_c_punya_jp', 'SIM C — Punya?'),
+        pair('sim_c_terbit_id', 'sim_c_terbit_jp', 'SIM C — Terbit'),
+        pair('sim_c_berakhir_id', 'sim_c_berakhir_jp', 'SIM C — Berakhir'),
+        pair('sim_c_masa_berlaku_id', 'sim_c_masa_berlaku_jp', 'SIM C — Masa Berlaku')
+      ];
+      const simAFields = [
+        pair('sim_a_punya_id', 'sim_a_punya_jp', 'SIM A — Punya?'),
+        pair('sim_a_terbit_id', 'sim_a_terbit_jp', 'SIM A — Terbit'),
+        pair('sim_a_berakhir_id', 'sim_a_berakhir_jp', 'SIM A — Berakhir'),
+        pair('sim_a_masa_berlaku_id', 'sim_a_masa_berlaku_jp', 'SIM A — Masa Berlaku')
+      ];
+
+      return [
+        {
+          title: '1. Identitas & Biodata',
+          fields: [
+            single('kelas_jft', 'Kelas JFT', { req: true }),
+            single('nik_ktp', 'NIK KTP (16 Digit)', { req: true }),
+            single('nama_lengkap', 'Nama Lengkap', { req: true }),
+            single('nama_katakana', 'Nama Lengkap (Katakana/JP)'),
+            single('nama_panggilan_id', 'Nama Panggilan'),
+            single('nama_panggilan_katakana', 'Nama Panggilan (Katakana)'),
+            single('tempat_lahir', 'Tempat Lahir'),
+            pair('tgl_lahir_id', 'tgl_lahir_jp', 'Tanggal Lahir'),
+            single('tgl_lahir_thn', 'Tahun Lahir'),
+            single('tgl_lahir_bln', 'Bulan Lahir'),
+            single('tgl_lahir_tgl', 'Tanggal Lahir (angka)'),
+            single('usia', 'Usia'),
+            single('usia_jp', 'Usia (JP)'),
+            pair('gender_id', 'gender_jp', 'Jenis Kelamin'),
+            pair('agama_id', 'agama_jp', 'Agama'),
+            pair('kewarganegaraan_id', 'kewarganegaraan_jp', 'Kewarganegaraan'),
+            pair('status_nikah_id', 'status_nikah_jp', 'Status Pernikahan'),
+            single('jumlah_anak', 'Jumlah Anak'),
+            single('catatan_biodata', 'Catatan Biodata', { long: true })
+          ]
+        },
+        {
+          title: '2. Alamat & Kontak',
+          fields: [
+            single('ktp_provinsi', 'Provinsi KTP'),
+            single('ktp_kabupaten', 'Kabupaten KTP'),
+            single('ktp_kecamatan', 'Kecamatan KTP'),
+            single('ktp_kelurahan', 'Kelurahan KTP'),
+            single('ktp_detail', 'Detail Alamat KTP', { long: true }),
+            single('alamat_ktp_lengkap', 'Alamat KTP Lengkap', { long: true }),
+            single('alamat_domisili_lengkap', 'Alamat Domisili', { long: true }),
+            single('no_wa', 'No. WhatsApp'),
+            single('email', 'Email'),
+            single('catatan_kontak', 'Catatan Kontak', { long: true })
+          ]
+        },
+        {
+          title: '3. Fisik, Mata & Kesehatan',
+          fields: [
+            single('tinggi_cm', 'Tinggi (cm)'),
+            single('berat_kg', 'Berat (kg)'),
+            single('gol_darah', 'Golongan Darah'),
+            single('ukuran_sepatu_jp', 'Ukuran Sepatu'),
+            single('ukuran_pakaian', 'Ukuran Pakaian'),
+            single('lingkar_pinggang', 'Lingkar Pinggang'),
+            single('lingkar_dada', 'Lingkar Dada'),
+            single('inseam', 'Inseam'),
+            pair('tangan_dominan_id', 'tangan_dominan_jp', 'Tangan Dominan'),
+            single('mata_kiri_angka', 'Mata Kiri (angka)'),
+            single('mata_kanan_angka', 'Mata Kanan (angka)'),
+            single('mata_kiri_status', 'Mata Kiri (status)'),
+            single('mata_kanan_status', 'Mata Kanan (status)'),
+            pair('kacamata_id', 'kacamata_jp', 'Kacamata'),
+            pair('buta_warna_id', 'buta_warna_jp', 'Buta Warna'),
+            pair('kesehatan_umum_id', 'kesehatan_umum_jp', 'Kesehatan Umum'),
+            pair('penyakit_kronis_id', 'penyakit_kronis_jp', 'Penyakit Kronis'),
+            pair('riwayat_operasi_id', 'riwayat_operasi_jp', 'Riwayat Operasi'),
+            pair('tgl_operasi_id', 'tgl_operasi_jp', 'Tanggal Operasi'),
+            pair('merokok_id', 'merokok_jp', 'Merokok'),
+            single('rokok_per_hari', 'Rokok per Hari'),
+            pair('alkohol_id', 'alkohol_jp', 'Alkohol'),
+            pair('tato_id', 'tato_jp', 'Tato'),
+            pair('tindik_id', 'tindik_jp', 'Tindik'),
+            single('catatan_kesehatan', 'Catatan Kesehatan', { long: true })
+          ]
+        },
+        {
+          title: '4. Pendidikan',
+          fields: [
+            single('sd_nama', 'SD — Nama'),
+            pair('sd_masuk_id', 'sd_masuk_jp', 'SD — Masuk'),
+            pair('sd_lulus_id', 'sd_lulus_jp', 'SD — Lulus'),
+            single('smp_nama', 'SMP — Nama'),
+            pair('smp_masuk_id', 'smp_masuk_jp', 'SMP — Masuk'),
+            pair('smp_lulus_id', 'smp_lulus_jp', 'SMP — Lulus'),
+            single('smak_nama', 'SMA/SMK — Nama'),
+            pair('smak_jenis_id', 'smak_jenis_jp', 'SMA/SMK — Jenis'),
+            pair('smak_jurusan_id', 'smak_jurusan_jp', 'SMA/SMK — Jurusan'),
+            pair('smak_masuk_id', 'smak_masuk_jp', 'SMA/SMK — Masuk'),
+            pair('smak_lulus_id', 'smak_lulus_jp', 'SMA/SMK — Lulus'),
+            single('kuliah_nama', 'Kuliah — Nama'),
+            pair('kuliah_jenis_id', 'kuliah_jenis_jp', 'Kuliah — Jenjang'),
+            pair('kuliah_jurusan_id', 'kuliah_jurusan_jp', 'Kuliah — Jurusan'),
+            pair('kuliah_masuk_id', 'kuliah_masuk_jp', 'Kuliah — Masuk'),
+            pair('kuliah_lulus_id', 'kuliah_lulus_jp', 'Kuliah — Lulus'),
+            single('catatan_pendidikan', 'Catatan Pendidikan', { long: true })
+          ]
+        },
+        { title: '5. Pengalaman Kerja (1–4 + Tambahan)', fields: kerjaFields },
+        {
+          title: '6. Bahasa, LPK & Sertifikat',
+          fields: [
+            pair('bahasa_dikuasai_id', 'bahasa_dikuasai_jp', 'Bahasa Dikuasai'),
+            single('lpk_nama', 'Nama LPK'),
+            pair('lpk_masuk_id', 'lpk_masuk_jp', 'LPK — Masuk'),
+            pair('lpk_lulus_id', 'lpk_lulus_jp', 'LPK — Lulus'),
+            pair('lpk_lama_belajar_id', 'lpk_lama_belajar_jp', 'LPK — Lama Belajar')
+          ].concat(bahasaFields, sswFields, [single('bahasa_tambahan', 'Sertifikat Bahasa Tambahan (overflow)', { long: true })])
+        },
+        {
+          title: '7. Paspor, SIM & Riwayat Jepang',
+          fields: [
+            pair('paspor_punya_id', 'paspor_punya_jp', 'Paspor — Punya?'),
+            single('paspor_nomor', 'Nomor Paspor'),
+            pair('paspor_terbit_id', 'paspor_terbit_jp', 'Paspor — Terbit'),
+            pair('paspor_berakhir_id', 'paspor_berakhir_jp', 'Paspor — Berakhir'),
+            pair('paspor_masa_berlaku_id', 'paspor_masa_berlaku_jp', 'Paspor — Masa Berlaku')
+          ].concat(simCFields, simAFields, [
+            pair('pernah_ke_jepang_id', 'pernah_ke_jepang_jp', 'Pernah ke Jepang'),
+            pair('visa_sebelumnya_id', 'visa_sebelumnya_jp', 'Visa Sebelumnya'),
+            single('lama_di_jepang', 'Lama di Jepang'),
+            single('nomor_zairyu', 'Nomor Zairyu'),
+            pair('pernah_ajukan_visa_id', 'pernah_ajukan_visa_jp', 'Pernah Ajukan Visa'),
+            single('jumlah_visa_ditolak', 'Jumlah Visa Ditolak'),
+            pair('gj_pengalaman_id', 'gj_pengalaman_jp', 'Ginou Jisshu — Pengalaman'),
+            pair('gj_bidang_id', 'gj_bidang_jp', 'Ginou Jisshu — Bidang'),
+            single('gj_perusahaan', 'Ginou Jisshu — Perusahaan'),
+            single('gj_periode_mulai_jp', 'Ginou Jisshu — Mulai (JP)'),
+            single('gj_periode_selesai_jp', 'Ginou Jisshu — Selesai (JP)'),
+            single('gj_periode_full_jp', 'Ginou Jisshu — Periode (JP)'),
+            single('gj_lokasi', 'Ginou Jisshu — Lokasi'),
+            pair('gj_senmonkyu_id', 'gj_senmonkyu_jp', 'Ginou Jisshu — Senmonkyu'),
+            pair('gj_alasan_pulang_id', 'gj_alasan_pulang_jp', 'Ginou Jisshu — Alasan Pulang'),
+            pair('curr_visa_id', 'curr_visa_jp', 'Tokutei — Visa Saat Ini'),
+            pair('curr_bidang_id', 'curr_bidang_jp', 'Tokutei — Bidang'),
+            single('curr_perusahaan', 'Tokutei — Perusahaan'),
+            single('curr_periode_mulai_jp', 'Tokutei — Mulai (JP)'),
+            single('curr_periode_selesai_jp', 'Tokutei — Selesai (JP)'),
+            single('curr_periode_full_jp', 'Tokutei — Periode (JP)'),
+            single('curr_lokasi', 'Tokutei — Lokasi'),
+            pair('catatan_kriminal_id', 'catatan_kriminal_jp', 'Catatan Kriminal'),
+            pair('keluarga_di_jepang_id', 'keluarga_di_jepang_jp', 'Keluarga di Jepang'),
+            pair('keluarga_di_jepang_detail_id', 'keluarga_di_jepang_detail_jp', 'Detail Keluarga di Jepang')
+          ])
+        },
+        {
+          title: '8. Keluarga',
+          fields: [
+            single('ayah_nama', 'Ayah — Nama'),
+            pair('ayah_hubungan_id', 'ayah_hubungan_jp', 'Ayah — Hubungan'),
+            single('ayah_usia', 'Ayah — Usia'),
+            pair('ayah_pekerjaan_id', 'ayah_pekerjaan_jp', 'Ayah — Pekerjaan'),
+            single('ayah_gaji', 'Ayah — Gaji'),
+            single('ayah_no_wa', 'Ayah — No. WA'),
+            pair('ayah_status_tinggal_id', 'ayah_status_tinggal_jp', 'Ayah — Status Tinggal'),
+            single('ibu_nama', 'Ibu — Nama'),
+            pair('ibu_hubungan_id', 'ibu_hubungan_jp', 'Ibu — Hubungan'),
+            single('ibu_usia', 'Ibu — Usia'),
+            pair('ibu_pekerjaan_id', 'ibu_pekerjaan_jp', 'Ibu — Pekerjaan'),
+            single('ibu_gaji', 'Ibu — Gaji'),
+            single('ibu_no_wa_darurat', 'Ibu — No. WA Darurat'),
+            pair('ibu_status_tinggal_id', 'ibu_status_tinggal_jp', 'Ibu — Status Tinggal')
+          ].concat(keluargaFields, [pair('persetujuan_keluarga_id', 'persetujuan_keluarga_jp', 'Persetujuan Keluarga')])
+        },
+        {
+          title: '9. Profil Diri, Motivasi & Kesiapan Kerja',
+          fields: [
+            pair('hobi_id', 'hobi_jp', 'Hobi'),
+            pair('kelebihan_id', 'kelebihan_jp', 'Kelebihan'),
+            pair('kekurangan_id', 'kekurangan_jp', 'Kekurangan'),
+            pair('keahlian_khusus_id', 'keahlian_khusus_jp', 'Keahlian Khusus'),
+            pair('mokuteki_id', 'mokuteki_jp', 'Mokuteki (Tujuan)', true),
+            pair('alasan_selain_kerja_id', 'alasan_selain_kerja_jp', 'Alasan Selain Kerja', true),
+            pair('jiko_pr_id', 'jiko_pr_jp', 'Jiko PR (Promosi Diri)', true),
+            pair('hari_libur_id', 'hari_libur_jp', 'Hari Libur'),
+            pair('keinginan_diterima_id', 'keinginan_diterima_jp', 'Keinginan Diterima'),
+            pair('lama_ingin_kerja_id', 'lama_ingin_kerja_jp', 'Lama Ingin Kerja'),
+            single('harapan_gaji_bulanan', 'Harapan Gaji Bulanan'),
+            single('harapan_tabungan_1thn', 'Target Tabungan 1 Tahun'),
+            pair('rencana_pulang_id', 'rencana_pulang_jp', 'Rencana Pulang'),
+            pair('mapel_favorit_id', 'mapel_favorit_jp', 'Mapel Favorit'),
+            pair('makanan_disukai_id', 'makanan_disukai_jp', 'Makanan Disukai'),
+            pair('makanan_alergi_id', 'makanan_alergi_jp', 'Alergi Makanan'),
+            pair('siap_shift_malam_id', 'siap_shift_malam_jp', 'Siap Shift Malam'),
+            pair('siap_lembur_id', 'siap_lembur_jp', 'Siap Lembur'),
+            pair('siap_babi_alkohol_id', 'siap_babi_alkohol_jp', 'Siap Babi/Alkohol'),
+            pair('bisa_sepeda_id', 'bisa_sepeda_jp', 'Bisa Sepeda'),
+            pair('siap_seluruh_jepang_id', 'siap_seluruh_jepang_jp', 'Siap Seluruh Jepang'),
+            pair('target_bidang_id', 'target_bidang_jp', 'Target Bidang'),
+            pair('memakai_hijab_id', 'memakai_hijab_jp', 'Memakai Hijab'),
+            pair('bersedia_lepas_hijab_id', 'bersedia_lepas_hijab_jp', 'Bersedia Lepas Hijab')
+          ]
+        }
+      ];
+    })();
+
+
+    function renderBiodataField(f) {
+      const inputHtml = (col, opts) => {
+        const long = opts.long;
+        const cls = long ? 'soft-input' : 'flat-input';
+        const attr = [];
+        if (opts.checkReq) attr.push(`data-check-req="${long ? 'soft' : 'flat'}"`);
+        if (opts.checkJp) attr.push(`data-check-jp="${long ? 'soft' : 'flat'}" data-pair-id="${opts.pairId}"`);
+        attr.push(`data-editor-field="${col}"`);
+        if (long) return `<textarea id="bio_${col}" ${attr.join(' ')} rows="3" class="${cls} uppercase"></textarea>`;
+        return `<input id="bio_${col}" ${attr.join(' ')} type="text" class="${cls} uppercase" />`;
+      };
+
+      if (f.p) {
+        const idCol = f.p[0], jpCol = f.p[1], long = !!f.long;
+        return `<div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-stone-50/60 border border-stone-100">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-0.5">${f.label} (ID)</label>
+            ${inputHtml(idCol, { long })}
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">${f.label} (JP)</label>
+              <span data-warn-for="bio_${jpCol}" class="warn-pill hidden">⚠ Belum diterjemahkan</span>
+            </div>
+            ${inputHtml(jpCol, { long, checkJp: true, pairId: `bio_${idCol}` })}
+          </div>
+        </div>`;
+      }
+
+      const long = !!f.long;
+      const warn = f.req ? `<span data-warn-for="bio_${f.k}" class="warn-pill hidden">⚠ Perlu diisi</span>` : '';
+      return `<div class="${long || f.wide ? 'sm:col-span-2' : ''}">
+        <div class="flex items-center justify-between gap-2 mb-0.5">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">${f.label}</label>${warn}
+        </div>
+        ${inputHtml(f.k, { long, checkReq: !!f.req })}
+      </div>`;
+    }
+
+    function renderBiodataAccordion(s) {
+      const box = document.getElementById('bioAccordion');
+      if (!box) return;
+      box.innerHTML = EDITOR_SECTIONS.map(function(sec, si) {
+        const open = si === 0;
+        const body = sec.fields.map(renderBiodataField).join('');
+        return `<div class="rounded-2xl border ${open ? 'border-red-200' : 'border-stone-200'} bg-white overflow-hidden" data-acc-section="${si}">
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-4 py-3 text-left bg-stone-50 hover:bg-stone-100" data-acc-toggle="${si}">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-extrabold text-stone-800 truncate">${sec.title}</span>
+              <span data-sec-dot="${si}" class="hidden w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+            </span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-stone-500 shrink-0 acc-chevron${open ? '' : ' -rotate-90'}"></i>
+          </button>
+          <div class="${open ? '' : 'hidden'} p-4 grid grid-cols-1 sm:grid-cols-2 gap-4" data-acc-body="${si}">${body}</div>
+        </div>`;
+      }).join('');
+
+      EDITOR_SECTIONS.forEach(function(sec) {
+        sec.fields.forEach(function(f) {
+          const cols = f.p ? f.p : [f.k];
+          cols.forEach(function(col) {
+            const el = document.getElementById('bio_' + col);
+            if (el) el.value = s[col] || '';
+          });
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getEditorField(col) {
+      const el = document.getElementById('bio_' + col);
+      return el ? el.value : '';
+    }
+
+    function setEditorField(col, val) {
+      const el = document.getElementById('bio_' + col);
+      if (el) el.value = val;
+    }
+
+    function renderCertUploadStatus(s) {
+      const certs = [
+        { key: 'file_jft_url', lbl: 'lblCertJft', lnk: 'lnkCertJft' },
+        { key: 'file_ssw1_url', lbl: 'lblCertSsw1', lnk: 'lnkCertSsw1' },
+        { key: 'file_ssw2_url', lbl: 'lblCertSsw2', lnk: 'lnkCertSsw2' },
+        { key: 'file_ssw3_url', lbl: 'lblCertSsw3', lnk: 'lnkCertSsw3' }
+      ];
+      certs.forEach(function(c) {
+        const url = s[c.key];
+        const lbl = document.getElementById(c.lbl);
+        const lnk = document.getElementById(c.lnk);
+        if (lbl) lbl.textContent = url ? 'Sudah diupload (klik untuk ganti)' : 'Belum ada';
+        if (lnk) {
+          if (url) { lnk.href = url; lnk.classList.remove('hidden'); }
+          else { lnk.classList.add('hidden'); }
+        }
+      });
+    }
+
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1676,6 +1992,18 @@
       document.getElementById('tab1WarnDot').classList.toggle('hidden', tab1Warns === 0);
       document.getElementById('tab2WarnDot').classList.toggle('hidden', tab2Warns === 0);
 
+      // Titik merah pada judul accordion per bagian
+      document.querySelectorAll('[data-acc-body]').forEach(body => {
+        const si = body.getAttribute('data-acc-body');
+        const dot = document.querySelector('[data-sec-dot="' + si + '"]');
+        if (!dot) return;
+        let warn = false;
+        body.querySelectorAll('[data-check-req], [data-check-jp]').forEach(el => {
+          if (el.classList.contains('field-warn-flat') || el.classList.contains('field-warn-soft')) warn = true;
+        });
+        dot.classList.toggle('hidden', !warn);
+      });
+
       const stForm = document.getElementById('fStatusForm').value;
       document.getElementById('tab3WarnDot').classList.toggle('hidden', !(stForm === 'NEED_REVISION' || stForm === 'MENUNGGU_KONFIRMASI_LOLOS'));
 
@@ -1748,20 +2076,8 @@
 
       const rev = parseRevisionNotes(s.revision_notes_json);
 
-      document.getElementById('fNama').value = s.nama_lengkap || '';
-      document.getElementById('fKatakana').value = s.nama_katakana || '';
-      document.getElementById('fNik').value = s.nik_ktp || '';
-      document.getElementById('fKelas').value = s.kelas_jft || '';
-      document.getElementById('fWa').value = s.no_wa || '';
-      document.getElementById('fEmail').value = s.email || '';
-      document.getElementById('fAlamatKtp').value = s.alamat_ktp_lengkap || '';
-      document.getElementById('fBahasaId').value = s.bahasa_1_sertifikat_id || '';
-      document.getElementById('fSswId').value = s.ssw_1_bidang_id || '';
+      renderBiodataAccordion(s);
 
-      document.getElementById('fKerjaId').value = s.kerja_1_posisi_id || '';
-      document.getElementById('fKerjaJp').value = s.kerja_1_posisi_jp || '';
-      document.getElementById('fMokutekiId').value = s.mokuteki_id || '';
-      document.getElementById('fMokutekiJp').value = s.mokuteki_jp || '';
       document.getElementById('fKomentarId').value = s.editor_komentar_sensei_id || '';
       document.getElementById('fKomentarJp').value = s.editor_komentar_sensei_jp || '';
       document.getElementById('fCatatanInternal').value = s.editor_catatan_internal || '';
@@ -1769,6 +2085,8 @@
       document.getElementById('lblEditorPdf').textContent = s.editor_cv_pdf_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file PDF...';
       document.getElementById('lblEditorExcel').textContent = s.editor_cv_excel_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file Excel...';
       document.getElementById('lblEditorExtra').textContent = s.editor_berkas_tambahan_url ? 'Sudah diupload (klik untuk ganti)' : 'Pilih file...';
+
+      renderCertUploadStatus(s);
 
       document.getElementById('fStatusForm').value = s.status_form || 'DRAFT';
       document.getElementById('fStatusCert').value = s.status_sertifikat || 'BELUM_KEDUANYA';
@@ -1781,8 +2099,6 @@
         { key: 'file_ktp_url', label: 'KTP' },
         { key: 'file_kk_url', label: 'Kartu Keluarga' },
         { key: 'file_ijazah_url', label: 'Ijazah' },
-        { key: 'file_jft_url', label: 'Sertifikat JFT/JLPT' },
-        { key: 'file_ssw1_url', label: 'Sertifikat SSW 1' },
         { key: 'file_paspor_url', label: 'Paspor' },
         { key: 'editor_cv_pdf_url', label: 'CV PDF (Editor)' }
       ];
@@ -1846,28 +2162,14 @@
         lapor_lolos_bidang: normName(document.getElementById('fBidangJob').value)
       });
 
-      const payload = {
-        nama_lengkap: document.getElementById('fNama').value.trim(),
-        nama_katakana: document.getElementById('fKatakana').value.trim(),
-        nik_ktp: document.getElementById('fNik').value.trim(),
-        kelas_jft: document.getElementById('fKelas').value.trim(),
-        no_wa: document.getElementById('fWa').value.trim(),
-        email: document.getElementById('fEmail').value.trim().toLowerCase(),
-        alamat_ktp_lengkap: document.getElementById('fAlamatKtp').value.trim(),
-        bahasa_1_sertifikat_id: document.getElementById('fBahasaId').value.trim(),
-        ssw_1_bidang_id: document.getElementById('fSswId').value.trim(),
-        kerja_1_posisi_id: document.getElementById('fKerjaId').value.trim(),
-        kerja_1_posisi_jp: document.getElementById('fKerjaJp').value.trim(),
-        mokuteki_id: document.getElementById('fMokutekiId').value.trim(),
-        mokuteki_jp: document.getElementById('fMokutekiJp').value.trim(),
-        editor_komentar_sensei_id: document.getElementById('fKomentarId').value.trim(),
-        editor_komentar_sensei_jp: document.getElementById('fKomentarJp').value.trim(),
-        editor_catatan_internal: document.getElementById('fCatatanInternal').value.trim(),
-        editor_reviewed_by: state.username || 'EDITOR',
-        status_form: overrideStatus || document.getElementById('fStatusForm').value,
-        status_sertifikat: document.getElementById('fStatusCert').value,
-        revision_notes_json: revPayload
-      };
+      const payload = {};
+      document.querySelectorAll('[data-editor-field]').forEach(el => {
+        payload[el.getAttribute('data-editor-field')] = el.value;
+      });
+      payload.editor_reviewed_by = state.username || 'EDITOR';
+      payload.status_form = overrideStatus || document.getElementById('fStatusForm').value;
+      payload.status_sertifikat = document.getElementById('fStatusCert').value;
+      payload.revision_notes_json = revPayload;
 
       try {
         const res = await apiFetch('/api/editor/save', {
@@ -2071,6 +2373,20 @@
       el.addEventListener('input', updateModalFieldWarnings);
       el.addEventListener('change', updateModalFieldWarnings);
     });
+    const bioAcc = document.getElementById('bioAccordion');
+    if (bioAcc) {
+      bioAcc.addEventListener('input', updateModalFieldWarnings);
+      bioAcc.addEventListener('change', updateModalFieldWarnings);
+      bioAcc.addEventListener('click', (e) => {
+        const toggle = e.target.closest('[data-acc-toggle]');
+        if (!toggle) return;
+        const si = toggle.getAttribute('data-acc-toggle');
+        const body = document.querySelector('[data-acc-body="' + si + '"]');
+        const chevron = toggle.querySelector('.acc-chevron');
+        if (body) body.classList.toggle('hidden');
+        if (chevron) chevron.classList.toggle('-rotate-90');
+      });
+    }
     document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
     document.getElementById('cancelDetailBtn').addEventListener('click', closeDetailModal);
     document.getElementById('saveDetailBtn').addEventListener('click', () => saveDetailChanges());
@@ -2106,17 +2422,17 @@
             student_id: s.student_id,
             action_type: 'TRANSLATE_CV',
             fields: {
-              nama_lengkap: document.getElementById('fNama').value,
-              kerja_1_posisi_id: document.getElementById('fKerjaId').value,
-              mokuteki_id: document.getElementById('fMokutekiId').value,
+              nama_lengkap: getEditorField('nama_lengkap'),
+              kerja_1_posisi_id: getEditorField('kerja_1_posisi_id'),
+              mokuteki_id: getEditorField('mokuteki_id'),
               editor_komentar_sensei_id: document.getElementById('fKomentarId').value
             }
           })
         });
         if (res.ok && res.data) {
-          if (res.data.nama_katakana) document.getElementById('fKatakana').value = res.data.nama_katakana;
-          if (res.data.kerja_1_posisi_jp) document.getElementById('fKerjaJp').value = res.data.kerja_1_posisi_jp;
-          if (res.data.mokuteki_jp) document.getElementById('fMokutekiJp').value = res.data.mokuteki_jp;
+          if (res.data.nama_katakana) setEditorField('nama_katakana', res.data.nama_katakana);
+          if (res.data.kerja_1_posisi_jp) setEditorField('kerja_1_posisi_jp', res.data.kerja_1_posisi_jp);
+          if (res.data.mokuteki_jp) setEditorField('mokuteki_jp', res.data.mokuteki_jp);
           if (res.data.editor_komentar_sensei_jp) document.getElementById('fKomentarJp').value = res.data.editor_komentar_sensei_jp;
           updateModalFieldWarnings();
           showToast('Terjemahan AI selesai! Periksa hasilnya lalu klik Simpan Perubahan.');
